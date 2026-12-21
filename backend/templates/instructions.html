@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Agent instructions (read only)</h2>
+{% for name, text in instructions.items() %}<div class="card"><h3>{{name}}</h3><pre>{{text}}</pre></div>{% endfor %}
+{% endblock %}

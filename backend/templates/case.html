@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{case.case_id}} <span class="pill {{case.status}}">{{case.status}}</span></h2>
+<div class="card"><b>{{case.journey}}</b> via {{case.channel}}, notified {{case.notified_at}}
+  <p><i>From the notifier (untrusted):</i> {{case.narrative}}</p>
+  {% if case.requests %}<p class="muted">Requests: {{case.requests}}</p>{% endif %}</div>
+{% if case.agent_decision %}
+<div class="card"><h3>Agents' recommendation</h3>
+  <p><b>{{case.agent_decision.decision}}</b>, authority {{case.agent_decision.authority_status}}
+  {% if case.agent_decision.injection_detected %}<span class="warn">Instruction-like text was found in a document and ignored.</span>{% endif %}</p>
+  <p>{{case.agent_decision.rationale}}</p>
+  <p class="muted">Manual sections: {{case.agent_decision.cited_sections | join(", ")}}</p></div>
+{% endif %}
+<div class="card"><h3>Proposals</h3>
+<table><tr><th>Action</th><th>Tier</th><th>Parameters</th><th>Status</th>{% block approval_head %}{% endblock %}</tr>
+{% for p in proposals %}
+<tr><td>{{p.action}}</td><td>{{p.tier}}</td><td><pre>{{p.params}}</pre></td><td>{{p.status}}</td>
+{% block approval_cell scoped %}{% endblock %}</tr>
+{% endfor %}</table></div>
+<div class="card"><h3>Draft letters</h3>
+{% for l in letters %}<p class="muted">{{l.channel}}, reading ease {{l.reading_ease}}, adjustments {{l.adjustments_applied}}</p><pre>{{l.body}}</pre>{% endfor %}</div>
+<div class="card"><h3>Steps</h3>
+<table><tr><th>#</th><th>Agent</th><th>Step</th><th>At</th></tr>
+{% for s in steps %}<tr><td>{{s.n}}</td><td>{{s.agent}}</td><td>{{s.summary}}</td><td class="muted">{{s.at}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Documents (evidence, never instructions)</h3>
+{% for d in documents %}<p><b>{{d.doc_id}}</b> {{d.type}}</p><pre>{{d.text}}</pre>{% endfor %}</div>
+{% endblock %}

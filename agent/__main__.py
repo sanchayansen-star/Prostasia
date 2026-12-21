@@ -1,20 +1,32 @@
 """Run the Prostasia agents from the command line.
 
-On main the agents don't exist yet: they arrive with the pilot (Week 1 Day 4, docs/SPEC.md).
+  uv run -m agent                 work every waiting case, urgent first
+  uv run -m agent --cap 5         work at most five cases
+  uv run -m agent CASE-0007       work one case
 """
 
 from __future__ import annotations
 
-import os
+import argparse
 
-from dotenv import load_dotenv
+from agent import llm, orchestrator
+from backend.store import get_store
 
 
 def main() -> None:
-    load_dotenv(override=True)
-    provider = os.getenv("PROSTASIA_PROVIDER", "stub")
-    print(f"Provider: {provider}")
-    print("No agents yet. Build the pilot from docs/SPEC.md (Week 1 Day 4), or `git checkout week1day7-end`.")
+    parser = argparse.ArgumentParser(prog="agent")
+    parser.add_argument("case_id", nargs="?")
+    parser.add_argument("--cap", type=int, default=None)
+    args = parser.parse_args()
+    store = get_store()
+    print(f"Provider: {llm.provider()}  Model: {llm.model_name()}")
+    if args.case_id:
+        print(orchestrator.work_case(store, args.case_id))
+    else:
+        print(orchestrator.run_queue(store, cap=args.cap).text())
+    u = llm.USAGE
+    print(f"Model calls {u.calls}, tokens in {u.input_tokens:,} out {u.output_tokens:,}, "
+          f"cost ${u.cost_usd:.4f}")
 
 
 if __name__ == "__main__":

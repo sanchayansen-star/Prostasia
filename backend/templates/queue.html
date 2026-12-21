@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Case queue</h2>
+<p>{% for k, v in counts.items() %}<span class="pill {{k}}">{{k}}: {{v}}</span> {% endfor %}</p>
+<table>
+<tr><th>Case</th><th>Journey</th><th>Channel</th><th>Notified</th><th>Status</th><th>Agents' decision</th><th>Authority</th></tr>
+{% for c in cases %}
+<tr>
+  <td><a href="/cases/{{c.case_id}}">{{c.case_id}}</a></td>
+  <td>{{c.journey}}</td><td>{{c.channel}}</td><td>{{c.notified_at}}</td>
+  <td><span class="pill {{c.status}}">{{c.status}}</span></td>
+  <td>{{ c.agent_decision.decision if c.agent_decision else "" }}
+      {% if c.agent_decision and c.agent_decision.injection_detected %}<span class="warn">injection flagged</span>{% endif %}</td>
+  <td>{{ c.agent_decision.authority_status if c.agent_decision else "" }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
