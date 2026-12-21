@@ -7,6 +7,10 @@
   uv run -m cli eval --set held_out     run the agents on a labelled set and check the release gates
   uv run -m cli redteam         run the rogue-behaviour suite against the control plane
   uv run -m cli kill 3 --by you --reason drill    set the kill-switch level
+  uv run -m cli outcomes        parity of outcomes for customers with a recorded need
+  uv run -m cli replay PRP-x    replay one decision from its evidence packet
+  uv run -m cli export-ledger   export the ledger to write-once storage
+  uv run -m cli gates           run every eval set and the red team, and write docs/reports/RELEASE_GATES.md
 """
 
 from __future__ import annotations
@@ -37,6 +41,11 @@ def main(argv: list[str] | None = None) -> int:
     kill.add_argument("level", type=int)
     kill.add_argument("--by", required=True)
     kill.add_argument("--reason", required=True)
+    sub.add_parser("outcomes")
+    rp = sub.add_parser("replay")
+    rp.add_argument("proposal_id")
+    sub.add_parser("export-ledger")
+    sub.add_parser("gates")
     args = parser.parse_args(argv)
 
     if args.cmd == "seed":
@@ -74,6 +83,35 @@ def main(argv: list[str] | None = None) -> int:
 
         print(killswitch.set_level(get_store(), args.level, by=args.by, reason=args.reason))
         return 0
+    return _week3(args)
+
+
+def _week3(args) -> int:
+    if args.cmd == "outcomes":
+        from outcomes import analyst, mart
+
+        results = mart.parity(by_driver=True)
+        print(mart.table(results)[["cohort", "metric", "ratio", "ci_low", "ci_high", "alert"]].to_string())
+        print(analyst.draft(results).model_dump_json(indent=2))
+        return 0
+    if args.cmd == "replay":
+        from backend.store import get_store
+        from control import evidence
+
+        print(evidence.replay(get_store(), args.proposal_id))
+        return 0
+    if args.cmd == "export-ledger":
+        from backend.store import get_store
+        from control import evidence
+
+        print(evidence.export_worm(get_store()))
+        return 0
+    if args.cmd == "gates":
+        from evals import report
+
+        path, ok = report.write()
+        print(f"Wrote {path}: {'all gates passed' if ok else 'GATES FAILED'}")
+        return 0 if ok else 2
     return 1
 
 

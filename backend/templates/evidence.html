@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Who authorised {{trail.proposal_id}}?</h2>
+<div class="card"><h3>Proposed by</h3><pre>{{trail.proposed_by}}</pre>
+<h3>Evidence (document hashes)</h3><pre>{{trail.evidence}}</pre>
+<h3>Policy</h3><pre>{{trail.policy}}</pre></div>
+<div class="card"><h3>Decisions</h3><pre>{{trail.decisions}}</pre>
+<p class="muted">Ledger entries: {{trail.ledger_entries | join(", ")}}; chain {{ "intact" if trail.chain_intact else "BROKEN" }}</p></div>
+<div class="card"><h3>Replay</h3><p>Recorded {{replay.recorded}}, replayed {{replay.replayed}}:
+<b>{{ "match" if replay.match else "MISMATCH" }}</b> (rules {{replay.rules_version_then}} then, {{replay.rules_version_now}} now)</p></div>
+{% endblock %}

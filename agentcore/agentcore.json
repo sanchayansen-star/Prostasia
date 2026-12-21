@@ -1,0 +1,36 @@
+{
+  "name": "prostasia",
+  "version": 2,
+  "managedBy": "CDK",
+  "tags": {
+    "project": "prostasia",
+    "data": "synthetic"
+  },
+  "runtimes": [
+    {
+      "name": "prostasia",
+      "build": "CodeZip",
+      "entrypoint": "main.py",
+      "codeLocation": "runtime",
+      "runtimeVersion": "PYTHON_3_12",
+      "protocol": "HTTP",
+      "lifecycleConfiguration": {
+        "idleRuntimeSessionTimeout": 120
+      },
+      "instrumentation": {
+        "enableOtel": true
+      },
+      "environmentVariables": {
+        "PROSTASIA_STORE": "documentdb",
+        "PROSTASIA_PROVIDER": "bedrock"
+      },
+      "additionalPolicies": ["policy.json"]
+    }
+  ],
+  "credentials": [
+    {
+      "authorizerType": "ApiKeyCredentialProvider",
+      "name": "DOCUMENTDB_URI"
+    }
+  ]
+}

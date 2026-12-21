@@ -66,7 +66,10 @@ def _params(action: ActionType, case: dict, result, accounts: list[dict], cust_i
 
 def run(tools: CaseTools, case: dict, auth: AuthorityResult, exts: list[Extraction], *,
         safeguarding_flag: bool = False, needs_proposed: bool = False) -> tuple:
-    """Return (rules result, explanation, proposals). Proposals are stored by the caller."""
+    """Return (rules result, explanation, proposals, rule input, retrieved sections).
+
+    Proposals are stored by the caller; the rule input and sections go in the evidence packet.
+    """
     inp = build_input(tools, case, auth, exts, safeguarding_flag=safeguarding_flag,
                       needs_proposed=needs_proposed)
     result = rules.decide(inp)
@@ -103,4 +106,4 @@ def run(tools: CaseTools, case: dict, auth: AuthorityResult, exts: list[Extracti
             rules_result_ref=rules_ref, rationale=expl.rationale, confidence=0.9,
             needs_considered=needs_proposed,
         ))
-    return result, expl, proposals
+    return result, expl, proposals, inp, sorted(cited)

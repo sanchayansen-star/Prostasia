@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Outcomes for customers in vulnerable circumstances (PRIN 2A.9.10R)</h2>
+<div class="card"><h3>{{commentary.headline}}</h3>
+<ul>{% for h in commentary.hypotheses %}<li>{{h}}</li>{% endfor %}</ul>
+<p class="muted">Drafted by A8 from the numbers below. Synthetic history of 900 closed cases.</p></div>
+<table><tr><th>Cohort</th><th>Outcome</th><th>Recorded need</th><th>Others</th><th>Ratio</th><th>95% CI</th><th>Alert</th></tr>
+{% for r in rows %}<tr><td>{{r.cohort}}</td><td>{{r.description}}</td><td>{{r.vulnerable}}</td><td>{{r.others}}</td>
+<td>{{r.ratio}}</td><td>{{r.ci_low}} to {{r.ci_high}}</td><td>{% if r.alert %}<span class="warn">ALERT</span>{% endif %}</td></tr>{% endfor %}
+</table>
+{% endblock %}

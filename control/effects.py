@@ -82,10 +82,13 @@ def _attorney(store, case_id, params, changed, online: bool = False):
 
 
 def _need(store, case_id, params, changed):
+    from control import fle
+
     nid = f"NR-{uuid.uuid4().hex[:6]}"
-    store.put("needs", {"_id": nid, "needs_id": nid, "person_id": params["person_id"],
-                        "adjustments": params["adjustments"], "fg21_driver": "LIFE_EVENT",
-                        "consent": "GIVEN", "recorded_at": _now(), "source": "CASE"})
+    record = {"_id": nid, "needs_id": nid, "person_id": params["person_id"],
+              "adjustments": params["adjustments"], "fg21_driver": "LIFE_EVENT",
+              "consent": "GIVEN", "recorded_at": _now(), "source": "CASE"}
+    store.put("needs", fle.protect(record, fle.Vault()))
     changed["needs_id"] = nid
 
 

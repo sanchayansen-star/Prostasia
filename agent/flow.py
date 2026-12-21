@@ -20,7 +20,7 @@ from langgraph.graph import END, START, StateGraph
 from agent import comms, entitlement, extractor, intake, needs, quarantine, safeguarding, verifier
 from agent.schemas import AuthorityResult, Decision, Extraction
 from agent.tools import CaseTools, log_step, read_documents
-from control import killswitch, tokens
+from control import evidence, killswitch, tokens
 from control.gateway import Gateway
 
 ENVELOPES: dict[str, list[str]] = {
@@ -156,10 +156,12 @@ class Nodes(Agents):
         exts = [Extraction.model_validate(e) for e in state["extractions"]]
         auth = AuthorityResult.model_validate(state["authority"])
         need = state.get("needs", {})
-        result, expl, proposals = entitlement.run(
+        result, expl, proposals, rule_input, retrieved = entitlement.run(
             t, case, auth, exts, safeguarding_flag=state.get("safeguarding", {}).get("flag", False),
             needs_proposed=bool(need.get("disclosed")))
         ids = [self._store_proposal(t, p, case, need) for p in proposals]
+        evidence.record(self.store, case, [self.store.get("proposals", i) for i in ids], rule_input,
+                        result.model_dump(mode="json"), state["authority"], state["extractions"], retrieved)
         log_step(self.store, state["case_id"], "A4", f"Decision {result.decision.value}",
                  {"rules": result.model_dump(mode="json")})
         return self._next(state, decision=result.decision.value, actions=[x.value for x in result.actions],

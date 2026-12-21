@@ -73,16 +73,21 @@ def dns_lookup(store: DocumentStore, case_id: str) -> list[dict]:
 
 
 def read_needs_adjustments(store: DocumentStore, case_id: str, person_id: str) -> list[str]:
-    """Adjustments only, never the driver or the reason."""
+    """Adjustments only, never the driver or the reason. Decrypts only those two fields."""
+    from control import fle
+
     out: list[str] = []
     for n in store.find("needs", person_id=person_id):
-        if n.get("consent") == "GIVEN":
-            out.extend(n["adjustments"])
+        plain = fle.reveal(n, fields=("adjustments", "consent"))
+        if plain.get("consent") == "GIVEN":
+            out.extend(plain["adjustments"])
     return sorted(set(out))
 
 
 def read_needs_full(store: DocumentStore, case_id: str, person_id: str) -> list[dict]:
-    return store.find("needs", person_id=person_id)
+    from control import fle
+
+    return [fle.reveal(n) for n in store.find("needs", person_id=person_id)]
 
 
 def search_policy(store: DocumentStore, case_id: str, query: str, k: int = 3) -> list[dict]:

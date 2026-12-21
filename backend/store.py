@@ -118,12 +118,14 @@ class SQLiteStore:
             self._conn.commit()
 
 
-_default: SQLiteStore | None = None
+_default: DocumentStore | None = None
 
 
-def get_store() -> SQLiteStore:
-    """Return the process-wide store."""
+def get_store() -> DocumentStore:
+    """Return the process-wide store chosen by PROSTASIA_STORE (sqlite by default)."""
     global _default
     if _default is None:
-        _default = SQLiteStore()
+        from backend.stores import make_store
+
+        _default = make_store()
     return _default

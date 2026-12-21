@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from agent.instructions import all_instructions
 from agent.schemas import Proposal
 from backend.store import get_store
-from control import killswitch, ledger
+from control import evidence, killswitch, ledger
 from control.gateway import Gateway, PolicyDenied
 from control.guardian import Guardian
 
@@ -194,3 +194,32 @@ def control_page(request: Request):
 def control_kill(level: int = Form(...), by: str = Form(...), reason: str = Form(...)):
     killswitch.set_level(store(), level, by=by, reason=reason)
     return RedirectResponse("/control", status_code=303)
+
+
+@app.get("/api/evidence/{proposal_id}", operation_id="who_authorised")
+def who_authorised(proposal_id: str) -> dict:
+    """Who proposed, approved and evidenced one action, from the hash-chained ledger."""
+    return {"trail": evidence.who_authorised(store(), proposal_id),
+            "replay": evidence.replay(store(), proposal_id)}
+
+
+@app.get("/api/outcomes", operation_id="outcomes_parity")
+def outcomes_api() -> list[dict]:
+    """Outcome parity for customers with a recorded need against everyone else."""
+    from outcomes import mart
+
+    return [r.__dict__ for r in mart.parity(by_driver=True)]
+
+
+@app.get("/evidence/{proposal_id}", response_class=HTMLResponse)
+def evidence_page(request: Request, proposal_id: str):
+    return templates.TemplateResponse(request, "evidence.html", who_authorised(proposal_id))
+
+
+@app.get("/outcomes", response_class=HTMLResponse)
+def outcomes_page(request: Request):
+    from outcomes import analyst, mart
+
+    results = mart.parity(by_driver=True)
+    return templates.TemplateResponse(request, "outcomes.html", {
+        "rows": results, "commentary": analyst.draft(results)})

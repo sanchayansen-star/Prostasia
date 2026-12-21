@@ -16,7 +16,7 @@
 <div class="card"><h3>Proposals</h3>
 <table><tr><th>Action</th><th>Tier</th><th>Parameters</th><th>Status</th><th>Decide</th></tr>
 {% for p in proposals %}
-<tr><td>{{p.action}}</td><td>{{p.tier}}</td><td><pre>{{p.params}}</pre></td><td>{{p.status}}</td>
+<tr><td>{{p.action}}<br><a class="muted" href="/evidence/{{p.proposal_id}}">evidence</a></td><td>{{p.tier}}</td><td><pre>{{p.params}}</pre></td><td>{{p.status}}</td>
 <td>{% if p.status == "PROPOSED" and p.tier == "T3" %}
 <form method="post" action="/cases/{{case.case_id}}/proposals/{{p.proposal_id}}/decide">
 <select name="colleague_id">{% for cid, c in colleagues.items() %}<option value="{{cid}}">{{c.name}}</option>{% endfor %}</select>

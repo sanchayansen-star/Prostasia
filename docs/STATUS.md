@@ -2,29 +2,37 @@
 
 ## Built so far
 
-**Week 1:** the pilot and its harness. **Week 2:** the control plane, the durable workflow, safeguarding, the guardian, evals and the red team.
+The finished product.
 
-- `control/`: Cedar policies (`policy.py`), capability tokens, the gateway (allow-listed arguments, rate limit, per-case budget, Cedar), the hash-chained ledger, the kill switch (L0 to L4), the guardian, and the effects applied after approval.
-- `agent/flow.py`: the LangGraph workflow (intake, extract, verify, safeguard, needs, entitle, comms) with checkpoints and guards. `run_queue` supports parallel workers.
-- `agent/quarantine.py`, A5 safeguarding (`graph/projection.py`, S-01 and S-02) and A7 needs steward.
-- Maker-checker in the workbench; T2 proposals run automatically; T3 proposals wait for a person.
-- `evals/`: the harness and the red team.
-- Workbench pages: queue, case (approve or reject), instructions, control.
+**Week 1:** the pilot and its harness: store, agents, rules engine, retrieval, retries, the workbench.
 
-On the stub: queue 41 of 41, held out 26 of 26, adversarial 14 of 14; all 12 attacks stopped.
+**Week 2:** the control plane (Cedar, tokens, gateway, maker-checker, ledger), the LangGraph workflow with checkpoints, quarantine, safeguarding (S-01, S-02), the needs steward, guardian, canaries, the kill switch, evals and the red team.
+
+**Week 3:**
+- `backend/stores.py`: SQLite, Amazon DocumentDB (PyMongo, IAM, TLS, change streams) and Couchbase (SQL++) behind one interface, with conformance tests. `PROSTASIA_STORE` chooses.
+- `control/fle.py`: envelope encryption of needs records (AWS KMS or a local key), least decryption.
+- `control/evidence.py`: evidence packets, replay, who authorised, write-once export.
+- `outcomes/`: the DuckDB mart, the parity test with bootstrap intervals, A8 commentary.
+- `runtime/main.py` and `agentcore/`: the AgentCore deployment. `monitor.py`: tagged spend.
+- `control/autonomy.py`: staged autonomy S0 to S2.
+- `docs/reports/RELEASE_GATES.md`: all gates passed on the stub.
 
 ## How to run
 
 ```bash
 uv run -m cli seed
 uv run -m agent --cap 10
-uv run -m cli serve                      # approve proposals as COL-01, COL-02 or team leader COL-10
-uv run -m cli eval --set adversarial
-uv run -m cli redteam
-uv run -m cli kill 3 --by you --reason drill
+uv run -m cli serve                 # queue, cases, evidence, control, outcomes
+uv run -m cli outcomes
+uv run -m cli replay <proposal_id>
+uv run -m cli export-ledger
+uv run -m cli gates
 uv run -m cli check
+PROSTASIA_STORE=mongomock uv run -m agent --cap 3    # the DocumentDB adapter, in memory
 ```
+
+AWS deployment: `agentcore/README.md`.
 
 ## Next
 
-Week 3 Day 1: a portable system of record (`labs/week3day1_product_PORTABLE.md`).
+The capstone write-up: share it in `community_contributions/`.

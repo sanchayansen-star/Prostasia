@@ -32,14 +32,22 @@ def load_json(relative: str) -> list[dict]:
     return json.loads((DATA / relative).read_text(encoding="utf-8"))
 
 
-def seed(store: DocumentStore, *, cases_file: str = "cases.json") -> dict[str, int]:
-    """Clear the store and load the business data. Returns counts per collection."""
+def seed(store: DocumentStore, *, cases_file: str = "cases.json", encrypt_needs: bool = True) -> dict[str, int]:
+    """Clear the store and load the business data. Returns counts per collection.
+
+    Needs records are encrypted at field level before they reach the store (RC-20).
+    """
+    from control import fle
+
     store.clear()
     counts: dict[str, int] = {}
+    vault = fle.Vault() if encrypt_needs else None
     for collection, (filename, key) in FILES.items():
         rows = load_json(cases_file if collection == "cases" else filename)
         for row in rows:
             row["_id"] = row[key]
+        if collection == "needs" and vault is not None:
+            rows = [fle.protect(r, vault) for r in rows]
         if hasattr(store, "put_many"):
             store.put_many(collection, rows)
         else:
