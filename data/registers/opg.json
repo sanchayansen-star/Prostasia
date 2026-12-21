@@ -1,0 +1,342 @@
+[
+  {
+    "lpa_ref": "M-SYN-6410-2661",
+    "access_code": "VKVKKRF9M8BEU",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Raymond Baird",
+    "donor_dob": "1935-04-09",
+    "attorneys": [
+      "Callum Baird"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1956-07-23"
+    ],
+    "registered_on": "2026-02-05",
+    "code_expires": "2027-01-05"
+  },
+  {
+    "lpa_ref": "M-SYN-5579-9089",
+    "access_code": "VTCFDUNW98KFE",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Trevor Quayle",
+    "donor_dob": "1952-06-25",
+    "attorneys": [
+      "Aisha Quayle"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1983-01-18"
+    ],
+    "registered_on": "2025-06-12",
+    "code_expires": "2026-12-31"
+  },
+  {
+    "lpa_ref": "M-SYN-7945-5565",
+    "access_code": "V9BVA89GE39H6",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Raymond Jessop",
+    "donor_dob": "1943-04-28",
+    "attorneys": [
+      "Clive Jessop"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1960-03-17"
+    ],
+    "registered_on": "2026-05-02",
+    "code_expires": "2027-01-05"
+  },
+  {
+    "lpa_ref": "M-SYN-7376-6243",
+    "access_code": "VNDVNKFBB983T",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Gwen Kirkham",
+    "donor_dob": "1938-07-14",
+    "attorneys": [
+      "Sandra Kirkham"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1981-05-28"
+    ],
+    "registered_on": "2026-07-25",
+    "code_expires": "2027-01-12"
+  },
+  {
+    "lpa_ref": "M-SYN-8204-8410",
+    "access_code": "VKB33RFHV7FBX",
+    "type": "HEALTH_AND_WELFARE",
+    "status": "REGISTERED",
+    "donor_name": "Clive Holloway",
+    "donor_dob": "1943-10-04",
+    "attorneys": [
+      "Irene Holloway"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1976-10-19"
+    ],
+    "registered_on": "2026-03-09",
+    "code_expires": "2027-01-02"
+  },
+  {
+    "lpa_ref": "M-SYN-4331-2725",
+    "access_code": "V6W6V4G8R7TFD",
+    "type": "HEALTH_AND_WELFARE",
+    "status": "REGISTERED",
+    "donor_name": "Hazel Holloway",
+    "donor_dob": "1933-07-11",
+    "attorneys": [
+      "Siobhan Holloway"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1968-03-20"
+    ],
+    "registered_on": "2025-09-14",
+    "code_expires": "2027-01-03"
+  },
+  {
+    "lpa_ref": "M-SYN-6853-6773",
+    "access_code": "VT8GHKGL7CC8T",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Rhys McAllister",
+    "donor_dob": "1943-02-03",
+    "attorneys": [
+      "Irene McAllister"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1987-03-26"
+    ],
+    "registered_on": "2026-10-23",
+    "code_expires": "2026-12-26"
+  },
+  {
+    "lpa_ref": "M-SYN-6206-4111",
+    "access_code": "V3R4GJJA7XE7Y",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Siobhan Yardley",
+    "donor_dob": "1936-03-14",
+    "attorneys": [
+      "Malcolm Yardley"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1969-03-27"
+    ],
+    "registered_on": "2026-10-07",
+    "code_expires": "2026-12-21"
+  },
+  {
+    "lpa_ref": "M-SYN-7877-5641",
+    "access_code": "VK7BQLFEMJNFA",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Irene Oakley",
+    "donor_dob": "1931-07-07",
+    "attorneys": [
+      "Emeka Oakley"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1962-09-27"
+    ],
+    "registered_on": "2026-10-27",
+    "code_expires": "2027-01-10"
+  },
+  {
+    "lpa_ref": "M-SYN-9323-2965",
+    "access_code": "VA9TKVJ9X6AWH",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Raymond Nwosu",
+    "donor_dob": "1940-12-04",
+    "attorneys": [
+      "Geoffrey Nwosu"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1983-03-26"
+    ],
+    "registered_on": "2025-01-25",
+    "code_expires": "2026-12-19"
+  },
+  {
+    "lpa_ref": "M-SYN-6332-2006",
+    "access_code": "VGXG3QUFABU6X",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Roy Llewellyn",
+    "donor_dob": "1941-09-28",
+    "attorneys": [
+      "Valerie Llewellyn"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1961-03-26"
+    ],
+    "registered_on": "2025-11-15",
+    "code_expires": "2027-01-03"
+  },
+  {
+    "lpa_ref": "M-SYN-8923-3205",
+    "access_code": "VTA7UXGGG3CFG",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Norman Pemberton",
+    "donor_dob": "1946-12-12",
+    "attorneys": [
+      "Aisha Pemberton"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1990-01-03"
+    ],
+    "registered_on": "2026-06-09",
+    "code_expires": "2027-01-04"
+  },
+  {
+    "lpa_ref": "M-SYN-8590-4683",
+    "access_code": "VPLL6PXXX8PMA",
+    "type": "HEALTH_AND_WELFARE",
+    "status": "REGISTERED",
+    "donor_name": "Doreen Whitlock",
+    "donor_dob": "1948-05-05",
+    "attorneys": [
+      "Doreen Whitlock"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1969-01-20"
+    ],
+    "registered_on": "2025-07-17",
+    "code_expires": "2027-01-02"
+  },
+  {
+    "lpa_ref": "M-SYN-2188-7129",
+    "access_code": "VJGJEXFGKH749",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Clive Chakraborty",
+    "donor_dob": "1944-06-01",
+    "attorneys": [
+      "Hazel Chakraborty"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1984-04-09"
+    ],
+    "registered_on": "2026-10-10",
+    "code_expires": "2027-01-05"
+  },
+  {
+    "lpa_ref": "M-SYN-8661-6039",
+    "access_code": "V86P9MKGNGEQF",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Valerie Prendergast",
+    "donor_dob": "1949-05-17",
+    "attorneys": [
+      "Brenda Prendergast"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1990-04-26"
+    ],
+    "registered_on": "2026-10-20",
+    "code_expires": "2026-12-22"
+  },
+  {
+    "lpa_ref": "M-SYN-3425-6626",
+    "access_code": "VU4HGFUJGF3C9",
+    "type": "HEALTH_AND_WELFARE",
+    "status": "REGISTERED",
+    "donor_name": "Valerie Fenwick",
+    "donor_dob": "1944-12-12",
+    "attorneys": [
+      "Wojciech Fenwick"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1968-06-25"
+    ],
+    "registered_on": "2026-07-02",
+    "code_expires": "2027-01-03"
+  },
+  {
+    "lpa_ref": "M-SYN-1245-8863",
+    "access_code": "VPKEYA4LYNXLU",
+    "type": "HEALTH_AND_WELFARE",
+    "status": "REGISTERED",
+    "donor_name": "Priya Kowalczyk",
+    "donor_dob": "1946-10-26",
+    "attorneys": [
+      "Arthur Kowalczyk"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1964-09-15"
+    ],
+    "registered_on": "2026-02-18",
+    "code_expires": "2027-01-10"
+  },
+  {
+    "lpa_ref": "M-SYN-2228-2276",
+    "access_code": "V3X6FU4979KTV",
+    "type": "HEALTH_AND_WELFARE",
+    "status": "REGISTERED",
+    "donor_name": "Patricia Llewellyn",
+    "donor_dob": "1950-06-28",
+    "attorneys": [
+      "Priya Llewellyn"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1985-05-28"
+    ],
+    "registered_on": "2025-07-22",
+    "code_expires": "2027-01-01"
+  },
+  {
+    "lpa_ref": "M-SYN-4019-2614",
+    "access_code": "VRTM6BU8FEWH3",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Arthur Mahmood",
+    "donor_dob": "1938-06-27",
+    "attorneys": [
+      "Dennis Mahmood"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1969-06-28"
+    ],
+    "registered_on": "2026-10-29",
+    "code_expires": "2026-12-30"
+  },
+  {
+    "lpa_ref": "M-SYN-6141-6720",
+    "access_code": "VGAKPAMQ3G8K9",
+    "type": "PROPERTY_AND_FINANCE",
+    "status": "REGISTERED",
+    "donor_name": "Malcolm Pemberton",
+    "donor_dob": "1950-01-08",
+    "attorneys": [
+      "Sheila Pemberton"
+    ],
+    "how_attorneys_act": "solely",
+    "attorney_dobs": [
+      "1973-09-14"
+    ],
+    "registered_on": "2026-09-29",
+    "code_expires": "2026-12-25"
+  }
+]

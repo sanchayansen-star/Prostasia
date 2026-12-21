@@ -1,0 +1,1130 @@
+[
+  {
+    "customer_id": "CUS-00001",
+    "first_name": "Rita",
+    "last_name": "Baird",
+    "date_of_birth": "1933-04-08",
+    "address": "17 Mill Lane, Dunmere, SY5 9WH",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-25",
+    "products": [
+      "ACC-00001",
+      "ACC-00002"
+    ]
+  },
+  {
+    "customer_id": "CUS-00002",
+    "first_name": "Maureen",
+    "last_name": "Quayle",
+    "date_of_birth": "1951-03-20",
+    "address": "85 Willow Way, Coldharbour Vale, SY2 2UT",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-30",
+    "products": [
+      "ACC-00003",
+      "ACC-00004"
+    ]
+  },
+  {
+    "customer_id": "CUS-00003",
+    "first_name": "Joan",
+    "last_name": "Wainwright",
+    "date_of_birth": "1939-02-26",
+    "address": "77 Rectory Lane, Larkrise, SY2 9YT",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-02",
+    "products": [
+      "ACC-00005",
+      "ACC-00006"
+    ]
+  },
+  {
+    "customer_id": "CUS-00004",
+    "first_name": "Pauline",
+    "last_name": "Dunmore",
+    "date_of_birth": "1936-04-02",
+    "address": "11 Beech Grove, Gorsebrook, SY2 2YD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-26",
+    "products": [
+      "ACC-00007",
+      "ACC-00008"
+    ]
+  },
+  {
+    "customer_id": "CUS-00005",
+    "first_name": "Sandra",
+    "last_name": "Kirkham",
+    "date_of_birth": "1935-02-27",
+    "address": "5 Mill Lane, Brackenford, SY2 1TR",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-30",
+    "products": [
+      "ACC-00009",
+      "ACC-00010"
+    ]
+  },
+  {
+    "customer_id": "CUS-00006",
+    "first_name": "Arthur",
+    "last_name": "Rushworth",
+    "date_of_birth": "1952-07-23",
+    "address": "44 Mill Lane, Oxenhope Fold, SY9 7ZU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-11",
+    "products": [
+      "ACC-00011"
+    ]
+  },
+  {
+    "customer_id": "CUS-00007",
+    "first_name": "Sheila",
+    "last_name": "Rushworth",
+    "date_of_birth": "1941-02-06",
+    "address": "53 Beech Grove, Northwold, SY7 6YU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-09",
+    "products": [
+      "ACC-00011"
+    ]
+  },
+  {
+    "customer_id": "CUS-00008",
+    "first_name": "Tariq",
+    "last_name": "Underhill",
+    "date_of_birth": "1942-06-26",
+    "address": "49 Holly Mews, Larkrise, SY7 8NY",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-24",
+    "products": [
+      "ACC-00012"
+    ]
+  },
+  {
+    "customer_id": "CUS-00009",
+    "first_name": "Colin",
+    "last_name": "Underhill",
+    "date_of_birth": "1949-10-21",
+    "address": "18 Rectory Lane, Oxenhope Fold, SY8 1GG",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-05",
+    "products": [
+      "ACC-00012"
+    ]
+  },
+  {
+    "customer_id": "CUS-00010",
+    "first_name": "Geoffrey",
+    "last_name": "Dunmore",
+    "date_of_birth": "1941-03-27",
+    "address": "46 Station Street, Northwold, SY1 8WY",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-26",
+    "products": [
+      "ACC-00013"
+    ]
+  },
+  {
+    "customer_id": "CUS-00011",
+    "first_name": "Wojciech",
+    "last_name": "Dunmore",
+    "date_of_birth": "1931-06-08",
+    "address": "87 The Crescent, Northwold, SY2 4AD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-03",
+    "products": [
+      "ACC-00013"
+    ]
+  },
+  {
+    "customer_id": "CUS-00012",
+    "first_name": "Colin",
+    "last_name": "Gadsby",
+    "date_of_birth": "1938-06-28",
+    "address": "44 Station Street, Oxenhope Fold, SY9 2EG",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-28",
+    "products": [
+      "ACC-00014",
+      "ACC-00015"
+    ]
+  },
+  {
+    "customer_id": "CUS-00013",
+    "first_name": "Emeka",
+    "last_name": "Kowalczyk",
+    "date_of_birth": "1951-02-23",
+    "address": "41 Orchard Close, Coldharbour Vale, SY3 1HE",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-09",
+    "products": [
+      "ACC-00016",
+      "ACC-00017"
+    ]
+  },
+  {
+    "customer_id": "CUS-00014",
+    "first_name": "Joan",
+    "last_name": "Lumsden",
+    "date_of_birth": "1943-12-22",
+    "address": "68 Willow Way, Hartcliffe Down, SY9 2NH",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-22",
+    "products": [
+      "ACC-00018",
+      "ACC-00019"
+    ]
+  },
+  {
+    "customer_id": "CUS-00015",
+    "first_name": "Clive",
+    "last_name": "Gadsby",
+    "date_of_birth": "1935-07-10",
+    "address": "72 The Crescent, Oxenhope Fold, SY8 1WP",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-03",
+    "products": [
+      "ACC-00020",
+      "ACC-00021"
+    ]
+  },
+  {
+    "customer_id": "CUS-00016",
+    "first_name": "Trevor",
+    "last_name": "Yardley",
+    "date_of_birth": "1938-09-08",
+    "address": "47 Rectory Lane, Millbeck, SY7 5FE",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-23",
+    "products": [
+      "ACC-00022",
+      "ACC-00023"
+    ]
+  },
+  {
+    "customer_id": "CUS-00017",
+    "first_name": "Geoffrey",
+    "last_name": "Whitlock",
+    "date_of_birth": "1946-01-08",
+    "address": "63 Church Road, Millbeck, SY7 1ND",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-02",
+    "products": [
+      "ACC-00024",
+      "ACC-00025"
+    ]
+  },
+  {
+    "customer_id": "CUS-00018",
+    "first_name": "Siobhan",
+    "last_name": "Sowerby",
+    "date_of_birth": "1951-09-05",
+    "address": "3 Church Road, Ivybridge Moor, SY7 7DR",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-02",
+    "products": [
+      "ACC-00026",
+      "ACC-00027"
+    ]
+  },
+  {
+    "customer_id": "CUS-00019",
+    "first_name": "Harold",
+    "last_name": "Ashworth",
+    "date_of_birth": "1941-02-08",
+    "address": "95 Willow Way, Larkrise, SY4 1LL",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-10-29",
+    "products": [
+      "ACC-00028",
+      "ACC-00029"
+    ]
+  },
+  {
+    "customer_id": "CUS-00020",
+    "first_name": "Kenneth",
+    "last_name": "Varley",
+    "date_of_birth": "1946-04-06",
+    "address": "24 The Crescent, Ashby Green, SY9 5AZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-03",
+    "products": [
+      "ACC-00030",
+      "ACC-00031"
+    ]
+  },
+  {
+    "customer_id": "CUS-00021",
+    "first_name": "Priya",
+    "last_name": "Nwosu",
+    "date_of_birth": "1940-06-04",
+    "address": "21 The Crescent, Kilnsey End, SY8 5FD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-09",
+    "products": [
+      "ACC-00032",
+      "ACC-00033"
+    ]
+  },
+  {
+    "customer_id": "CUS-00022",
+    "first_name": "Clive",
+    "last_name": "Wainwright",
+    "date_of_birth": "1938-05-20",
+    "address": "1 Mill Lane, Ashby Green, SY2 4AG",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-16",
+    "products": [
+      "ACC-00034",
+      "ACC-00035"
+    ]
+  },
+  {
+    "customer_id": "CUS-00023",
+    "first_name": "Derek",
+    "last_name": "Lumsden",
+    "date_of_birth": "1937-11-22",
+    "address": "95 Holly Mews, Northwold, SY7 6YP",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-14",
+    "products": [
+      "ACC-00036",
+      "ACC-00037"
+    ]
+  },
+  {
+    "customer_id": "CUS-00024",
+    "first_name": "Sandra",
+    "last_name": "Baird",
+    "date_of_birth": "1939-10-24",
+    "address": "26 Holly Mews, Elmsworth, SY8 2LU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-27",
+    "products": [
+      "ACC-00038",
+      "ACC-00039"
+    ]
+  },
+  {
+    "customer_id": "CUS-00025",
+    "first_name": "Raymond",
+    "last_name": "Baird",
+    "date_of_birth": "1935-04-09",
+    "address": "14 Mill Lane, Ashby Green, SY9 5NN",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-24",
+    "products": [
+      "ACC-00040",
+      "ACC-00041"
+    ]
+  },
+  {
+    "customer_id": "CUS-00026",
+    "first_name": "Trevor",
+    "last_name": "Quayle",
+    "date_of_birth": "1952-06-25",
+    "address": "107 Willow Way, Dunmere, SY9 7YG",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-01",
+    "products": [
+      "ACC-00042",
+      "ACC-00043"
+    ]
+  },
+  {
+    "customer_id": "CUS-00027",
+    "first_name": "Raymond",
+    "last_name": "Jessop",
+    "date_of_birth": "1943-04-28",
+    "address": "56 Holly Mews, Kilnsey End, SY9 1DU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-06",
+    "products": [
+      "ACC-00044",
+      "ACC-00045"
+    ]
+  },
+  {
+    "customer_id": "CUS-00028",
+    "first_name": "Gwen",
+    "last_name": "Kirkham",
+    "date_of_birth": "1938-07-14",
+    "address": "79 Station Street, Gorsebrook, SY3 9XZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-04",
+    "products": [
+      "ACC-00046",
+      "ACC-00047"
+    ]
+  },
+  {
+    "customer_id": "CUS-00029",
+    "first_name": "Clive",
+    "last_name": "Holloway",
+    "date_of_birth": "1943-10-04",
+    "address": "85 Queens Walk, Gorsebrook, SY6 9TF",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-05",
+    "products": [
+      "ACC-00048",
+      "ACC-00049"
+    ]
+  },
+  {
+    "customer_id": "CUS-00030",
+    "first_name": "Hazel",
+    "last_name": "Holloway",
+    "date_of_birth": "1933-07-11",
+    "address": "62 Rectory Lane, Kilnsey End, SY9 6XZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-07",
+    "products": [
+      "ACC-00050",
+      "ACC-00051"
+    ]
+  },
+  {
+    "customer_id": "CUS-00031",
+    "first_name": "Dennis",
+    "last_name": "Sowerby",
+    "date_of_birth": "1949-01-28",
+    "address": "104 Rectory Lane, Dunmere, SY4 1AA",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-02",
+    "products": [
+      "ACC-00052",
+      "ACC-00053"
+    ]
+  },
+  {
+    "customer_id": "CUS-00032",
+    "first_name": "Raymond",
+    "last_name": "Baird",
+    "date_of_birth": "1946-02-17",
+    "address": "116 The Crescent, Ashby Green, SY7 3AB",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-10",
+    "products": [
+      "ACC-00054",
+      "ACC-00055"
+    ]
+  },
+  {
+    "customer_id": "CUS-00033",
+    "first_name": "Kenneth",
+    "last_name": "Pemberton",
+    "date_of_birth": "1947-05-01",
+    "address": "96 Church Road, Coldharbour Vale, SY5 7JN",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-27",
+    "products": [
+      "ACC-00056",
+      "ACC-00057"
+    ]
+  },
+  {
+    "customer_id": "CUS-00034",
+    "first_name": "Sandra",
+    "last_name": "Chakraborty",
+    "date_of_birth": "1942-02-09",
+    "address": "10 Queens Walk, Elmsworth, SY6 5AX",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-30",
+    "products": [
+      "ACC-00058",
+      "ACC-00059"
+    ]
+  },
+  {
+    "customer_id": "CUS-00035",
+    "first_name": "Norman",
+    "last_name": "Hartigan",
+    "date_of_birth": "1940-08-16",
+    "address": "24 The Crescent, Ivybridge Moor, SY8 4DD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-28",
+    "products": [
+      "ACC-00060",
+      "ACC-00061"
+    ]
+  },
+  {
+    "customer_id": "CUS-00036",
+    "first_name": "Rhys",
+    "last_name": "McAllister",
+    "date_of_birth": "1943-02-03",
+    "address": "14 Holly Mews, Larkrise, SY1 5FW",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-01",
+    "products": [
+      "ACC-00062",
+      "ACC-00063"
+    ]
+  },
+  {
+    "customer_id": "CUS-00037",
+    "first_name": "Siobhan",
+    "last_name": "Yardley",
+    "date_of_birth": "1936-03-14",
+    "address": "5 Rectory Lane, Northwold, SY9 1BP",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-09",
+    "products": [
+      "ACC-00064",
+      "ACC-00065"
+    ]
+  },
+  {
+    "customer_id": "CUS-00038",
+    "first_name": "Irene",
+    "last_name": "Oakley",
+    "date_of_birth": "1931-07-07",
+    "address": "106 Willow Way, Northwold, SY9 9FN",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-05",
+    "products": [
+      "ACC-00066",
+      "ACC-00067"
+    ]
+  },
+  {
+    "customer_id": "CUS-00039",
+    "first_name": "Patricia",
+    "last_name": "Varley",
+    "date_of_birth": "1945-02-28",
+    "address": "39 Orchard Close, Coldharbour Vale, SY2 2ZT",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-20",
+    "products": [
+      "ACC-00068",
+      "ACC-00069"
+    ]
+  },
+  {
+    "customer_id": "CUS-00040",
+    "first_name": "Emeka",
+    "last_name": "McAllister",
+    "date_of_birth": "1937-01-12",
+    "address": "5 Church Road, Brackenford, SY2 7HR",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-07",
+    "products": [
+      "ACC-00070",
+      "ACC-00071"
+    ]
+  },
+  {
+    "customer_id": "CUS-00041",
+    "first_name": "Kenneth",
+    "last_name": "Ashworth",
+    "date_of_birth": "1938-02-22",
+    "address": "29 Station Street, Larkrise, SY8 3RT",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-02",
+    "products": [
+      "ACC-00072",
+      "ACC-00073"
+    ]
+  },
+  {
+    "customer_id": "CUS-00042",
+    "first_name": "Sandra",
+    "last_name": "Mottram",
+    "date_of_birth": "1939-10-03",
+    "address": "41 Beech Grove, Ashby Green, SY1 5HW",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-15",
+    "products": [
+      "ACC-00074",
+      "ACC-00075"
+    ]
+  },
+  {
+    "customer_id": "CUS-00043",
+    "first_name": "Leonard",
+    "last_name": "Kowalczyk",
+    "date_of_birth": "1936-01-03",
+    "address": "74 The Crescent, Fernhill, SY8 9AB",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-01",
+    "products": [
+      "ACC-00076",
+      "ACC-00077"
+    ]
+  },
+  {
+    "customer_id": "CUS-00044",
+    "first_name": "Stanley",
+    "last_name": "Holloway",
+    "date_of_birth": "1936-09-21",
+    "address": "80 Holly Mews, Larkrise, SY1 7JD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-20",
+    "products": [
+      "ACC-00078",
+      "ACC-00079"
+    ]
+  },
+  {
+    "customer_id": "CUS-00045",
+    "first_name": "Derek",
+    "last_name": "Chakraborty",
+    "date_of_birth": "1942-05-23",
+    "address": "98 Station Street, Ashby Green, SY3 5WZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-13",
+    "products": [
+      "ACC-00080",
+      "ACC-00081"
+    ]
+  },
+  {
+    "customer_id": "CUS-00046",
+    "first_name": "Mei",
+    "last_name": "Mottram",
+    "date_of_birth": "1952-01-04",
+    "address": "103 Beech Grove, Gorsebrook, SY5 7QP",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-02",
+    "products": [
+      "ACC-00082",
+      "ACC-00083"
+    ]
+  },
+  {
+    "customer_id": "CUS-00047",
+    "first_name": "Patricia",
+    "last_name": "Mottram",
+    "date_of_birth": "1951-12-20",
+    "address": "44 Holly Mews, Millbeck, SY5 4WN",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-24",
+    "products": [
+      "ACC-00084",
+      "ACC-00085"
+    ]
+  },
+  {
+    "customer_id": "CUS-00048",
+    "first_name": "Sheila",
+    "last_name": "Quayle",
+    "date_of_birth": "1948-09-26",
+    "address": "81 Rectory Lane, Ivybridge Moor, SY3 9JG",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-01",
+    "products": [
+      "ACC-00086",
+      "ACC-00087"
+    ]
+  },
+  {
+    "customer_id": "CUS-00049",
+    "first_name": "Kenneth",
+    "last_name": "Sowerby",
+    "date_of_birth": "1940-09-12",
+    "address": "48 Station Street, Gorsebrook, SY3 5PQ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-09",
+    "products": [
+      "ACC-00088"
+    ]
+  },
+  {
+    "customer_id": "CUS-00050",
+    "first_name": "Roy",
+    "last_name": "Sowerby",
+    "date_of_birth": "1935-08-19",
+    "address": "91 Mill Lane, Fernhill, SY8 8UH",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-12",
+    "products": [
+      "ACC-00088"
+    ]
+  },
+  {
+    "customer_id": "CUS-00051",
+    "first_name": "Callum",
+    "last_name": "Lumsden",
+    "date_of_birth": "1938-10-21",
+    "address": "69 Church Road, Oxenhope Fold, SY4 3NT",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-22",
+    "products": [
+      "ACC-00089"
+    ]
+  },
+  {
+    "customer_id": "CUS-00052",
+    "first_name": "Sheila",
+    "last_name": "Lumsden",
+    "date_of_birth": "1946-03-09",
+    "address": "2 Beech Grove, Ivybridge Moor, SY9 3FU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-13",
+    "products": [
+      "ACC-00089"
+    ]
+  },
+  {
+    "customer_id": "CUS-00053",
+    "first_name": "Mei",
+    "last_name": "Rushworth",
+    "date_of_birth": "1944-12-08",
+    "address": "98 Beech Grove, Larkrise, SY5 8FR",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-10",
+    "products": [
+      "ACC-00090",
+      "ACC-00091"
+    ]
+  },
+  {
+    "customer_id": "CUS-00054",
+    "first_name": "Rhys",
+    "last_name": "Wainwright",
+    "date_of_birth": "1948-03-20",
+    "address": "11 Willow Way, Ivybridge Moor, SY6 9JZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-17",
+    "products": [
+      "ACC-00092",
+      "ACC-00093"
+    ]
+  },
+  {
+    "customer_id": "CUS-00055",
+    "first_name": "Roy",
+    "last_name": "Yardley",
+    "date_of_birth": "1931-07-22",
+    "address": "23 Station Street, Oxenhope Fold, SY1 5AX",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-05",
+    "products": [
+      "ACC-00094",
+      "ACC-00095"
+    ]
+  },
+  {
+    "customer_id": "CUS-00056",
+    "first_name": "Siobhan",
+    "last_name": "Yardley",
+    "date_of_birth": "1946-04-04",
+    "address": "1 Beech Grove, Hartcliffe Down, SY4 3SY",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-17",
+    "products": [
+      "ACC-00096",
+      "ACC-00097"
+    ]
+  },
+  {
+    "customer_id": "CUS-00057",
+    "first_name": "Mei",
+    "last_name": "Fairclough",
+    "date_of_birth": "1943-01-17",
+    "address": "71 Station Street, Larkrise, SY3 4EZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-11",
+    "products": [
+      "ACC-00098",
+      "ACC-00099"
+    ]
+  },
+  {
+    "customer_id": "CUS-00058",
+    "first_name": "Pauline",
+    "last_name": "Ashworth",
+    "date_of_birth": "1948-06-20",
+    "address": "47 Station Street, Elmsworth, SY7 9EB",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-29",
+    "products": [
+      "ACC-00100",
+      "ACC-00101"
+    ]
+  },
+  {
+    "customer_id": "CUS-00059",
+    "first_name": "Priya",
+    "last_name": "Brindley",
+    "date_of_birth": "1941-08-28",
+    "address": "16 Queens Walk, Millbeck, SY4 3LY",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-08",
+    "products": [
+      "ACC-00102",
+      "ACC-00103"
+    ]
+  },
+  {
+    "customer_id": "CUS-00060",
+    "first_name": "Priya",
+    "last_name": "Brindley",
+    "date_of_birth": "1934-01-23",
+    "address": "116 Willow Way, Brackenford, SY1 9JN",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-22",
+    "products": [
+      "ACC-00104",
+      "ACC-00105"
+    ]
+  },
+  {
+    "customer_id": "CUS-00061",
+    "first_name": "Raymond",
+    "last_name": "Nwosu",
+    "date_of_birth": "1940-12-04",
+    "address": "45 Queens Walk, Ivybridge Moor, SY6 9JX",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-28",
+    "products": [
+      "ACC-00106",
+      "ACC-00107"
+    ]
+  },
+  {
+    "customer_id": "CUS-00062",
+    "first_name": "Roy",
+    "last_name": "Llewellyn",
+    "date_of_birth": "1941-09-28",
+    "address": "60 Church Road, Ashby Green, SY2 5EE",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-06",
+    "products": [
+      "ACC-00108",
+      "ACC-00109"
+    ]
+  },
+  {
+    "customer_id": "CUS-00063",
+    "first_name": "Norman",
+    "last_name": "Pemberton",
+    "date_of_birth": "1946-12-12",
+    "address": "100 Willow Way, Hartcliffe Down, SY3 5HD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-07",
+    "products": [
+      "ACC-00110",
+      "ACC-00111"
+    ]
+  },
+  {
+    "customer_id": "CUS-00064",
+    "first_name": "Doreen",
+    "last_name": "Whitlock",
+    "date_of_birth": "1948-05-05",
+    "address": "46 Church Road, Ivybridge Moor, SY9 9ZL",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-03",
+    "products": [
+      "ACC-00112",
+      "ACC-00113"
+    ]
+  },
+  {
+    "customer_id": "CUS-00065",
+    "first_name": "Dennis",
+    "last_name": "Dunmore",
+    "date_of_birth": "1933-09-21",
+    "address": "28 The Crescent, Dunmere, SY1 6LT",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-03",
+    "products": [
+      "ACC-00114",
+      "ACC-00115"
+    ]
+  },
+  {
+    "customer_id": "CUS-00066",
+    "first_name": "Geoffrey",
+    "last_name": "Holloway",
+    "date_of_birth": "1938-05-10",
+    "address": "104 Mill Lane, Millbeck, SY7 7WQ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-12",
+    "products": [
+      "ACC-00116",
+      "ACC-00117"
+    ]
+  },
+  {
+    "customer_id": "CUS-00067",
+    "first_name": "Wojciech",
+    "last_name": "Pemberton",
+    "date_of_birth": "1937-06-05",
+    "address": "46 Rectory Lane, Ivybridge Moor, SY1 7RX",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-06",
+    "products": [
+      "ACC-00118",
+      "ACC-00119"
+    ]
+  },
+  {
+    "customer_id": "CUS-00068",
+    "first_name": "Clive",
+    "last_name": "Chakraborty",
+    "date_of_birth": "1944-06-01",
+    "address": "61 Church Road, Gorsebrook, SY1 5UB",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-01",
+    "products": [
+      "ACC-00120",
+      "ACC-00121"
+    ]
+  },
+  {
+    "customer_id": "CUS-00069",
+    "first_name": "Valerie",
+    "last_name": "Prendergast",
+    "date_of_birth": "1949-05-17",
+    "address": "115 Holly Mews, Ashby Green, SY8 1FD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-12",
+    "products": [
+      "ACC-00122",
+      "ACC-00123"
+    ]
+  },
+  {
+    "customer_id": "CUS-00070",
+    "first_name": "Derek",
+    "last_name": "Dunmore",
+    "date_of_birth": "1945-09-03",
+    "address": "3 Holly Mews, Elmsworth, SY6 3AS",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-14",
+    "products": [
+      "ACC-00124",
+      "ACC-00125"
+    ]
+  },
+  {
+    "customer_id": "CUS-00071",
+    "first_name": "Margaret",
+    "last_name": "Ingleby",
+    "date_of_birth": "1934-01-03",
+    "address": "4 Rectory Lane, Kilnsey End, SY2 2JQ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-07",
+    "products": [
+      "ACC-00126",
+      "ACC-00127"
+    ]
+  },
+  {
+    "customer_id": "CUS-00072",
+    "first_name": "Emeka",
+    "last_name": "Jessop",
+    "date_of_birth": "1941-07-19",
+    "address": "30 Rectory Lane, Kilnsey End, SY6 2QA",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-13",
+    "products": [
+      "ACC-00128",
+      "ACC-00129"
+    ]
+  },
+  {
+    "customer_id": "CUS-00073",
+    "first_name": "Irene",
+    "last_name": "Brindley",
+    "date_of_birth": "1942-01-22",
+    "address": "33 Church Road, Fernhill, SY5 7RN",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-09",
+    "products": [
+      "ACC-00130",
+      "ACC-00131"
+    ]
+  },
+  {
+    "customer_id": "CUS-00074",
+    "first_name": "Colin",
+    "last_name": "Ingleby",
+    "date_of_birth": "1951-03-25",
+    "address": "114 Queens Walk, Kilnsey End, SY3 8EL",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-07",
+    "products": [
+      "ACC-00132",
+      "ACC-00133"
+    ]
+  },
+  {
+    "customer_id": "CUS-00075",
+    "first_name": "Margaret",
+    "last_name": "Oakley",
+    "date_of_birth": "1934-01-02",
+    "address": "113 Holly Mews, Gorsebrook, SY7 1HZ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-28",
+    "products": [
+      "ACC-00134",
+      "ACC-00135"
+    ]
+  },
+  {
+    "customer_id": "CUS-00076",
+    "first_name": "Leonard",
+    "last_name": "Varley",
+    "date_of_birth": "1949-07-02",
+    "address": "15 Mill Lane, Ashby Green, SY6 2AU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-08",
+    "products": [
+      "ACC-00136",
+      "ACC-00137"
+    ]
+  },
+  {
+    "customer_id": "CUS-00077",
+    "first_name": "Doreen",
+    "last_name": "Gadsby",
+    "date_of_birth": "1940-02-07",
+    "address": "11 Willow Way, Ivybridge Moor, SY5 1WQ",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-10-29",
+    "products": [
+      "ACC-00138",
+      "ACC-00139"
+    ]
+  },
+  {
+    "customer_id": "CUS-00078",
+    "first_name": "Wojciech",
+    "last_name": "Nwosu",
+    "date_of_birth": "1948-07-13",
+    "address": "59 Mill Lane, Millbeck, SY7 8HU",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-13",
+    "products": [
+      "ACC-00140",
+      "ACC-00141"
+    ]
+  },
+  {
+    "customer_id": "CUS-00079",
+    "first_name": "Clive",
+    "last_name": "Kowalczyk",
+    "date_of_birth": "1931-01-13",
+    "address": "71 The Crescent, Elmsworth, SY1 8NH",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-29",
+    "products": [
+      "ACC-00142",
+      "ACC-00143"
+    ]
+  },
+  {
+    "customer_id": "CUS-00080",
+    "first_name": "Joan",
+    "last_name": "Northcote",
+    "date_of_birth": "1952-06-16",
+    "address": "102 Queens Walk, Oxenhope Fold, SY7 4XG",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-22",
+    "products": [
+      "ACC-00144",
+      "ACC-00145"
+    ]
+  },
+  {
+    "customer_id": "CUS-00081",
+    "first_name": "Trevor",
+    "last_name": "Dunmore",
+    "date_of_birth": "1950-10-26",
+    "address": "105 Church Road, Fernhill, SY1 3YY",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-26",
+    "products": [
+      "ACC-00146",
+      "ACC-00147"
+    ]
+  },
+  {
+    "customer_id": "CUS-00082",
+    "first_name": "Valerie",
+    "last_name": "Fenwick",
+    "date_of_birth": "1944-12-12",
+    "address": "98 Station Street, Northwold, SY9 4XL",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-28",
+    "products": [
+      "ACC-00148",
+      "ACC-00149"
+    ]
+  },
+  {
+    "customer_id": "CUS-00083",
+    "first_name": "Priya",
+    "last_name": "Kowalczyk",
+    "date_of_birth": "1946-10-26",
+    "address": "3 Willow Way, Northwold, SY5 9PR",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-11",
+    "products": [
+      "ACC-00150",
+      "ACC-00151"
+    ]
+  },
+  {
+    "customer_id": "CUS-00084",
+    "first_name": "Patricia",
+    "last_name": "Llewellyn",
+    "date_of_birth": "1950-06-28",
+    "address": "99 Rectory Lane, Northwold, SY2 4PX",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-02",
+    "products": [
+      "ACC-00152",
+      "ACC-00153"
+    ]
+  },
+  {
+    "customer_id": "CUS-00085",
+    "first_name": "Arthur",
+    "last_name": "Mahmood",
+    "date_of_birth": "1938-06-27",
+    "address": "53 Mill Lane, Coldharbour Vale, SY7 7SD",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-03",
+    "products": [
+      "ACC-00154",
+      "ACC-00155"
+    ]
+  },
+  {
+    "customer_id": "CUS-00086",
+    "first_name": "Malcolm",
+    "last_name": "Pemberton",
+    "date_of_birth": "1950-01-08",
+    "address": "101 Rectory Lane, Elmsworth, SY9 2TY",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-11-28",
+    "products": [
+      "ACC-00156",
+      "ACC-00157"
+    ]
+  },
+  {
+    "customer_id": "CUS-00087",
+    "first_name": "Valerie",
+    "last_name": "Ashworth",
+    "date_of_birth": "1948-12-08",
+    "address": "62 Rectory Lane, Brackenford, SY9 3HE",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-05",
+    "products": []
+  },
+  {
+    "customer_id": "CUS-00088",
+    "first_name": "Tariq",
+    "last_name": "Chakraborty",
+    "date_of_birth": "1936-04-09",
+    "address": "42 Church Road, Gorsebrook, SY7 1WX",
+    "status": "ACTIVE",
+    "last_customer_activity": "2026-12-10",
+    "products": []
+  }
+]

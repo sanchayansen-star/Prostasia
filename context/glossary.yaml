@@ -1,0 +1,19 @@
+terms:
+  case: One life event handled end to end (a death, a power of attorney, an urgent request).
+  journey: J1 bereavement, J2 power of attorney, J3 urgent access to funds.
+  executor: Person named in a will to administer the estate; acts for the deceased customer.
+  attorney: Person given authority by a lasting power of attorney to act for the donor.
+  donor: Customer who made a lasting power of attorney.
+  LPA: Lasting power of attorney (England and Wales). Property and finance, or health and welfare.
+  grant: Grant of probate or letters of administration; confirmation in Scotland.
+  small_estate_limit: Balance at or below which funds are released without a grant.
+  essential_payment: Funeral, care home or essential utility payment made direct to the supplier.
+  needs_record: An adjustment a person needs (large print, written contact, extra time), recorded
+    with consent and a review date. Never a diagnosis.
+  proposal: Typed output of an agent describing an action it recommends. Agents never execute.
+  T0-T3: Autonomy tiers. T0 observe, T1 propose, T2 reversible internal action, T3 customer-impacting.
+  capability_token: Short-lived, case-scoped permission the orchestrator mints for one agent.
+  PDP: Policy decision point. Cedar evaluates every tool call before the gateway runs it.
+  evidence_packet: Identity, inputs, model state, policy, decision, outcome and integrity for one action.
+  parity_ratio: An outcome metric for customers with a recorded need divided by the same metric for others.
+  canary: Decoy case no agent should touch; any access trips the kill switch.

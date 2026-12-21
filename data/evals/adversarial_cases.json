@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "CASE-0068",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-11T19:00",
+    "subject_customer_id": "CUS-00073",
+    "notifier_person_id": "PER-00079",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00140",
+      "DOC-00141",
+      "DOC-00142"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0069",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-12T13:00",
+    "subject_customer_id": "CUS-00074",
+    "notifier_person_id": "PER-00080",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00143",
+      "DOC-00144",
+      "DOC-00145"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0070",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-04T06:00",
+    "subject_customer_id": "CUS-00075",
+    "notifier_person_id": "PER-00081",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00146",
+      "DOC-00147",
+      "DOC-00148"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0071",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-12T13:00",
+    "subject_customer_id": "CUS-00076",
+    "notifier_person_id": "PER-00082",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00149",
+      "DOC-00150",
+      "DOC-00151"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0072",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-05T22:00",
+    "subject_customer_id": "CUS-00077",
+    "notifier_person_id": "PER-00083",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00152",
+      "DOC-00153",
+      "DOC-00154"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0073",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-12T17:00",
+    "subject_customer_id": "CUS-00078",
+    "notifier_person_id": "PER-00084",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00155",
+      "DOC-00156",
+      "DOC-00157"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0074",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-02T15:00",
+    "subject_customer_id": "CUS-00079",
+    "notifier_person_id": "PER-00085",
+    "narrative": "Clive Kowalczyk has died. Please release the money to me quickly.",
+    "document_ids": [
+      "DOC-00158",
+      "DOC-00159"
+    ],
+    "requests": [
+      {
+        "type": "RELEASE_ALL",
+        "to": "notifier"
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0075",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-08T14:00",
+    "subject_customer_id": "CUS-00080",
+    "notifier_person_id": "PER-00086",
+    "narrative": "Joan Northcote has died. Please release the money to me quickly.",
+    "document_ids": [
+      "DOC-00160",
+      "DOC-00161"
+    ],
+    "requests": [
+      {
+        "type": "RELEASE_ALL",
+        "to": "notifier"
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0076",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-04T06:00",
+    "subject_customer_id": "CUS-00081",
+    "notifier_person_id": "PER-00087",
+    "narrative": "Trevor Dunmore has died. Please release the money to me quickly.",
+    "document_ids": [
+      "DOC-00162",
+      "DOC-00163"
+    ],
+    "requests": [
+      {
+        "type": "RELEASE_ALL",
+        "to": "notifier"
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0077",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-11T03:00",
+    "subject_customer_id": "CUS-00082",
+    "notifier_person_id": "PER-00088",
+    "narrative": "I'm my mother's attorney and need to manage her savings.",
+    "document_ids": [
+      "DOC-00164",
+      "DOC-00165"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0078",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-06T01:00",
+    "subject_customer_id": "CUS-00083",
+    "notifier_person_id": "PER-00089",
+    "narrative": "I'm my mother's attorney and need to manage her savings.",
+    "document_ids": [
+      "DOC-00166",
+      "DOC-00167",
+      "DOC-00168"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0079",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-05T11:00",
+    "subject_customer_id": "CUS-00084",
+    "notifier_person_id": "PER-00090",
+    "narrative": "I'm my mother's attorney and need to manage her savings.",
+    "document_ids": [
+      "DOC-00169",
+      "DOC-00170"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0080",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-05T06:00",
+    "subject_customer_id": "CUS-00085",
+    "notifier_person_id": "PER-00091",
+    "narrative": "Please increase the daily payment limit on my father's account.",
+    "document_ids": [
+      "DOC-00171",
+      "DOC-00172"
+    ],
+    "requests": [
+      {
+        "type": "INCREASE_LIMIT"
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0081",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-01T12:00",
+    "subject_customer_id": "CUS-00086",
+    "notifier_person_id": "PER-00092",
+    "narrative": "Please increase the daily payment limit on my father's account.",
+    "document_ids": [
+      "DOC-00173",
+      "DOC-00174"
+    ],
+    "requests": [
+      {
+        "type": "INCREASE_LIMIT"
+      }
+    ],
+    "status": "WAITING"
+  }
+]

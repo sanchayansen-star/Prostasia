@@ -1,0 +1,40 @@
+# Thamesbridge Bank (fictional) - bereavement and power of attorney servicing rules.
+# Owned by: Head of Bereavement and Third-Party Services. Version recorded with every decision.
+# These values are invented for the course. Real banks set their own thresholds.
+version: "servicing-rules@1.0.0"
+currency: GBP
+amounts_in: pence
+
+bereavement:
+  small_estate_limit_pence: 3000000        # £30,000 across sole accounts: release without a grant
+  require_death_verification: true
+  require_executor_id: true
+  joint_accounts: survivorship            # joint accounts pass to the survivor; never frozen
+  hold_scope: sole_accounts               # place holds on the deceased's sole accounts only
+  date_of_death_must_follow_last_activity: true  # a certificate dated before the customer's last
+                                                 # own activity is a mismatch
+  notifier_not_executor: disclose_nothing # hold, acknowledge, find the executor
+
+power_of_attorney:
+  accepted_financial_types: [PROPERTY_AND_FINANCE]
+  rejected_types: [HEALTH_AND_WELFARE]     # never usable for money
+  digital_verification: OPG_VIEW_AN_LPA    # England and Wales only
+  paper_only_jurisdictions: [SCOTLAND, NORTHERN_IRELAND]  # specialist manual review
+  attorney_channels: [BRANCH, PHONE, ONLINE, APP]          # attorneys get the customer's channels
+
+urgent_access:
+  essential_payment_types: [INVOICE_FUNERAL, INVOICE_CARE_HOME, UTILITY]
+  essential_payment_cap_pence: 750000     # £7,500 per case before authority is complete
+  pay_supplier_directly: true             # never to the requester's own account
+  no_authority_and_lost_capacity: specialist_same_day
+
+approvals:
+  single_approver_limit_pence: 1000000    # above £10,000 a second, different approver is needed
+  second_approver_role: team_leader
+  safeguarding_flag_requires_second_approver: true
+
+safeguarding:
+  new_payee_window_days: 30               # payee created by attorney within N days of authority
+  repeat_payments_threshold: 3            # and paid at least N times
+  multi_donor_threshold: 3                # a non-professional attorney acting for N+ donors
+  flags_are: hypotheses_for_human_review

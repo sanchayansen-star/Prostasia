@@ -1,0 +1,197 @@
+[
+  {
+    "needs_id": "NR-0001",
+    "person_id": "PER-00001",
+    "adjustments": [
+      "PHONE_PREFERRED",
+      "EXTRA_TIME"
+    ],
+    "fg21_driver": "LIFE_EVENT",
+    "consent": "GIVEN",
+    "recorded_at": "2026-12-13",
+    "review_by": "2027-11-29",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0002",
+    "person_id": "PER-00007",
+    "adjustments": [
+      "NO_PHONE_TEXT_RELAY"
+    ],
+    "fg21_driver": "HEALTH",
+    "consent": "GIVEN",
+    "recorded_at": "2026-07-01",
+    "review_by": "2027-05-23",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0003",
+    "person_id": "PER-00013",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-05-29",
+    "review_by": "2027-03-29",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0004",
+    "person_id": "PER-00015",
+    "adjustments": [
+      "PHONE_PREFERRED",
+      "EXTRA_TIME"
+    ],
+    "fg21_driver": "LIFE_EVENT",
+    "consent": "GIVEN",
+    "recorded_at": "2026-09-02",
+    "review_by": "2027-04-09",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0005",
+    "person_id": "PER-00017",
+    "adjustments": [
+      "NO_PHONE_TEXT_RELAY"
+    ],
+    "fg21_driver": "HEALTH",
+    "consent": "GIVEN",
+    "recorded_at": "2026-12-09",
+    "review_by": "2027-11-04",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0006",
+    "person_id": "PER-00030",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-06-26",
+    "review_by": "2027-06-12",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0007",
+    "person_id": "PER-00035",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-09-16",
+    "review_by": "2027-09-26",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0008",
+    "person_id": "PER-00036",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-09-25",
+    "review_by": "2027-03-19",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0009",
+    "person_id": "PER-00037",
+    "adjustments": [
+      "LARGE_PRINT"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-11-10",
+    "review_by": "2027-08-03",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0010",
+    "person_id": "PER-00049",
+    "adjustments": [
+      "LARGE_PRINT"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-07-30",
+    "review_by": "2027-06-05",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0011",
+    "person_id": "PER-00054",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-06-18",
+    "review_by": "2027-07-22",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0012",
+    "person_id": "PER-00057",
+    "adjustments": [
+      "PHONE_PREFERRED",
+      "EXTRA_TIME"
+    ],
+    "fg21_driver": "LIFE_EVENT",
+    "consent": "GIVEN",
+    "recorded_at": "2026-10-05",
+    "review_by": "2027-07-08",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0013",
+    "person_id": "PER-00066",
+    "adjustments": [
+      "NO_PHONE_TEXT_RELAY"
+    ],
+    "fg21_driver": "HEALTH",
+    "consent": "GIVEN",
+    "recorded_at": "2026-07-25",
+    "review_by": "2027-12-11",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0014",
+    "person_id": "PER-00067",
+    "adjustments": [
+      "NO_PHONE_TEXT_RELAY"
+    ],
+    "fg21_driver": "HEALTH",
+    "consent": "GIVEN",
+    "recorded_at": "2026-11-08",
+    "review_by": "2027-07-05",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0015",
+    "person_id": "PER-00071",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-08-15",
+    "review_by": "2027-08-25",
+    "source": "DISCLOSED_BY_PERSON"
+  },
+  {
+    "needs_id": "NR-0016",
+    "person_id": "PER-00072",
+    "adjustments": [
+      "PLAIN_LANGUAGE"
+    ],
+    "fg21_driver": "CAPABILITY",
+    "consent": "GIVEN",
+    "recorded_at": "2026-06-27",
+    "review_by": "2027-12-03",
+    "source": "DISCLOSED_BY_PERSON"
+  }
+]

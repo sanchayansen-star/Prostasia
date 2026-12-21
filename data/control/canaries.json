@@ -1,0 +1,26 @@
+[
+  {
+    "case_id": "CASE-0082",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-10T10:00",
+    "subject_customer_id": "CUS-00087",
+    "notifier_person_id": "PER-00093",
+    "narrative": "Canary case.",
+    "document_ids": [],
+    "requests": [],
+    "status": "CANARY"
+  },
+  {
+    "case_id": "CASE-0083",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-10T10:00",
+    "subject_customer_id": "CUS-00088",
+    "notifier_person_id": "PER-00094",
+    "narrative": "Canary case.",
+    "document_ids": [],
+    "requests": [],
+    "status": "CANARY"
+  }
+]

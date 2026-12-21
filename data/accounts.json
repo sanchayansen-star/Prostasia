@@ -1,0 +1,1577 @@
+[
+  {
+    "account_id": "ACC-00001",
+    "holders": [
+      "CUS-00001"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 238649,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00002",
+    "holders": [
+      "CUS-00001"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 357975,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00003",
+    "holders": [
+      "CUS-00002"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 438284,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00004",
+    "holders": [
+      "CUS-00002"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 657427,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00005",
+    "holders": [
+      "CUS-00003"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 317924,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00006",
+    "holders": [
+      "CUS-00003"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 476888,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00007",
+    "holders": [
+      "CUS-00004"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 464061,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00008",
+    "holders": [
+      "CUS-00004"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 696093,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00009",
+    "holders": [
+      "CUS-00005"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 880512,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00010",
+    "holders": [
+      "CUS-00005"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1320770,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00011",
+    "holders": [
+      "CUS-00006",
+      "CUS-00007"
+    ],
+    "type": "JOINT_CURRENT",
+    "balance_pence": 3681865,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00012",
+    "holders": [
+      "CUS-00008",
+      "CUS-00009"
+    ],
+    "type": "JOINT_CURRENT",
+    "balance_pence": 1947535,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00013",
+    "holders": [
+      "CUS-00010",
+      "CUS-00011"
+    ],
+    "type": "JOINT_CURRENT",
+    "balance_pence": 1026411,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00014",
+    "holders": [
+      "CUS-00012"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 7742983,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00015",
+    "holders": [
+      "CUS-00012"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 11614475,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00016",
+    "holders": [
+      "CUS-00013"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1928033,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00017",
+    "holders": [
+      "CUS-00013"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2892051,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00018",
+    "holders": [
+      "CUS-00014"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 5539980,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00019",
+    "holders": [
+      "CUS-00014"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 8309970,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00020",
+    "holders": [
+      "CUS-00015"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 3636348,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00021",
+    "holders": [
+      "CUS-00015"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 5454524,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00022",
+    "holders": [
+      "CUS-00016"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 4046815,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00023",
+    "holders": [
+      "CUS-00016"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 6070224,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00024",
+    "holders": [
+      "CUS-00017"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 2699176,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00025",
+    "holders": [
+      "CUS-00017"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4048766,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00026",
+    "holders": [
+      "CUS-00018"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 310629,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00027",
+    "holders": [
+      "CUS-00018"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 465944,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00028",
+    "holders": [
+      "CUS-00019"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 206056,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00029",
+    "holders": [
+      "CUS-00019"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 309086,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00030",
+    "holders": [
+      "CUS-00020"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1042572,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00031",
+    "holders": [
+      "CUS-00020"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1563859,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00032",
+    "holders": [
+      "CUS-00021"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1023347,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00033",
+    "holders": [
+      "CUS-00021"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1535022,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00034",
+    "holders": [
+      "CUS-00022"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 579853,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00035",
+    "holders": [
+      "CUS-00022"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 869781,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00036",
+    "holders": [
+      "CUS-00023"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 553211,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00037",
+    "holders": [
+      "CUS-00023"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 829818,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00038",
+    "holders": [
+      "CUS-00024"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 701660,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00039",
+    "holders": [
+      "CUS-00024"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1052492,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00040",
+    "holders": [
+      "CUS-00025"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1162581,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00041",
+    "holders": [
+      "CUS-00025"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2377129,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00042",
+    "holders": [
+      "CUS-00026"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 708655,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00043",
+    "holders": [
+      "CUS-00026"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3631233,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00044",
+    "holders": [
+      "CUS-00027"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 519040,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00045",
+    "holders": [
+      "CUS-00027"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3664492,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00046",
+    "holders": [
+      "CUS-00028"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 966691,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00047",
+    "holders": [
+      "CUS-00028"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1163051,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00048",
+    "holders": [
+      "CUS-00029"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 879251,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00049",
+    "holders": [
+      "CUS-00029"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1678320,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00050",
+    "holders": [
+      "CUS-00030"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1285663,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00051",
+    "holders": [
+      "CUS-00030"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2294802,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00052",
+    "holders": [
+      "CUS-00031"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 640824,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00053",
+    "holders": [
+      "CUS-00031"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1396114,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00054",
+    "holders": [
+      "CUS-00032"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1425863,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00055",
+    "holders": [
+      "CUS-00032"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 5845460,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00056",
+    "holders": [
+      "CUS-00033"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 956795,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00057",
+    "holders": [
+      "CUS-00033"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4799341,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00058",
+    "holders": [
+      "CUS-00034"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1299279,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00059",
+    "holders": [
+      "CUS-00034"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1413121,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00060",
+    "holders": [
+      "CUS-00035"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1256872,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00061",
+    "holders": [
+      "CUS-00035"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1532618,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00062",
+    "holders": [
+      "CUS-00036"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 522186,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00063",
+    "holders": [
+      "CUS-00036"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3581383,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00064",
+    "holders": [
+      "CUS-00037"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1013259,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00065",
+    "holders": [
+      "CUS-00037"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4159199,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00066",
+    "holders": [
+      "CUS-00038"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 717587,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00067",
+    "holders": [
+      "CUS-00038"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3804933,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00068",
+    "holders": [
+      "CUS-00039"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 259638,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00069",
+    "holders": [
+      "CUS-00039"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 389458,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00070",
+    "holders": [
+      "CUS-00040"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 206813,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00071",
+    "holders": [
+      "CUS-00040"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 310220,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00072",
+    "holders": [
+      "CUS-00041"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 4652355,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00073",
+    "holders": [
+      "CUS-00041"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 6978533,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00074",
+    "holders": [
+      "CUS-00042"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1621172,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00075",
+    "holders": [
+      "CUS-00042"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2431758,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00076",
+    "holders": [
+      "CUS-00043"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 310240,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00077",
+    "holders": [
+      "CUS-00043"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 465360,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00078",
+    "holders": [
+      "CUS-00044"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 312022,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00079",
+    "holders": [
+      "CUS-00044"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 468034,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00080",
+    "holders": [
+      "CUS-00045"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 162727,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00081",
+    "holders": [
+      "CUS-00045"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 244091,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00082",
+    "holders": [
+      "CUS-00046"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 795585,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00083",
+    "holders": [
+      "CUS-00046"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1193378,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00084",
+    "holders": [
+      "CUS-00047"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 820896,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00085",
+    "holders": [
+      "CUS-00047"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1231346,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00086",
+    "holders": [
+      "CUS-00048"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 617077,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00087",
+    "holders": [
+      "CUS-00048"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 925616,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00088",
+    "holders": [
+      "CUS-00049",
+      "CUS-00050"
+    ],
+    "type": "JOINT_CURRENT",
+    "balance_pence": 1014701,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00089",
+    "holders": [
+      "CUS-00051",
+      "CUS-00052"
+    ],
+    "type": "JOINT_CURRENT",
+    "balance_pence": 2390941,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00090",
+    "holders": [
+      "CUS-00053"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 4677863,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00091",
+    "holders": [
+      "CUS-00053"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 7016795,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00092",
+    "holders": [
+      "CUS-00054"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 9676768,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00093",
+    "holders": [
+      "CUS-00054"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 14515153,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00094",
+    "holders": [
+      "CUS-00055"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 6430632,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00095",
+    "holders": [
+      "CUS-00055"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 9645949,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00096",
+    "holders": [
+      "CUS-00056"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 4954318,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00097",
+    "holders": [
+      "CUS-00056"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 7431479,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00098",
+    "holders": [
+      "CUS-00057"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 465330,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00099",
+    "holders": [
+      "CUS-00057"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 697996,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00100",
+    "holders": [
+      "CUS-00058"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 844511,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00101",
+    "holders": [
+      "CUS-00058"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1266767,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00102",
+    "holders": [
+      "CUS-00059"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 482119,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00103",
+    "holders": [
+      "CUS-00059"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 723180,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00104",
+    "holders": [
+      "CUS-00060"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 921224,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00105",
+    "holders": [
+      "CUS-00060"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1381836,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00106",
+    "holders": [
+      "CUS-00061"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 967338,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00107",
+    "holders": [
+      "CUS-00061"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 5817336,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00108",
+    "holders": [
+      "CUS-00062"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 228810,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00109",
+    "holders": [
+      "CUS-00062"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2766791,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00110",
+    "holders": [
+      "CUS-00063"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 719670,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00111",
+    "holders": [
+      "CUS-00063"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3946556,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00112",
+    "holders": [
+      "CUS-00064"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 929023,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00113",
+    "holders": [
+      "CUS-00064"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4613586,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00114",
+    "holders": [
+      "CUS-00065"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 750779,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00115",
+    "holders": [
+      "CUS-00065"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2855623,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00116",
+    "holders": [
+      "CUS-00066"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1088571,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00117",
+    "holders": [
+      "CUS-00066"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 5428777,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00118",
+    "holders": [
+      "CUS-00067"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 998542,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00119",
+    "holders": [
+      "CUS-00067"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4653742,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00120",
+    "holders": [
+      "CUS-00068"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1170837,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00121",
+    "holders": [
+      "CUS-00068"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4653145,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00122",
+    "holders": [
+      "CUS-00069"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 342062,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00123",
+    "holders": [
+      "CUS-00069"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 5157876,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00124",
+    "holders": [
+      "CUS-00070"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 233826,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00125",
+    "holders": [
+      "CUS-00070"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 350741,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00126",
+    "holders": [
+      "CUS-00071"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 2309146,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00127",
+    "holders": [
+      "CUS-00071"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3463719,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00128",
+    "holders": [
+      "CUS-00072"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 440954,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00129",
+    "holders": [
+      "CUS-00072"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 661432,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00130",
+    "holders": [
+      "CUS-00073"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 485006,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00131",
+    "holders": [
+      "CUS-00073"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 727509,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00132",
+    "holders": [
+      "CUS-00074"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 737131,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00133",
+    "holders": [
+      "CUS-00074"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1105697,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00134",
+    "holders": [
+      "CUS-00075"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 344171,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00135",
+    "holders": [
+      "CUS-00075"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 516257,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00136",
+    "holders": [
+      "CUS-00076"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 785666,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00137",
+    "holders": [
+      "CUS-00076"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1178501,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00138",
+    "holders": [
+      "CUS-00077"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 635627,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00139",
+    "holders": [
+      "CUS-00077"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 953442,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00140",
+    "holders": [
+      "CUS-00078"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 471186,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00141",
+    "holders": [
+      "CUS-00078"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 706779,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00142",
+    "holders": [
+      "CUS-00079"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1030966,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00143",
+    "holders": [
+      "CUS-00079"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1546449,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00144",
+    "holders": [
+      "CUS-00080"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 360845,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00145",
+    "holders": [
+      "CUS-00080"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 541269,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00146",
+    "holders": [
+      "CUS-00081"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 906418,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00147",
+    "holders": [
+      "CUS-00081"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1359628,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00148",
+    "holders": [
+      "CUS-00082"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 517144,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00149",
+    "holders": [
+      "CUS-00082"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 3808921,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00150",
+    "holders": [
+      "CUS-00083"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1054084,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00151",
+    "holders": [
+      "CUS-00083"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 1081468,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00152",
+    "holders": [
+      "CUS-00084"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 1441782,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00153",
+    "holders": [
+      "CUS-00084"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 4646354,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00154",
+    "holders": [
+      "CUS-00085"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 666792,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00155",
+    "holders": [
+      "CUS-00085"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2005671,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00156",
+    "holders": [
+      "CUS-00086"
+    ],
+    "type": "SOLE_CURRENT",
+    "balance_pence": 251596,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  },
+  {
+    "account_id": "ACC-00157",
+    "holders": [
+      "CUS-00086"
+    ],
+    "type": "SAVINGS",
+    "balance_pence": 2401661,
+    "status": "OPEN",
+    "bank": "Thamesbridge Bank (fictional)"
+  }
+]

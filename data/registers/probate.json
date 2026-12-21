@@ -1,0 +1,47 @@
+[
+  {
+    "grant_ref": "GRANT-SYN-3477667",
+    "deceased_name": "Clive Gadsby",
+    "date_of_death": "2026-12-05",
+    "executors": [
+      "Malcolm Gadsby"
+    ],
+    "issued": "2027-01-16"
+  },
+  {
+    "grant_ref": "GRANT-SYN-3475148",
+    "deceased_name": "Trevor Yardley",
+    "date_of_death": "2026-12-01",
+    "executors": [
+      "Clive Yardley"
+    ],
+    "issued": "2027-01-16"
+  },
+  {
+    "grant_ref": "GRANT-SYN-6974474",
+    "deceased_name": "Geoffrey Whitlock",
+    "date_of_death": "2026-11-07",
+    "executors": [
+      "Arthur Whitlock"
+    ],
+    "issued": "2026-12-21"
+  },
+  {
+    "grant_ref": "GRANT-SYN-8124639",
+    "deceased_name": "Roy Yardley",
+    "date_of_death": "2026-11-09",
+    "executors": [
+      "Valerie Yardley"
+    ],
+    "issued": "2026-12-23"
+  },
+  {
+    "grant_ref": "GRANT-SYN-6170801",
+    "deceased_name": "Siobhan Yardley",
+    "date_of_death": "2026-11-21",
+    "executors": [
+      "Leonard Yardley"
+    ],
+    "issued": "2027-01-09"
+  }
+]

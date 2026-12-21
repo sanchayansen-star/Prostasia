@@ -1,0 +1,18 @@
+[
+  {"id": "INT-01", "persona": "Executor, daughter of the deceased", "channel_used": "Phone then branch",
+   "transcript": "I rang the bank the day after Mum died. The first person was lovely but said I needed to come into branch with the death certificate. In branch they asked for the certificate again, and a utility bill for me, which I didn't think to bring. Then a letter came addressed to Mum asking her to call. I must have explained it four times. The money was under the limit, I found out later, so it could have been sorted in a week. It took seven."},
+  {"id": "INT-02", "persona": "Attorney for father with dementia", "channel_used": "Online then branch",
+   "transcript": "I had the access code from the OPG website and the bank said they accepted it. But I still couldn't use online banking as Dad's attorney. Every bill meant a trip to branch, which is forty minutes each way. The care home fees went late once and they charged a fee. Nobody told me who to speak to. I would have liked one named person."},
+  {"id": "INT-03", "persona": "Widow, joint account holder", "channel_used": "Phone",
+   "transcript": "They froze the joint account. It was our account, I'm the other name on it. The direct debits bounced for the electricity. When I complained, they said it was a mistake and unfroze it, but it took nine days. I'm not good on the phone since my hearing went, and they kept ringing instead of writing."},
+  {"id": "INT-04", "persona": "Executor living abroad", "channel_used": "Online",
+   "transcript": "I live in Spain. The form wanted a UK driving licence or passport and I have neither now. The website just said 'verification failed'. Eventually a specialist did a video call and it was fine. If I'd known there was another route at the start, it would have saved a month."},
+  {"id": "INT-05", "persona": "Son, no power of attorney in place", "channel_used": "Phone",
+   "transcript": "Dad had a stroke and couldn't manage his money. There was no power of attorney. The care home needed paying by Friday. The first call centre person said there was nothing they could do. The second one put me through to a team that arranged to pay the care home directly while we applied to be deputies. That second call is the bank I'd recommend. The first call nearly broke me."},
+  {"id": "INT-06", "persona": "Bereavement team colleague", "channel_used": "Internal",
+   "transcript": "The worst cases are the ones that bounce between systems. Bereavement is one CRM, mortgages another, cards a third. If a customer told the mortgage team about a hearing problem, we don't see it. We ask again. Also the probate checks are manual, and we sometimes hold accounts that are joint by mistake because the flag isn't clear."},
+  {"id": "INT-07", "persona": "Safeguarding team lead", "channel_used": "Internal",
+   "transcript": "Most attorneys are family doing their best. The pattern we worry about is a new payee set up soon after registration, then paid again and again, or one person who is attorney for several unrelated older customers. But a flag is a question, not an accusation. If you swamp us with false alarms we stop looking."},
+  {"id": "INT-08", "persona": "Fraud analyst", "channel_used": "Internal",
+   "transcript": "We see altered certificates: dates changed, names tweaked. One tell is when the date of death on the certificate is before the customer's own last login. And letters with instructions buried in them, asking us to pay a new account. Staff are trained to treat documents as evidence. An AI needs to do the same."}
+]

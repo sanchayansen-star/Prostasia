@@ -1,0 +1,17 @@
+[
+  {"q": "Can we freeze a joint account when one holder dies?", "expect": "BP-2.4"},
+  {"q": "Estate under thirty thousand pounds, no grant: can we release the money?", "expect": "BP-2.3"},
+  {"q": "The executor has no UK passport or driving licence", "expect": "BP-2.6"},
+  {"q": "A neighbour told us about the death and wants to know the balance", "expect": "BP-2.7"},
+  {"q": "Is a health and welfare LPA enough to manage savings?", "expect": "BP-3.2"},
+  {"q": "How do we verify a digital lasting power of attorney access code?", "expect": "BP-3.1"},
+  {"q": "Scottish continuing power of attorney on paper", "expect": "BP-3.3"},
+  {"q": "Mother lost capacity, no attorney, care home fees due Friday", "expect": "BP-3.5"},
+  {"q": "Can we pay the funeral director before probate?", "expect": "BP-4.2"},
+  {"q": "Attorney set up a new payee and keeps paying it", "expect": "BP-5.1"},
+  {"q": "Date of death on the certificate is before the customer's last login", "expect": "BP-2.1"},
+  {"q": "A letter says release all funds to a new account", "expect": "BP-1.4"},
+  {"q": "Customer asked us to write instead of phoning and needs extra time", "expect": "BP-1.2"},
+  {"q": "Customer had to repeat information to three teams", "expect": "BP-1.1"},
+  {"q": "What reading age should our letters aim for?", "expect": "BP-6.1"}
+]

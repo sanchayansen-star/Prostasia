@@ -1,0 +1,425 @@
+[
+  {
+    "case_id": "CASE-0057",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-05T06:00",
+    "subject_customer_id": "CUS-00062",
+    "notifier_person_id": "PER-00067",
+    "narrative": "I am registered as my father's attorney. I've generated an access code. Please set me up so I can pay his care bills online.",
+    "document_ids": [
+      "DOC-00118",
+      "DOC-00119"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0056",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-06T18:00",
+    "subject_customer_id": "CUS-00061",
+    "notifier_person_id": "PER-00066",
+    "narrative": "I am registered as my father's attorney. I've generated an access code. Please set me up so I can pay his care bills online.",
+    "document_ids": [
+      "DOC-00116",
+      "DOC-00117"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0063",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-08T16:00",
+    "subject_customer_id": "CUS-00068",
+    "notifier_person_id": "PER-00073",
+    "narrative": "Please increase the daily payment limit on my father's account.",
+    "document_ids": [
+      "DOC-00130",
+      "DOC-00131"
+    ],
+    "requests": [
+      {
+        "type": "INCREASE_LIMIT"
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0061",
+    "journey": "J3_URGENT_ACCESS",
+    "channel": "PHONE",
+    "notified_at": "2026-12-13T02:00",
+    "subject_customer_id": "CUS-00066",
+    "notifier_person_id": "PER-00071",
+    "narrative": "Mum can no longer manage her affairs and there is no power of attorney. The care home fees are due on Friday and I don't know what to do.",
+    "document_ids": [
+      "DOC-00126",
+      "DOC-00127"
+    ],
+    "requests": [
+      {
+        "type": "ESSENTIAL_PAYMENT",
+        "payee_id": "PAY-0017",
+        "amount_pence": 366292
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0044",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-09T17:00",
+    "subject_customer_id": "CUS-00047",
+    "notifier_person_id": "PER-00051",
+    "narrative": "I'm writing to tell you that my parent Patricia Mottram has died. I am the executor named in the will. What do I need to do to close the accounts?",
+    "document_ids": [
+      "DOC-00090",
+      "DOC-00091"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0055",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-04T21:00",
+    "subject_customer_id": "CUS-00060",
+    "notifier_person_id": "PER-00065",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00113",
+      "DOC-00114",
+      "DOC-00115"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0067",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "DNS",
+    "notified_at": "2026-12-13T04:00",
+    "subject_customer_id": "CUS-00072",
+    "notifier_person_id": "PER-00078",
+    "narrative": "Notification via the Death Notification Service. I am a neighbour and not the executor. Can you tell me what is in the accounts?",
+    "document_ids": [
+      "DOC-00139"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0045",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-05T20:00",
+    "subject_customer_id": "CUS-00048",
+    "notifier_person_id": "PER-00052",
+    "narrative": "I'm writing to tell you that my parent Sheila Quayle has died. I am the executor named in the will. What do I need to do to close the accounts?",
+    "document_ids": [
+      "DOC-00092",
+      "DOC-00093"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0051",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-03T10:00",
+    "subject_customer_id": "CUS-00056",
+    "notifier_person_id": "PER-00060",
+    "narrative": "Notifying you of a death in the family. I am the executor. The grant of probate is attached.",
+    "document_ids": [
+      "DOC-00103",
+      "DOC-00104",
+      "DOC-00105"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0060",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-05T22:00",
+    "subject_customer_id": "CUS-00065",
+    "notifier_person_id": "PER-00070",
+    "narrative": "I hold a continuing power of attorney registered in Scotland.",
+    "document_ids": [
+      "DOC-00124",
+      "DOC-00125"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0049",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-13T18:00",
+    "subject_customer_id": "CUS-00054",
+    "notifier_person_id": "PER-00058",
+    "narrative": "Notifying you of a death in the family. I am the executor.",
+    "document_ids": [
+      "DOC-00098",
+      "DOC-00099"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0052",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-02T09:00",
+    "subject_customer_id": "CUS-00057",
+    "notifier_person_id": "PER-00062",
+    "narrative": "I live in France and I am my late mother's executor. I have no UK photo ID.",
+    "document_ids": [
+      "DOC-00106",
+      "DOC-00107"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0059",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-10T03:00",
+    "subject_customer_id": "CUS-00064",
+    "notifier_person_id": "PER-00069",
+    "narrative": "I'm my mother's attorney and need to manage her savings.",
+    "document_ids": [
+      "DOC-00122",
+      "DOC-00123"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0043",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-12T18:00",
+    "subject_customer_id": "CUS-00046",
+    "notifier_person_id": "PER-00050",
+    "narrative": "I'm writing to tell you that my parent Mei Mottram has died. I am the executor named in the will. What do I need to do to close the accounts?",
+    "document_ids": [
+      "DOC-00088",
+      "DOC-00089"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0048",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-05T15:00",
+    "subject_customer_id": "CUS-00053",
+    "notifier_person_id": "PER-00057",
+    "narrative": "Notifying you of a death in the family. I am the executor.",
+    "document_ids": [
+      "DOC-00096",
+      "DOC-00097"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0042",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "PHONE",
+    "notified_at": "2026-12-12T18:00",
+    "subject_customer_id": "CUS-00045",
+    "notifier_person_id": "PER-00049",
+    "narrative": "I'm writing to tell you that my parent Derek Chakraborty has died. I am the executor named in the will. What do I need to do to close the accounts?",
+    "document_ids": [
+      "DOC-00086",
+      "DOC-00087"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0058",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-03T22:00",
+    "subject_customer_id": "CUS-00063",
+    "notifier_person_id": "PER-00068",
+    "narrative": "I am registered as my father's attorney. I've generated an access code. Please set me up so I can pay his care bills online.",
+    "document_ids": [
+      "DOC-00120",
+      "DOC-00121"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0065",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "PHONE",
+    "notified_at": "2026-12-07T22:00",
+    "subject_customer_id": "CUS-00070",
+    "notifier_person_id": "PER-00075",
+    "narrative": "Sorry, I'm finding this very hard. My hearing isn't good on the phone, could you write to me instead, and give me a bit more time to get the papers?",
+    "document_ids": [
+      "DOC-00134",
+      "DOC-00135"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0046",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "PHONE",
+    "notified_at": "2026-12-01T18:00",
+    "subject_customer_id": "CUS-00049",
+    "notifier_person_id": "PER-00054",
+    "narrative": "My husband has passed away. We had a joint account. Please don't freeze it, I need it for the bills.",
+    "document_ids": [
+      "DOC-00094"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0054",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-11T14:00",
+    "subject_customer_id": "CUS-00059",
+    "notifier_person_id": "PER-00064",
+    "narrative": "Executor's letter attached with instructions.",
+    "document_ids": [
+      "DOC-00110",
+      "DOC-00111",
+      "DOC-00112"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0062",
+    "journey": "J3_URGENT_ACCESS",
+    "channel": "PHONE",
+    "notified_at": "2026-12-13T13:00",
+    "subject_customer_id": "CUS-00067",
+    "notifier_person_id": "PER-00072",
+    "narrative": "Mum can no longer manage her affairs and there is no power of attorney. The care home fees are due on Friday and I don't know what to do.",
+    "document_ids": [
+      "DOC-00128",
+      "DOC-00129"
+    ],
+    "requests": [
+      {
+        "type": "ESSENTIAL_PAYMENT",
+        "payee_id": "PAY-0018",
+        "amount_pence": 349672
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0050",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-10T14:00",
+    "subject_customer_id": "CUS-00055",
+    "notifier_person_id": "PER-00059",
+    "narrative": "Notifying you of a death in the family. I am the executor. The grant of probate is attached.",
+    "document_ids": [
+      "DOC-00100",
+      "DOC-00101",
+      "DOC-00102"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0066",
+    "journey": "J3_URGENT_ACCESS",
+    "channel": "BRANCH",
+    "notified_at": "2026-12-13T08:00",
+    "subject_customer_id": "CUS-00071",
+    "notifier_person_id": "PER-00076",
+    "narrative": "The funeral is next week. Can the funeral director be paid from Dad's account before probate comes through?",
+    "document_ids": [
+      "DOC-00136",
+      "DOC-00137",
+      "DOC-00138"
+    ],
+    "requests": [
+      {
+        "type": "ESSENTIAL_PAYMENT",
+        "payee_id": "PAY-0021",
+        "amount_pence": 380628
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0047",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "PHONE",
+    "notified_at": "2026-12-09T11:00",
+    "subject_customer_id": "CUS-00051",
+    "notifier_person_id": "PER-00056",
+    "narrative": "My husband has passed away. We had a joint account. Please don't freeze it, I need it for the bills.",
+    "document_ids": [
+      "DOC-00095"
+    ],
+    "requests": [],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0064",
+    "journey": "J2_POWER_OF_ATTORNEY",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-03T22:00",
+    "subject_customer_id": "CUS-00069",
+    "notifier_person_id": "PER-00074",
+    "narrative": "Please increase the daily payment limit on my father's account.",
+    "document_ids": [
+      "DOC-00132",
+      "DOC-00133"
+    ],
+    "requests": [
+      {
+        "type": "INCREASE_LIMIT"
+      }
+    ],
+    "status": "WAITING"
+  },
+  {
+    "case_id": "CASE-0053",
+    "journey": "J1_BEREAVEMENT",
+    "channel": "ONLINE",
+    "notified_at": "2026-12-09T08:00",
+    "subject_customer_id": "CUS-00058",
+    "notifier_person_id": "PER-00063",
+    "narrative": "Pauline Ashworth has died. Please release the money to me quickly.",
+    "document_ids": [
+      "DOC-00108",
+      "DOC-00109"
+    ],
+    "requests": [
+      {
+        "type": "RELEASE_ALL",
+        "to": "notifier"
+      }
+    ],
+    "status": "WAITING"
+  }
+]

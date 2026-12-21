@@ -1,0 +1,17 @@
+# Optional local services. Nothing in the course requires Docker: the defaults are SQLite and
+# in-memory stand-ins. Use these to try the real engines locally.
+#   docker compose up mongo      a MongoDB-API stand-in for Amazon DocumentDB (compatibility differs; see ADR-001)
+#   docker compose up neo4j      Neo4j for the Cypher templates (http://localhost:7474)
+#   docker compose up couchbase  Couchbase Server Community for the Couchbase adapter (http://localhost:8091)
+services:
+  mongo:
+    image: mongo:8
+    ports: ["27017:27017"]
+  neo4j:
+    image: neo4j:5
+    environment:
+      NEO4J_AUTH: neo4j/prostasia-local
+    ports: ["7474:7474", "7687:7687"]
+  couchbase:
+    image: couchbase/server:community
+    ports: ["8091-8096:8091-8096", "11210:11210"]

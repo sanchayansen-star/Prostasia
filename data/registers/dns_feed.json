@@ -1,0 +1,20 @@
+[
+  {
+    "dns_ref": "DNS-SYN-675517",
+    "case_id": "CASE-0040",
+    "deceased_name": "Leonard Kowalczyk",
+    "notifier_role": "OTHER"
+  },
+  {
+    "dns_ref": "DNS-SYN-647985",
+    "case_id": "CASE-0041",
+    "deceased_name": "Stanley Holloway",
+    "notifier_role": "OTHER"
+  },
+  {
+    "dns_ref": "DNS-SYN-827193",
+    "case_id": "CASE-0067",
+    "deceased_name": "Emeka Jessop",
+    "notifier_role": "OTHER"
+  }
+]

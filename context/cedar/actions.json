@@ -1,0 +1,38 @@
+{
+  "customer_impacting": [
+    "place_hold",
+    "lift_hold",
+    "release_funds",
+    "update_joint_account",
+    "register_attorney",
+    "enable_attorney_channels",
+    "make_essential_payment",
+    "send_letter",
+    "record_need",
+    "decline_request"
+  ],
+  "agent_tools": [
+    "read_case",
+    "read_customer",
+    "read_accounts",
+    "read_payee",
+    "read_needs_adjustments",
+    "read_needs_full",
+    "opg_view_lpa",
+    "probate_check",
+    "dns_lookup",
+    "evaluate_rules",
+    "search_policy",
+    "graph_query",
+    "raise_flag",
+    "draft_letter",
+    "propose_action",
+    "set_priority",
+    "open_task"
+  ],
+  "internal_t2": [
+    "refer_fraud",
+    "refer_safeguarding",
+    "open_specialist_task"
+  ]
+}
