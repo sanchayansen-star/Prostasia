@@ -1,4 +1,4 @@
-from agent import orchestrator
+from agent import flow, orchestrator
 
 
 def test_run_cap_leaves_the_rest_waiting(store):
@@ -9,9 +9,13 @@ def test_run_cap_leaves_the_rest_waiting(store):
     assert "WAITING" in statuses
 
 
-def test_nothing_executes_proposals_only(store):
-    orchestrator.run_queue(store, cap=5)
-    assert all(p["status"] == "PROPOSED" for p in store.all("proposals"))
+def test_no_customer_impacting_action_executes_without_a_person(store):
+    orchestrator.run_queue(store, cap=8)
+    for p in store.all("proposals"):
+        if p["tier"] == "T3":
+            assert p["status"] == "PROPOSED"
+        else:
+            assert p["status"] == "AUTO_EXECUTED"
     assert all(a["status"] == "OPEN" for a in store.all("accounts"))
 
 
@@ -22,7 +26,7 @@ def test_failed_case_retried_then_left_for_handler(store, monkeypatch):
         calls["n"] += 1
         raise RuntimeError("provider timeout")
 
-    monkeypatch.setattr(orchestrator.intake, "triage", boom)
+    monkeypatch.setattr(flow.intake, "triage", boom)
     case_id = orchestrator.waiting(store)[0]
     summary = orchestrator.run_queue(store, cap=1)
     assert calls["n"] == 2
@@ -35,3 +39,9 @@ def test_urgent_cases_first(store):
     journeys = [store.get("cases", c)["journey"] for c in order]
     first_routine = next(i for i, j in enumerate(journeys) if j != "J3_URGENT_ACCESS")
     assert all(j != "J3_URGENT_ACCESS" for j in journeys[first_routine:])
+
+
+def test_parallel_workers_work_every_case_once(store):
+    summary = orchestrator.run_queue(store, cap=10, workers=4)
+    assert len({o.case_id for o in summary.worked}) == 10
+    assert all(o.ok for o in summary.worked)

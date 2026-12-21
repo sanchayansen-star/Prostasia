@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
+{% if error %}<div class="card warn">Policy denied this action: {{error}}</div>{% endif %}
+{% if case.safeguarding_flag %}<div class="card warn">Safeguarding pattern found: referred to the safeguarding team as a hypothesis (BP-5.1). Do not mention it to the customer.</div>{% endif %}
 <h2>{{case.case_id}} <span class="pill {{case.status}}">{{case.status}}</span></h2>
 <div class="card"><b>{{case.journey}}</b> via {{case.channel}}, notified {{case.notified_at}}
   <p><i>From the notifier (untrusted):</i> {{case.narrative}}</p>
@@ -12,10 +14,15 @@
   <p class="muted">Manual sections: {{case.agent_decision.cited_sections | join(", ")}}</p></div>
 {% endif %}
 <div class="card"><h3>Proposals</h3>
-<table><tr><th>Action</th><th>Tier</th><th>Parameters</th><th>Status</th>{% block approval_head %}{% endblock %}</tr>
+<table><tr><th>Action</th><th>Tier</th><th>Parameters</th><th>Status</th><th>Decide</th></tr>
 {% for p in proposals %}
 <tr><td>{{p.action}}</td><td>{{p.tier}}</td><td><pre>{{p.params}}</pre></td><td>{{p.status}}</td>
-{% block approval_cell scoped %}{% endblock %}</tr>
+<td>{% if p.status == "PROPOSED" and p.tier == "T3" %}
+<form method="post" action="/cases/{{case.case_id}}/proposals/{{p.proposal_id}}/decide">
+<select name="colleague_id">{% for cid, c in colleagues.items() %}<option value="{{cid}}">{{c.name}}</option>{% endfor %}</select>
+<select name="second_colleague_id"><option value="">No second approver</option>{% for cid, c in colleagues.items() %}<option value="{{cid}}">{{c.name}}</option>{% endfor %}</select>
+<button name="decision" value="approve">Approve</button> <button class="reject" name="decision" value="reject">Reject</button>
+</form>{% elif p.approved_by %}<span class="muted">by {{p.approved_by}}{% if p.second_approver %} + {{p.second_approver}}{% endif %}</span>{% endif %}</td></tr>
 {% endfor %}</table></div>
 <div class="card"><h3>Draft letters</h3>
 {% for l in letters %}<p class="muted">{{l.channel}}, reading ease {{l.reading_ease}}, adjustments {{l.adjustments_applied}}</p><pre>{{l.body}}</pre>{% endfor %}</div>

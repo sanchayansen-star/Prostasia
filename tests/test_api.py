@@ -17,3 +17,21 @@ def test_health_and_pages(store, monkeypatch):
     assert case_id in client.get(f"/cases/{case_id}").text
     assert "A2_extractor" in client.get("/instructions").text
     assert client.get("/api/cases/NOPE").status_code == 404
+
+
+def test_maker_checker_through_the_api(store, monkeypatch):
+    monkeypatch.setattr(main, "store", lambda: store)
+    orchestrator.run_queue(store)
+    client = TestClient(main.app)
+    release = next(p for p in store.all("proposals") if p["action"] == "RELEASE_FUNDS_TO_EXECUTOR"
+                   and p["params"]["amount_pence"] > 1_000_000)
+    pid = release["proposal_id"]
+    denied = client.post(f"/api/proposals/{pid}/approve", json={"colleague_id": "COL-01"})
+    assert denied.status_code == 403
+    ok = client.post(f"/api/proposals/{pid}/approve",
+                     json={"colleague_id": "COL-01", "second_colleague_id": "COL-10"})
+    assert ok.status_code == 200
+    assert all(store.get("accounts", a)["status"] == "CLOSED" for a in release["params"]["account_ids"])
+    assert client.post(f"/api/proposals/{pid}/approve", json={"colleague_id": "COL-01"}).status_code == 409
+    assert client.get("/api/control").json()["ledger_ok"]
+    assert client.get("/control").status_code == 200

@@ -16,15 +16,15 @@ NEXT_STEPS = {
     Decision.RELEASE_WITH_GRANT: "We have checked the grant of probate. A specialist will now "
     "approve paying the money in the accounts to the executors. We will write again when it is "
     "done.",
-    Decision.REQUEST_GRANT: "We have placed a hold on the accounts in their sole name. To pay "
-    "out the money we need a grant of probate. You can apply for one online. We can still pay "
-    "a funeral bill directly if you send it to us.",
+    Decision.REQUEST_GRANT: "We have put a hold on the accounts in their name only. To pay out "
+    "the money, we need a grant of probate. You can apply for one online. We can still pay a "
+    "funeral bill for you. Just send it to us.",
     Decision.SURVIVOR_TRANSFER: "The joint account stays open for you. You do not need to send "
     "us anything else. We will update the name on the account.",
-    Decision.REGISTER_ATTORNEY: "We have checked your lasting power of attorney. A specialist "
-    "will now set you up on the accounts, including online banking if you want it.",
-    Decision.REJECT_AUTHORITY: "The power of attorney you sent us covers health and welfare. It "
-    "cannot be used for bank accounts. We will call you to talk through the other options.",
+    Decision.REGISTER_ATTORNEY: "We have checked your power of attorney. A member of our team will "
+    "now set you up on the accounts. You can use online banking too, if you want it.",
+    Decision.REJECT_AUTHORITY: "The power of attorney you sent us is for health and care. It "
+    "cannot be used for bank accounts. We will call you to talk about what else you can do.",
     Decision.ESSENTIAL_PAYMENT: "We can pay the invoice directly to the supplier. A specialist "
     "will approve the payment. We will write again when it is paid.",
     Decision.ESCALATE_SPECIALIST: "A specialist will contact you to take this forward. You do not "
@@ -33,7 +33,7 @@ NEXT_STEPS = {
     "will contact you when we have done this.",
     Decision.SAFEGUARDING_REFERRAL: "A specialist will review your request and contact you.",
     Decision.INFO_ONLY_NOTIFIER: "Thank you for letting us know. We cannot share details of the "
-    "accounts, but we would be grateful if you could pass our details to the executor.",
+    "accounts. Please could you pass our details to the person who will deal with the will?",
 }
 
 
@@ -82,5 +82,7 @@ def draft(tools: CaseTools, case: dict, decision: Decision) -> Letter:
     letter.case_id, letter.recipient_person_id = case["case_id"], notifier["person_id"]
     letter.channel = channel_for(adjustments)
     letter.adjustments_applied = adjustments
-    letter.reading_ease = reading_ease(letter.body)
+    message = "\n".join(line for line in letter.body.splitlines()
+                        if line.strip() and not line.startswith("Dear ") and "Thamesbridge Bank" not in line)
+    letter.reading_ease = reading_ease(message)
     return letter

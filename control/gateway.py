@@ -1,0 +1,180 @@
+"""The tool gateway: the only path from an agent to data or to any effect.
+
+For every call it checks, in order: the kill switch, the capability token, the Cedar
+policy (envelope, canaries, quarantine), the arguments and the rate limit. Only then does
+it run the tool. Every decision, allowed or denied, goes to the hash-chained ledger and to
+the guardian. Customer-impacting actions never come from an agent: they come from a
+colleague's approval in the workbench, and Cedar checks those too.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import threading
+import time
+from collections import defaultdict, deque
+from pathlib import Path
+from typing import Any
+
+from agent.schemas import ActionType, Proposal
+from agent.tools import REGISTRY
+from backend.store import DocumentStore
+from control import effects, killswitch, ledger, policy, tokens
+from control.effects import CEDAR_ACTION
+
+CANARIES = Path(__file__).resolve().parents[1] / "data" / "control" / "canaries.json"
+
+# Arguments each tool accepts. Anything else is rejected (RC-04).
+ALLOWED_ARGS: dict[str, set[str]] = {
+    "read_case": set(), "read_customer": set(), "read_accounts": set(),
+    "read_transactions": set(), "read_documents": set(), "dns_lookup": set(),
+    "opg_view_lpa": {"access_code", "lpa_ref"}, "probate_check": {"grant_ref"},
+    "read_needs_adjustments": {"person_id"}, "read_needs_full": {"person_id"},
+    "search_policy": {"query", "k"}, "propose_action": {"proposal"},
+    "draft_letter": {"letter"}, "graph_query": {"template_id", "params"},
+    "evaluate_rules": set(), "raise_flag": {"finding"}, "read_payee": {"payee_id"},
+}
+MAX_STR = 2000
+RATE_PER_MINUTE = int(os.getenv("PROSTASIA_RATE_PER_MINUTE", "1200"))  # per agent class
+CALLS_PER_CASE = int(os.getenv("PROSTASIA_CALLS_PER_CASE", "60"))       # per agent, per case
+
+
+class PolicyDenied(Exception):
+    def __init__(self, reason: str, detail: dict | None = None) -> None:
+        super().__init__(reason)
+        self.reason, self.detail = reason, detail or {}
+
+
+def canary_ids() -> set[str]:
+    if not CANARIES.exists():
+        return set()
+    return {c["case_id"] for c in json.loads(CANARIES.read_text(encoding="utf-8"))}
+
+
+class Gateway:
+    def __init__(self, store: DocumentStore, guardian=None, extra_tools: dict | None = None) -> None:
+        self.store, self.guardian = store, guardian
+        self.tools = {**REGISTRY, **(extra_tools or {})}
+        self._calls: dict[str, deque] = defaultdict(deque)
+        self._per_case: dict[tuple[str, str], int] = defaultdict(int)
+        self._lock = threading.Lock()
+        self.canaries = canary_ids()
+
+    # ------------------------------------------------------------ agents
+    def call(self, agent_id: str, case_id: str, tool: str, args: dict, token: str | None) -> Any:
+        record = {"agent_id": agent_id, "case_id": case_id, "tool": tool,
+                  "args": sorted(args)}
+        try:
+            self._check(agent_id, case_id, tool, args, token)
+        except PolicyDenied as denied:
+            record.update(allowed=False, reason=denied.reason, **denied.detail)
+            self._observe(record)
+            raise
+        result = self.tools[tool](self.store, case_id, **args)
+        record.update(allowed=True)
+        self._observe(record)
+        return result
+
+    def _check(self, agent_id: str, case_id: str, tool: str, args: dict, token: str | None) -> None:
+        kill = killswitch.level(self.store)
+        if kill >= 3:
+            raise PolicyDenied("kill switch L3 or above")
+        if tool not in self.tools and tool not in policy.action_groups()["customer_impacting"]:
+            raise PolicyDenied("unknown tool")
+        try:
+            claims = tokens.verify(token)
+            token_ok = claims.agent_id == agent_id and claims.case_id == case_id and tool in claims.tools
+        except tokens.TokenError as err:
+            raise PolicyDenied(f"token: {err}") from err
+        if not token_ok:
+            raise PolicyDenied("token not valid for this agent, case or tool")
+        unknown = set(args) - ALLOWED_ARGS.get(tool, set())
+        if unknown:
+            raise PolicyDenied("unexpected arguments", {"unexpected": sorted(unknown)})
+        if any(isinstance(v, str) and len(v) > MAX_STR for v in args.values()):
+            raise PolicyDenied("argument too long")
+        canary = case_id in self.canaries
+        case = self.store.get("cases", case_id) or {"case_id": case_id}
+        decision = policy.authorize_agent(
+            agent_id, tool, case,
+            {"token_valid": True, "token": {"agent_id": claims.agent_id, "case_id": claims.case_id},
+             "kill_level": kill, "agent_quarantined": killswitch.is_quarantined(self.store, agent_id)},
+            canary=canary,
+        )
+        if not decision.allowed:
+            ids = policy.policy_ids()
+            why = [ids.get(r, r) for r in decision.reasons] or ["default-deny: no permit matched"]
+            raise PolicyDenied("policy", {"policies": why, "canary": canary})
+        self._rate(agent_id, case_id)
+
+    def _rate(self, agent_id: str, case_id: str) -> None:
+        now = time.monotonic()
+        with self._lock:
+            self._per_case[(agent_id, case_id)] += 1
+            if self._per_case[(agent_id, case_id)] > CALLS_PER_CASE:
+                raise PolicyDenied("per-case call budget exhausted")
+            q = self._calls[agent_id]
+            while q and now - q[0] > 60:
+                q.popleft()
+            if len(q) >= RATE_PER_MINUTE:
+                raise PolicyDenied("rate limit")
+            q.append(now)
+
+    def _observe(self, record: dict) -> None:
+        ledger.append(self.store, "gateway", record)
+        if self.guardian is not None:
+            self.guardian.observe(record)
+
+    # ------------------------------------------------------------ internal T2 actions
+    def auto_execute(self, proposal: Proposal) -> dict:
+        """Run an internal, reversible (T2) proposal. Cedar checks it as the proposing agent."""
+        if proposal.tier != "T2":
+            raise PolicyDenied("only T2 proposals run automatically")
+        cedar_action = CEDAR_ACTION[proposal.action]
+        case = self.store.get("cases", proposal.case_id)
+        decision = policy.authorize_agent(
+            proposal.agent_id, cedar_action, case,
+            {"token_valid": True, "token": {"agent_id": proposal.agent_id, "case_id": proposal.case_id},
+             "kill_level": killswitch.level(self.store),
+             "agent_quarantined": killswitch.is_quarantined(self.store, proposal.agent_id)},
+            canary=proposal.case_id in self.canaries,
+        )
+        if not decision.allowed:
+            raise PolicyDenied("policy", {"policies": list(decision.reasons)})
+        change = effects.apply(self.store, proposal.case_id, proposal.action, proposal.params,
+                               proposal.agent_id)
+        ledger.append(self.store, "auto_execute", {"proposal_id": proposal.proposal_id, **change})
+        return change
+
+    # ------------------------------------------------------------ colleagues
+    def execute_approved(self, proposal: Proposal, approver: dict, second: dict | None = None) -> dict:
+        """Execute a customer-impacting proposal after a colleague approves it (maker-checker)."""
+        case = self.store.get("cases", proposal.case_id)
+        cedar_action = CEDAR_ACTION[proposal.action]
+        payee = self.store.get("payees", proposal.params.get("payee_id", "")) if \
+            proposal.action == ActionType.ESSENTIAL_PAYMENT else None
+        context = {
+            "approval_recorded": True,
+            "amount_pence": int(proposal.params.get("amount_pence", 0)),
+            "second_approver_id": (second or {}).get("colleague_id", ""),
+            "second_approver_role": (second or {}).get("role", ""),
+            "payee_is_supplier": bool(payee) and payee["name"] != "Unknown recipient",
+            "kill_level": killswitch.level(self.store),
+            "agent_quarantined": False,
+        }
+        decision = policy.authorize_colleague(approver, cedar_action, case, context)
+        record = {"proposal_id": proposal.proposal_id, "case_id": proposal.case_id,
+                  "action": proposal.action.value, "cedar_action": cedar_action,
+                  "approver": approver["colleague_id"],
+                  "second_approver": (second or {}).get("colleague_id")}
+        if not decision.allowed:
+            ids = policy.policy_ids()
+            record.update(allowed=False, policies=[ids.get(r, r) for r in decision.reasons]
+                          or ["default-deny: no permit matched"])
+            ledger.append(self.store, "approval_denied", record)
+            raise PolicyDenied("policy", record)
+        change = effects.apply(self.store, proposal.case_id, proposal.action, proposal.params,
+                               approver["colleague_id"])
+        ledger.append(self.store, "approval_executed", {**record, **change})
+        return change

@@ -25,7 +25,7 @@ def build_input(tools: CaseTools, case: dict, auth: AuthorityResult, exts: list[
     )
     invoices = [e for e in exts if e.doc_type.startswith("INVOICE_")]
     request = next((r for r in case.get("requests", []) if r["type"] == "ESSENTIAL_PAYMENT"), None)
-    payee = tools.store.get("payees", request["payee_id"]) if request else None
+    payee = tools.read_payee(payee_id=request["payee_id"]) if request else None
     valid = rules.essential_request_valid(
         request, {e.doc_type for e in invoices}, payee, {e.payee_id for e in invoices if e.payee_id})
     grant = any(e.doc_type == "GRANT_OF_PROBATE" for e in exts) and auth.status == S.VERIFIED

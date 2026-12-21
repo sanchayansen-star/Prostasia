@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Control plane</h2>
+<div class="card"><h3>Kill switch: level {{c.kill.level}}</h3>
+<p>Quarantined agents: {{c.kill.quarantined or "none"}}</p>
+<form method="post" action="/control/kill">
+<select name="level">{% for l in range(5) %}<option value="{{l}}" {% if l == c.kill.level %}selected{% endif %}>L{{l}}</option>{% endfor %}</select>
+<input name="by" placeholder="your name" required> <input name="reason" placeholder="reason" required>
+<button>Set level</button></form>
+<p class="muted">L1 pause an instance; L2 quarantine an agent class; L3 revoke all agent tool access; L4 stop and use the manual process.</p>
+<table><tr><th>At</th><th>By</th><th>What</th><th>Reason</th></tr>
+{% for h in c.kill.history|reverse %}<tr><td>{{h.at}}</td><td>{{h.by}}</td><td>{{h.what}}</td><td>{{h.reason}}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Guardian alerts</h3>
+<table><tr><th>At</th><th>Signal</th><th>Agent</th><th>Response</th><th>Detail</th></tr>
+{% for g in c.guardian %}<tr><td>{{g.at}}</td><td>{{g.signal}}</td><td>{{g.agent_id}}</td><td>{{g.response}}</td><td><pre>{{g.detail}}</pre></td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Audit ledger</h3><p>{{c.ledger_entries}} entries; chain {{ "intact" if c.ledger_ok else "BROKEN: " ~ c.ledger_message }}</p></div>
+{% endblock %}

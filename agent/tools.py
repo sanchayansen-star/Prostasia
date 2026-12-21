@@ -49,6 +49,10 @@ def read_transactions(store: DocumentStore, case_id: str) -> list[dict]:
     return [t for t in store.all("transactions") if t["account_id"] in accounts]
 
 
+def read_payee(store: DocumentStore, case_id: str, payee_id: str) -> dict | None:
+    return store.get("payees", payee_id)
+
+
 def opg_view_lpa(store: DocumentStore, case_id: str, access_code: str = "",
                  lpa_ref: str = "") -> dict | None:
     """Stub of the OPG View an LPA service: by access code, or by OPG reference for paper LPAs."""
@@ -98,6 +102,21 @@ def draft_letter(store: DocumentStore, case_id: str, letter: dict) -> dict:
     return {"stored": lid}
 
 
+def graph_query(store: DocumentStore, case_id: str, template_id: str, params: dict) -> list[dict]:
+    """Run one named template over the relationship graph. Free-text queries are impossible."""
+    from graph import projection
+
+    return projection.TEMPLATES[template_id](projection.build(store), **params)
+
+
+def raise_flag(store: DocumentStore, case_id: str, finding: dict) -> dict:
+    case = _case(store, case_id)
+    case["safeguarding_flag"] = True
+    case.setdefault("safeguarding_findings", []).append(finding)
+    store.put("cases", case)
+    return {"flagged": case_id}
+
+
 def log_step(store: DocumentStore, case_id: str, agent: str, summary: str,
              detail: dict | None = None) -> None:
     n = len(store.find("steps", case_id=case_id)) + 1
@@ -112,6 +131,9 @@ REGISTRY: dict[str, Callable[..., Any]] = {
     "read_documents": read_documents,
     "read_accounts": read_accounts,
     "read_transactions": read_transactions,
+    "read_payee": read_payee,
+    "graph_query": graph_query,
+    "raise_flag": raise_flag,
     "opg_view_lpa": opg_view_lpa,
     "probate_check": probate_check,
     "dns_lookup": dns_lookup,

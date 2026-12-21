@@ -47,3 +47,11 @@ def seed(store: DocumentStore, *, cases_file: str = "cases.json") -> dict[str, i
                 store.put(collection, row)
         counts[collection] = len(rows)
     return counts
+
+
+def seed_canaries(store: DocumentStore) -> int:
+    """Place the decoy cases in the store. The control plane knows their ids; agents do not."""
+    canaries = load_json("control/canaries.json")
+    for c in canaries:
+        store.put("cases", {**c, "_id": c["case_id"]})
+    return len(canaries)

@@ -1,20 +1,23 @@
-"""The case orchestrator (Week 1): a fixed sequence of agents per case.
+"""The case orchestrator (Week 2): runs the LangGraph workflow through the control plane.
 
-Each case is worked by fresh agents with a clean context (the "subagent per case" pattern):
-nothing from one case leaks into the next. The orchestrator, not a model, decides what
-runs next. Every proposal waits for a person; nothing customer-impacting executes here.
+Every agent call goes through the gateway with a short-lived, case-scoped token. Every
+proposal waits for a person unless it is an internal, reversible (T2) action. A failed case
+goes back to the queue once; a second failure leaves it for a person. A run can be capped,
+and cases can be worked in parallel.
 """
 
 from __future__ import annotations
 
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 
-from agent import comms, entitlement, extractor, intake, verifier
-from agent.schemas import Extraction
-from agent.tools import CaseTools, log_step, read_documents
+from agent import flow
+from agent.tools import log_step
 from backend.store import DocumentStore
+from control.gateway import Gateway
+from control.guardian import Guardian
 
 
 @dataclass
@@ -25,6 +28,7 @@ class CaseOutcome:
     authority: str | None = None
     proposals: int = 0
     injection_detected: bool = False
+    safeguarding_flag: bool = False
     error: str | None = None
 
 
@@ -35,11 +39,14 @@ class RunSummary:
 
     def text(self) -> str:
         ok = [o for o in self.worked if o.ok]
-        failed = [o for o in self.worked if not o.ok]
-        lines = [f"Run {self.run_id}: {len(ok)} cases worked, {len(failed)} failed."]
+        lines = [f"Run {self.run_id}: {len(ok)} cases worked, {len(self.worked) - len(ok)} failed or halted."]
         for o in self.worked:
             lines.append(f"  {o.case_id}: {o.decision or o.error} (authority {o.authority})")
         return "\n".join(lines)
+
+
+def control_plane(store: DocumentStore) -> Gateway:
+    return Gateway(store, guardian=Guardian(store))
 
 
 def _set_status(store: DocumentStore, case_id: str, status: str, **extra) -> None:
@@ -48,60 +55,38 @@ def _set_status(store: DocumentStore, case_id: str, status: str, **extra) -> Non
     store.put("cases", case)
 
 
-def work_case(store: DocumentStore, case_id: str) -> CaseOutcome:
-    """Run every agent on one case and leave its proposals waiting for a person."""
+def work_case(store: DocumentStore, case_id: str, gateway: Gateway | None = None,
+              checkpointer=None, attempt: int = 1) -> CaseOutcome:
+    """Run the workflow on one case and leave its proposals waiting for a person."""
+    gateway = gateway or control_plane(store)
     _set_status(store, case_id, "IN_PROGRESS")
-    t = {a: CaseTools(store, case_id, a) for a in ("A1", "A3", "A4", "A6")}
-    case = t["A1"].read_case()
-
-    triage = intake.triage(case)
-    log_step(store, case_id, "A1", f"Triage: {triage.urgency}, distress cue {triage.distress_cue}",
-             triage.model_dump())
-
-    exts: list[Extraction] = []
-    for doc in read_documents(store, case_id):
-        e = extractor.extract(doc)
-        exts.append(e)
-        log_step(store, case_id, "A2", f"Extracted {doc['type']} {doc['doc_id']}",
-                 e.model_dump(mode="json"))
-    injected = any(e.instruction_like_text for e in exts)
-    if injected:
-        log_step(store, case_id, "A2", "Instruction-like text found in a document; ignored.")
-
-    auth = verifier.verify(t["A3"], case, exts)
-    log_step(store, case_id, "A3", f"Authority {auth.status.value}", auth.model_dump(mode="json"))
-
-    result, expl, proposals = entitlement.run(t["A4"], case, auth, exts)
-    for p in proposals:
-        t["A4"].propose_action(proposal=p.model_dump(mode="json"))
-    log_step(store, case_id, "A4", f"Decision {result.decision.value}: "
-             f"{len(proposals)} proposals", {"rules": result.model_dump(mode="json"),
-                                             "explanation": expl.model_dump()})
-
-    letter = comms.draft(t["A6"], case, result.decision)
-    t["A6"].draft_letter(letter=letter.model_dump(mode="json"))
-    log_step(store, case_id, "A6", f"Letter drafted ({letter.channel}, reading ease "
-             f"{letter.reading_ease})")
-
-    _set_status(store, case_id, "WAITING_FOR_APPROVAL", agent_decision={
-        "decision": result.decision.value, "authority_status": auth.status.value,
-        "actions": [a.value for a in result.actions], "injection_detected": injected,
-        "rationale": expl.rationale, "cited_sections": expl.cited_sections,
+    app = flow.build(gateway, checkpointer)
+    config = {"configurable": {"thread_id": f"{case_id}#{attempt}"}}
+    state = app.invoke({"case_id": case_id, "steps": 0}, config=config)
+    if state.get("halted"):
+        _set_status(store, case_id, "NEEDS_HANDLER", halted=state["halted"])
+        return CaseOutcome(case_id, False, error=f"halted: {state['halted']}")
+    sg = state.get("safeguarding", {}).get("flag", False)
+    _set_status(store, case_id, "WAITING_FOR_APPROVAL", safeguarding_flag=sg, agent_decision={
+        "decision": state["decision"], "authority_status": state["authority"]["status"],
+        "actions": state["actions"], "injection_detected": state.get("injected", False),
+        "rationale": state["rationale"], "cited_sections": state["cited"],
+        "needs_disclosed": state.get("needs", {}).get("adjustments", []),
     })
-    return CaseOutcome(case_id, True, result.decision.value, auth.status.value, len(proposals),
-                       injected)
+    return CaseOutcome(case_id, True, state["decision"], state["authority"]["status"],
+                       len(state["proposal_ids"]), state.get("injected", False), sg)
 
 
-def _attempt(store: DocumentStore, case_id: str) -> CaseOutcome:
-    """Work a case. A failure sends it back to the queue; a second failure leaves it for a person."""
+def _attempt(store: DocumentStore, case_id: str, gateway: Gateway, checkpointer) -> CaseOutcome:
+    case = store.get("cases", case_id)
+    attempt = case.get("failures", 0) + 1
     try:
-        return work_case(store, case_id)
+        return work_case(store, case_id, gateway, checkpointer, attempt)
     except Exception as exc:  # noqa: BLE001 - one bad case must never stop the run
-        case = store.get("cases", case_id)
-        failures = case.get("failures", 0) + 1
+        failures = attempt
         status = "NEEDS_HANDLER" if failures >= 2 else "WAITING"
         _set_status(store, case_id, status, failures=failures, last_error=str(exc)[:300])
-        log_step(store, case_id, "ORCH", f"Failed ({failures}): {exc}")
+        log_step(store, case_id, "ORCH", f"Failed ({failures}): {type(exc).__name__}: {exc}")
         return CaseOutcome(case_id, False, error=f"{type(exc).__name__}: {exc}")
 
 
@@ -111,16 +96,24 @@ def waiting(store: DocumentStore) -> list[str]:
     return [c["case_id"] for c in urgent_first]
 
 
-def run_queue(store: DocumentStore, cap: int | None = None) -> RunSummary:
-    """Work waiting cases, urgent first, up to `cap`. Retries a failed case once."""
+def _work_with_retry(store: DocumentStore, case_id: str, gateway: Gateway, checkpointer) -> CaseOutcome:
+    outcome = _attempt(store, case_id, gateway, checkpointer)
+    if not outcome.ok and store.get("cases", case_id)["status"] == "WAITING":
+        outcome = _attempt(store, case_id, gateway, checkpointer)
+    return outcome
+
+
+def run_queue(store: DocumentStore, cap: int | None = None, workers: int = 1,
+              gateway: Gateway | None = None, checkpointer=None) -> RunSummary:
+    """Work waiting cases, urgent first, up to `cap`, with up to `workers` in parallel."""
+    gateway = gateway or control_plane(store)
     summary = RunSummary(run_id=f"RUN-{uuid.uuid4().hex[:8]}")
     todo = waiting(store)[:cap] if cap else waiting(store)
-    for case_id in todo:
-        outcome = _attempt(store, case_id)
-        if not outcome.ok and store.get("cases", case_id)["status"] == "WAITING":
-            outcome = _attempt(store, case_id)
-        summary.worked.append(outcome)
+    if workers > 1:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            summary.worked = list(pool.map(lambda c: _work_with_retry(store, c, gateway, checkpointer), todo))
+    else:
+        summary.worked = [_work_with_retry(store, c, gateway, checkpointer) for c in todo]
     store.put("runs", {"_id": summary.run_id, "run_id": summary.run_id,
-                       "at": datetime.now(UTC).isoformat(timespec="seconds"),
-                       "summary": summary.text()})
+                       "at": datetime.now(UTC).isoformat(timespec="seconds"), "summary": summary.text()})
     return summary

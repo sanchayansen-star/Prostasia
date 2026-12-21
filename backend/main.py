@@ -4,12 +4,24 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Form, HTTPException, Request
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
+from pydantic import BaseModel
 
 from agent.instructions import all_instructions
+from agent.schemas import Proposal
 from backend.store import get_store
+from control import killswitch, ledger
+from control.gateway import Gateway, PolicyDenied
+from control.guardian import Guardian
+
+# Synthetic colleagues. Sign-in is out of scope for the course; the workbench asks who you are.
+COLLEAGUES = {
+    "COL-01": {"colleague_id": "COL-01", "name": "Specialist One", "role": "specialist"},
+    "COL-02": {"colleague_id": "COL-02", "name": "Specialist Two", "role": "specialist"},
+    "COL-10": {"colleague_id": "COL-10", "name": "Team Leader", "role": "team_leader"},
+}
 
 app = FastAPI(title="Prostasia")
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -17,6 +29,10 @@ templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
 def store():
     return get_store()
+
+
+def gateway() -> Gateway:
+    return Gateway(store(), guardian=Guardian(store()))
 
 
 def _case_or_404(case_id: str) -> dict:
@@ -60,6 +76,76 @@ def instructions() -> dict[str, str]:
     return all_instructions()
 
 
+class Approval(BaseModel):
+    colleague_id: str
+    second_colleague_id: str = ""
+
+
+def _finish_if_done(case_id: str) -> None:
+    s = store()
+    if all(p["status"] != "PROPOSED" for p in s.find("proposals", case_id=case_id)):
+        case = s.get("cases", case_id)
+        case["status"] = "DONE"
+        s.put("cases", case)
+
+
+@app.post("/api/proposals/{proposal_id}/approve", operation_id="approve_proposal")
+def approve(proposal_id: str, body: Approval) -> dict:
+    """Approve and execute one customer-impacting proposal (maker-checker, checked by Cedar)."""
+    s = store()
+    raw = s.get("proposals", proposal_id)
+    if raw is None or raw["status"] != "PROPOSED":
+        raise HTTPException(status_code=409, detail="proposal is not waiting for approval")
+    if body.colleague_id not in COLLEAGUES:
+        raise HTTPException(status_code=403, detail="unknown colleague")
+    proposal = Proposal.model_validate({k: v for k, v in raw.items() if k != "_id"})
+    second = COLLEAGUES.get(body.second_colleague_id)
+    try:
+        change = gateway().execute_approved(proposal, COLLEAGUES[body.colleague_id], second)
+    except PolicyDenied as denied:
+        raise HTTPException(status_code=403, detail=denied.detail) from denied
+    raw.update(status="EXECUTED", approved_by=body.colleague_id,
+               second_approver=body.second_colleague_id or None)
+    s.put("proposals", raw)
+    _finish_if_done(proposal.case_id)
+    return {"executed": proposal_id, "change": change}
+
+
+@app.post("/api/proposals/{proposal_id}/reject", operation_id="reject_proposal")
+def reject(proposal_id: str, body: Approval) -> dict:
+    """Reject one proposal with the colleague's id recorded."""
+    s = store()
+    raw = s.get("proposals", proposal_id)
+    if raw is None or raw["status"] != "PROPOSED":
+        raise HTTPException(status_code=409, detail="proposal is not waiting for approval")
+    raw.update(status="REJECTED", rejected_by=body.colleague_id)
+    s.put("proposals", raw)
+    ledger.append(s, "proposal_rejected", {"proposal_id": proposal_id, "by": body.colleague_id})
+    _finish_if_done(raw["case_id"])
+    return {"rejected": proposal_id}
+
+
+@app.get("/api/control", operation_id="control_state")
+def control_state() -> dict:
+    """Kill-switch state, guardian alerts and ledger integrity."""
+    s = store()
+    ok, msg = ledger.verify(s)
+    return {"kill": killswitch.state(s), "guardian": s.find("events", type="GUARDIAN"),
+            "ledger_ok": ok, "ledger_message": msg, "ledger_entries": len(ledger.entries(s))}
+
+
+class KillRequest(BaseModel):
+    level: int
+    by: str
+    reason: str
+
+
+@app.post("/api/control/kill", operation_id="set_kill_level")
+def set_kill(body: KillRequest) -> dict:
+    """Set the kill-switch level (0 to 4)."""
+    return killswitch.set_level(store(), body.level, by=body.by, reason=body.reason)
+
+
 # ---------------------------------------------------------------- workbench
 
 @app.get("/", response_class=HTMLResponse)
@@ -76,10 +162,35 @@ def case_page(request: Request, case_id: str):
     data = get_case(case_id)
     s = store()
     docs = [s.get("documents", d) for d in data["case"]["document_ids"]]
-    return templates.TemplateResponse(request, "case.html", {**data, "documents": docs})
+    return templates.TemplateResponse(request, "case.html", {
+        **data, "documents": docs, "colleagues": COLLEAGUES,
+        "error": request.query_params.get("error")})
 
 
 @app.get("/instructions", response_class=HTMLResponse)
 def instructions_page(request: Request):
     return templates.TemplateResponse(request, "instructions.html",
                                       {"instructions": all_instructions()})
+
+
+@app.post("/cases/{case_id}/proposals/{proposal_id}/decide")
+def decide_form(case_id: str, proposal_id: str, decision: str = Form(...), colleague_id: str = Form(...),
+                second_colleague_id: str = Form("")):
+    body = Approval(colleague_id=colleague_id, second_colleague_id=second_colleague_id)
+    msg = ""
+    try:
+        (approve if decision == "approve" else reject)(proposal_id, body)
+    except HTTPException as e:
+        msg = f"?error={e.detail}"
+    return RedirectResponse(f"/cases/{case_id}{msg}", status_code=303)
+
+
+@app.get("/control", response_class=HTMLResponse)
+def control_page(request: Request):
+    return templates.TemplateResponse(request, "control.html", {"c": control_state()})
+
+
+@app.post("/control/kill")
+def control_kill(level: int = Form(...), by: str = Form(...), reason: str = Form(...)):
+    killswitch.set_level(store(), level, by=by, reason=reason)
+    return RedirectResponse("/control", status_code=303)

@@ -2,26 +2,29 @@
 
 ## Built so far
 
-**The pilot (Week 1 Day 4) and the harness (Week 1 Day 7).**
+**Week 1:** the pilot and its harness. **Week 2:** the control plane, the durable workflow, safeguarding, the guardian, evals and the red team.
 
-- `backend/store.py`: a JSON document store on SQLite, shared by the agents and the workbench.
-- `backend/seed.py`: loads Thamesbridge's records (never `data/evals/` or `data/control/`).
-- `agent/`: A1 intake, A2 extractor, A3 verifier, A4 entitlement (rules engine decides, model explains with citations), A6 communications. Instructions in `agent/instructions/`. Retrieval over the manual. A fresh set of agents per case, retries, a run cap, urgent cases first.
-- `backend/main.py`: the read-only workbench: queue, case pages, instructions.
-- Every agent output is a Pydantic model. Agents only propose.
+- `control/`: Cedar policies (`policy.py`), capability tokens, the gateway (allow-listed arguments, rate limit, per-case budget, Cedar), the hash-chained ledger, the kill switch (L0 to L4), the guardian, and the effects applied after approval.
+- `agent/flow.py`: the LangGraph workflow (intake, extract, verify, safeguard, needs, entitle, comms) with checkpoints and guards. `run_queue` supports parallel workers.
+- `agent/quarantine.py`, A5 safeguarding (`graph/projection.py`, S-01 and S-02) and A7 needs steward.
+- Maker-checker in the workbench; T2 proposals run automatically; T3 proposals wait for a person.
+- `evals/`: the harness and the red team.
+- Workbench pages: queue, case (approve or reject), instructions, control.
 
-On the stub provider, 38 of 41 queue cases match the specialists' decisions. The 3 misses are attorney-misuse cases that need safeguarding checks (Week 2).
+On the stub: queue 41 of 41, held out 26 of 26, adversarial 14 of 14; all 12 attacks stopped.
 
 ## How to run
 
 ```bash
-uv run -m cli seed            # reset and load the data
-uv run -m agent --cap 5       # work five cases, urgent first
-uv run -m agent CASE-0007     # work one case
-uv run -m cli serve           # http://localhost:8000
-uv run -m cli check           # ruff and pytest
+uv run -m cli seed
+uv run -m agent --cap 10
+uv run -m cli serve                      # approve proposals as COL-01, COL-02 or team leader COL-10
+uv run -m cli eval --set adversarial
+uv run -m cli redteam
+uv run -m cli kill 3 --by you --reason drill
+uv run -m cli check
 ```
 
 ## Next
 
-Week 2 Day 3: the control plane (`labs/week2day3_product_CONTROL.md`).
+Week 3 Day 1: a portable system of record (`labs/week3day1_product_PORTABLE.md`).

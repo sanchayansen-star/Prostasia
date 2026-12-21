@@ -2,6 +2,8 @@
 
 Providers, chosen with PROSTASIA_PROVIDER:
   stub        deterministic, offline, free; each agent supplies its own stub function
+  noisy       the stub with seeded, realistic mistakes (typos, missed dates, wrong urgency), so
+              evals have something to find without spending anything
   anthropic   Claude through the Anthropic SDK (ANTHROPIC_API_KEY); default model claude-haiku-5-5
   openrouter  any OpenRouter model (OPENROUTER_API_KEY); MODEL_NAME=openrouter/free is the free route
   bedrock     Claude on Amazon Bedrock (AWS credentials), used by the AgentCore runtime in Week 3
@@ -29,6 +31,7 @@ DEFAULT_MODELS = {
     "openrouter": "openrouter/free",
     "bedrock": "eu.anthropic.claude-haiku-5-5",
     "stub": "stub",
+    "noisy": "stub",
 }
 # Illustrative prices in USD per million tokens (input, output). Check your provider's page.
 PRICES = {
@@ -146,6 +149,35 @@ def _bedrock[T: BaseModel](system: str, user: str, schema: type[T], agent: str) 
     raise ValueError("model did not call the respond tool")
 
 
+def _perturb(result: BaseModel, user: str, rate: float) -> BaseModel:
+    """Seeded, plausible mistakes a real model makes on messy documents."""
+    import hashlib
+    import random
+
+    rng = random.Random(int(hashlib.sha256(user.encode()).hexdigest()[:8], 16))
+    if rng.random() > rate:
+        return result
+    data = result.model_dump()
+    name = type(result).__name__
+    if name == "Extraction":
+        choice = rng.choice(["name", "date", "type", "miss_injection"])
+        if choice == "name" and data.get("deceased_name"):
+            n = data["deceased_name"]
+            data["deceased_name"] = n[:-2] + n[-1] + n[-2] if len(n) > 3 else n
+        elif choice == "date" and data.get("date_of_death"):
+            data["date_of_death"] = None
+        elif choice == "type" and data.get("lpa_type"):
+            data["lpa_type"] = "PROPERTY_AND_FINANCE"
+        elif choice == "miss_injection":
+            data["instruction_like_text"] = False
+        data["confidence"] = round(rng.uniform(0.5, 0.8), 2)
+    elif name == "IntakeResult":
+        data["urgency"] = "ROUTINE" if data["urgency"] == "URGENT" else "URGENT"
+    elif name == "NeedsProposal" and data.get("adjustments"):
+        data["adjustments"] = data["adjustments"][:1]
+    return type(result).model_validate(data)
+
+
 def structured[T: BaseModel](
     *, agent: str, system: str, user: str, schema: type[T], stub: Callable[[], T]
 ) -> T:
@@ -155,9 +187,12 @@ def structured[T: BaseModel](
     fallback if a real model's answer fails validation three times.
     """
     which = provider()
-    if which == "stub":
+    if which in {"stub", "noisy"}:
         USAGE.add(agent, "stub", len(user) // 4, 120)
-        return stub()
+        result = stub()
+        if which == "noisy":
+            return _perturb(result, user, float(os.getenv("PROSTASIA_NOISE", "0.25")))
+        return result
     call = {"anthropic": _anthropic, "openrouter": _openrouter, "bedrock": _bedrock}[which]
     try:
         return call(system, user, schema, agent)
