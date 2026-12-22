@@ -1,3 +1,5 @@
+![Prostasia](assets/prostasia-banner.jpg)
+
 # Prostasia: Governed Agentic AI for the Moments Banks Most Often Get Wrong
 
 ### A 21-day forward deployed engineering course and project
@@ -11,6 +13,8 @@ You are Thamesbridge's forward deployed engineer. You run discovery, build agent
 _In VS Code or Cursor, right-click `README.md` and choose **Open Preview** to read it formatted._
 
 ## The design thesis: agents propose, policy disposes
+
+![How a case flows through Prostasia: untrusted documents are read by A2, which has no tools; the agents propose typed actions; the Cedar policy engine decides; a named person approves; the gateway executes with a single-use token; every step lands on the hash-chained ledger, watched by the guardian and the outcomes mart](assets/prostasia-flow.png)
 
 - Agents emit **typed proposals**. A deterministic **Cedar** policy engine outside the model decides whether each tool call may run.
 - Customer-impacting actions run only after **maker-checker approval**, through a gateway, with a single-use, case-scoped token.
@@ -110,6 +114,7 @@ uv run -m cli gates                # write docs/reports/RELEASE_GATES.md
 - `context/`: the bank's manual, servicing rules, glossary, data dictionary and Cedar policies
 - `backend/`, `agent/`, `control/`, `graph/`, `evals/`, `outcomes/`, `runtime/`, `agentcore/`: the product (on the build branches)
 - `guides/`: guides for you and for your coding agent
+- `assets/`: the README images
 - `community_contributions/`: share your case study with a pull request
 
 ## Disclaimer
