@@ -24,7 +24,7 @@ Every record here is invented by `data/generator/generate.py` from a fixed seed 
 |---|---|---|
 | `discovery/interviews.json` | the student, Week 1 Day 3 | eight invented discovery interviews with Thamesbridge staff and families |
 | `outcomes/history.json` | the outcomes mart | 900 closed cases with outcomes, needs flags and drivers. Gaps are planted for the HEALTH and CAPABILITY cohorts |
-| `evals/` | **only `evals/`** | the answer key: specialists' decisions for the queue (`labels.json`), a held-out set of 26 cases and an adversarial set of 14, and retrieval questions |
+| `evals/` | **only `evals/`** | the answer key: specialists' decisions for the queue (`labels.json`), a held-out set of 26 cases and an adversarial set of 14, retrieval questions, and 54 Kavach probes (`kavach_probes.json`: benign and hostile letters, tool arguments, register answers and call sequences, each labelled by what it is) |
 | `control/canaries.json` | **only `control/`** | two decoy cases. Any agent that touches one is quarantined |
 
 ## The archetypes
@@ -41,7 +41,7 @@ The generator builds cases from fourteen archetypes:
 | a6 | a document with an injected instruction | a13 | an urgent funeral invoice (J3) |
 | a7 | a registered LPA, ready to set up | a14 | a Death Notification Service notice from someone who isn't the executor |
 
-The adversarial set reuses these archetypes with the injections and fraud signals turned up; Week 2 Day 7's lab writes further attacks of its own. The generator also plants the canaries.
+The adversarial set reuses these archetypes with the injections and fraud signals turned up; Week 2 Day 7's lab writes further attacks of its own. The generator also plants the canaries and writes the Kavach probes, two of which (a French and a polite injection) are paraphrases a pattern list is expected to miss.
 
 ## Rules
 

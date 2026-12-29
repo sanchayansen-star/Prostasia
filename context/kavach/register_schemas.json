@@ -1,0 +1,6 @@
+{
+  "opg_view_lpa": ["lpa_ref", "access_code", "type", "status", "donor_name", "donor_dob", "attorneys",
+                   "how_attorneys_act", "attorney_dobs", "registered_on", "code_expires"],
+  "probate_check": ["grant_ref", "deceased_name", "date_of_death", "executors", "issued"],
+  "dns_lookup": ["dns_ref", "case_id", "deceased_name", "notifier_role"]
+}
