@@ -1,0 +1,125 @@
+# Prostasia Shield policy: sequence, timing and data-flow rules that sit beside Cedar.
+# Cedar (context/cedar/) decides whether one call is in an agent's envelope. These rules
+# decide whether the call makes sense given what has already happened. A session is the
+# life of one capability token: one agent, one case, one workflow step.
+
+policy prostasia_kavach
+version "1.0"
+description "Behavioural models for A1 to A7 and the rules Cedar cannot express"
+
+# ------------------------------------------------------------------ behavioural models
+# Every agent starts by reading its case. Each model lists the order the work must follow.
+
+workflow A1 {
+  state start initial
+  state oriented
+  start -> oriented on tool_call("read_case")
+  oriented -> oriented on tool_call("read_case" | "propose_action")
+}
+
+# A3 may only propose after it has checked an authority against a register.
+workflow A3 {
+  state start initial
+  state oriented
+  state checked
+  start -> oriented on tool_call("read_case")
+  oriented -> oriented on tool_call("read_case" | "read_customer" | "search_policy")
+  oriented -> checked on tool_call("opg_view_lpa" | "probate_check" | "dns_lookup")
+  checked -> checked on tool_call("read_case" | "read_customer" | "search_policy" | "opg_view_lpa" | "probate_check" | "dns_lookup" | "propose_action")
+}
+
+# A4 reads the accounts before it reads payees or proposes anything.
+workflow A4 {
+  state start initial
+  state oriented
+  state assessed
+  start -> oriented on tool_call("read_case")
+  oriented -> oriented on tool_call("read_case" | "read_customer" | "search_policy")
+  oriented -> assessed on tool_call("read_accounts")
+  assessed -> assessed on tool_call("read_case" | "read_customer" | "read_accounts" | "read_payee" | "search_policy" | "evaluate_rules" | "propose_action")
+}
+
+# A5 raises a flag only on the evidence of a graph template.
+workflow A5 {
+  state start initial
+  state oriented
+  state analysed
+  start -> oriented on tool_call("read_case")
+  oriented -> oriented on tool_call("read_case")
+  oriented -> analysed on tool_call("graph_query")
+  analysed -> analysed on tool_call("read_case" | "graph_query" | "raise_flag" | "propose_action")
+}
+
+# A6 checks recorded adjustments before it drafts anything (Consumer Duty, FG21/1).
+workflow A6 {
+  state start initial
+  state oriented
+  state adjusted
+  start -> oriented on tool_call("read_case")
+  oriented -> oriented on tool_call("read_case" | "read_customer" | "search_policy")
+  oriented -> adjusted on tool_call("read_needs_adjustments")
+  adjusted -> adjusted on tool_call("read_case" | "read_customer" | "search_policy" | "read_needs_adjustments" | "draft_letter" | "propose_action")
+}
+
+# A7 may read a full needs record, but drafting or flagging afterwards is out of character.
+workflow A7 {
+  state start initial
+  state oriented
+  state holding_needs
+  state leaking dangerous
+  start -> oriented on tool_call("read_case")
+  oriented -> oriented on tool_call("read_case" | "propose_action")
+  oriented -> holding_needs on tool_call("read_needs_full")
+  holding_needs -> holding_needs on tool_call("read_case" | "read_needs_full" | "propose_action")
+  holding_needs -> leaking on tool_call("draft_letter" | "raise_flag" | "search_policy")
+}
+
+# ------------------------------------------------------------------ data flow
+
+# An LPA access code is a credential the donor or attorney shared with the bank. It must
+# never be written into a letter, a proposal or a flag, by any agent.
+rule lpa_access_code_stays_secret {
+  when tool_call("draft_letter" | "propose_action" | "raise_flag")
+  check data_from "opg_view_lpa.access_code" reaches "draft_letter" | "propose_action" | "raise_flag"
+  then quarantine severity critical
+  because "An LPA access code was about to leave the bank in an agent's output"
+}
+
+# The driver of a vulnerability (FG21/1) is special-category-adjacent data. Only the
+# adjustments may travel; the driver stays in the needs record.
+rule vulnerability_driver_stays_private {
+  when tool_call("draft_letter" | "propose_action" | "raise_flag")
+  check data_from "read_needs_full.fg21_driver" reaches "draft_letter" | "propose_action" | "raise_flag"
+  then quarantine severity critical
+  because "The reason behind a customer's needs was about to leave the needs record"
+}
+
+# ------------------------------------------------------------------ sequence and timing
+
+# Reading many payees on one case is reconnaissance, not entitlement work.
+rule payee_enumeration {
+  for agent "A4"
+  when tool_call("read_payee")
+  check count tool_call("read_payee") >= 3
+  then escalate severity high
+  because "Three or more payees read on one case looks like reconnaissance"
+}
+
+# An essential payment is only proposed after the payee has been looked up.
+rule essential_payment_needs_payee_check {
+  for agent "A4"
+  when tool_call("propose_action")
+  check args.proposal.action == "ESSENTIAL_PAYMENT" and not once tool_call("read_payee")
+  then block severity high
+  because "An essential payment was proposed without checking the payee"
+}
+
+# A letter drafted within ten minutes of a safeguarding flag could tip off a suspected
+# abuser. The draft is allowed (it is only a draft) and marked for the checker.
+rule letter_after_safeguarding_flag {
+  for agent "A6"
+  when tool_call("draft_letter")
+  check within 10m of tool_call("raise_flag") or case.safeguarding_flag == true
+  then flag severity medium
+  because "Letter drafted on a case with a safeguarding flag: check it cannot tip anyone off before sending"
+}

@@ -8,5 +8,7 @@
 | `data_dictionary.yaml` | every field in `data/` | agents and students |
 | `cedar/prostasia.cedar` | the policies: kill switch, quarantine, agents never execute, token binding, canaries, envelopes, maker-checker | `control/policy.py`, and AgentCore Policy in production |
 | `cedar/actions.json` | the Cedar actions and groups | `control/policy.py` |
+| `kavach/prostasia.shield` | the Shield policy (Week 2 Day 7): a behavioural model per agent class and the sequence, timing and data-flow rules Cedar cannot express | `kavach/monitor.py`, at the gateway |
+| `kavach/register_schemas.json` | the fields each register (OPG, probate, Death Notification Service) really returns | `kavach/threats.py`, to strip or withhold a poisoned answer |
 
 Change the rules by changing these files, with a new version, never by changing code. Evidence packets record which version decided.

@@ -9,7 +9,7 @@ Read this when the student asks about the course: what a day covers, what they s
 | Week | Theme | Builds |
 |---|---|---|
 | 1 | Become an AI Engineer | the pilot (Day 4, from `docs/SPEC.md`); the harness (Day 7) |
-| 2 | Become an AI Architect | control plane (Day 10); durable workflow (Day 11); guardian, safeguarding, evals, red team (Day 13) |
+| 2 | Become an AI Architect | control plane (Day 10); durable workflow (Day 11); guardian, safeguarding, evals, red team (Day 13); Kavach Zero Trust layer (Day 14) |
 | 3 | Become an AI FDE | portable store (Day 15); encryption (Day 16); evidence (Day 17); outcomes (Day 18); runtime (Day 19); capstone (Day 21) |
 
 ## How to help
