@@ -24,7 +24,7 @@ _In VS Code or Cursor, right-click `README.md` and choose **Open Preview** to re
 - Every action has an **evidence packet** on a hash-chained ledger that can be **replayed**.
 - An **outcomes mart** shows whether customers in vulnerable circumstances get outcomes as good as everyone else's (FCA PRIN 2A.9.10R).
 
-The full design is in [docs/PROJECT_BRIEF.docx](docs/PROJECT_BRIEF.docx).
+The full design is in [docs/PROJECT_BRIEF.docx](docs/PROJECT_BRIEF.docx) (v1.2, final). Section 8.10 covers Kavach, and [docs/ADR-002.md](docs/ADR-002.md) records why it sits beside Cedar.
 
 ## Costs
 
