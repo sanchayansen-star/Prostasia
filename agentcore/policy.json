@@ -26,6 +26,21 @@
       }
     },
     {
+      "Sid": "KavachGatewayKey",
+      "Effect": "Allow",
+      "Action": [
+        "kms:Sign",
+        "kms:GetPublicKey"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:ResourceTag/project": "prostasia",
+          "aws:ResourceTag/purpose": "kavach-gateway"
+        }
+      }
+    },
+    {
       "Sid": "LedgerWriteOnce",
       "Effect": "Allow",
       "Action": [

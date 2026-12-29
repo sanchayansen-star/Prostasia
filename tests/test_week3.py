@@ -71,3 +71,27 @@ def test_runtime_handler(store, monkeypatch):
     assert mod.handle({"op": "health"})["status"] == "ok"
     case_id = orchestrator.waiting(store)[0]
     assert mod.handle({"op": "work_case", "case_id": case_id})["ok"]
+
+
+def test_evidence_packets_are_signed_and_tampering_shows(store, tmp_path, monkeypatch):
+    import json as _json
+
+    orchestrator.run_queue(store, cap=2)
+    packet = evidence.packets(store)[0]["payload"]
+    assert evidence.packet_signed(packet)
+    assert packet["kavach"]["agent_keys"] and packet["kavach"]["trust_level"] in {"TRUSTED", "STANDARD"}
+    forged = {**packet, "decision_and_action": {**packet["decision_and_action"], "params": {"amount_pence": 1}}}
+    assert not evidence.packet_signed(forged)
+    trail = evidence.who_authorised(store, packet["decision_and_action"]["proposal_id"])
+    assert trail["packet_signed"] and trail["checkpoints_verified"]
+    monkeypatch.chdir(tmp_path)
+    export = _json.loads(open(evidence.export_worm(store)).read())
+    assert export["checkpoints"] and export["gateway_kid"].startswith("kid-")
+
+
+def test_kavach_quarantine_or_unsigned_ledger_demotes_autonomy():
+    e = autonomy.Evidence(shadow_cases=320, gates_passed=True, canary_hits=0, guardian_l2_events=0,
+                          parity_worse=False, stable_weeks=2, smf_signoff=True, kavach_quarantines=1)
+    assert autonomy.next_stage("S2", e)[0] == "S1"
+    e.kavach_quarantines, e.ledger_signed = 0, False
+    assert autonomy.next_stage("S1", e)[0] == "S0"

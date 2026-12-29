@@ -22,9 +22,12 @@
       },
       "environmentVariables": {
         "PROSTASIA_STORE": "documentdb",
-        "PROSTASIA_PROVIDER": "bedrock"
+        "PROSTASIA_PROVIDER": "bedrock",
+        "PROSTASIA_KAVACH_KMS_KEY_ID": "alias/prostasia-kavach-gateway"
       },
-      "additionalPolicies": ["policy.json"]
+      "additionalPolicies": [
+        "policy.json"
+      ]
     }
   ],
   "credentials": [

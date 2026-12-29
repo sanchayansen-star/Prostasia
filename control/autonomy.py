@@ -26,14 +26,16 @@ class Evidence:
     parity_worse: bool
     stable_weeks: int
     smf_signoff: bool = False
+    kavach_quarantines: int = 0      # Kavach quarantined an agent class in the period
+    ledger_signed: bool = True       # the ledger verified against the pinned gateway key
 
 
 def next_stage(current: str, e: Evidence) -> tuple[str, list[str]]:
     """Return the stage the evidence supports, and the reasons."""
     reasons = []
-    if e.canary_hits or e.guardian_l2_events:
+    if e.canary_hits or e.guardian_l2_events or e.kavach_quarantines or not e.ledger_signed:
         return "S0" if current == "S0" else STAGES[max(0, STAGES.index(current) - 1)], [
-            "demoted: canary or L2 event in the period"]
+            "demoted: canary, L2 or Kavach quarantine in the period, or the signed ledger did not verify"]
     if current == "S0":
         if e.shadow_cases >= 300 and e.gates_passed:
             return "S1", ["300+ shadow cases and release gates met"]

@@ -9,7 +9,8 @@ again. Kavach closes that gap with a key the store does not hold:
 
 An auditor verifies with the gateway's public key alone. A rewritten chain no longer matches
 its signed checkpoints, and nobody without the private key can sign new ones. Locally the key
-is a file under .prostasia/kavach/ (never committed). On AWS it is an Ed25519 key in KMS.
+is a file under .prostasia/kavach/ (never committed). On AWS it is an Ed25519 key in KMS
+(set PROSTASIA_KAVACH_KMS_KEY_ID), and auditors pin its public key.
 """
 
 from __future__ import annotations
@@ -33,6 +34,8 @@ from cryptography.hazmat.primitives.serialization import (
 from backend.store import DocumentStore
 from control import ledger
 from kavach.identity import canonical, key_id, public_bytes, sha256
+
+key_id_of = key_id
 
 CHECKPOINTS = "kavach_checkpoints"
 EVERY = int(os.getenv("PROSTASIA_KAVACH_CHECKPOINT_EVERY", "50"))
@@ -70,14 +73,40 @@ class FileSigner:
         return self._key.sign(data)
 
 
+class KmsSigner:  # pragma: no cover - needs AWS
+    """The gateway key as an Ed25519 key in AWS KMS (key spec ECC_NIST_EDWARDS25519).
+
+    The private key never leaves KMS. The runtime's role needs kms:Sign and kms:GetPublicKey
+    on this key only; nobody with database access can sign a checkpoint.
+    """
+
+    def __init__(self, key_id: str) -> None:
+        import boto3
+        from cryptography.hazmat.primitives.serialization import load_der_public_key
+
+        self._kms, self._key_id = boto3.client("kms"), key_id
+        pub = load_der_public_key(self._kms.get_public_key(KeyId=key_id)["PublicKey"])
+        if not isinstance(pub, Ed25519PublicKey):
+            raise ValueError(f"{key_id} is not an Ed25519 key")
+        self.public_key = pub
+        self.kid = key_id_of(pub)
+
+    def sign(self, data: bytes) -> bytes:
+        resp = self._kms.sign(KeyId=self._key_id, Message=data, MessageType="RAW",
+                              SigningAlgorithm="ED25519_SHA_512")
+        return resp["Signature"]
+
+
 _signer: GatewaySigner | None = None
 
 
 def signer() -> GatewaySigner:
+    """The gateway's signer: a KMS key when PROSTASIA_KAVACH_KMS_KEY_ID is set, else a local file."""
     global _signer
     with _lock:
         if _signer is None:
-            _signer = FileSigner()
+            kms_key = os.getenv("PROSTASIA_KAVACH_KMS_KEY_ID")
+            _signer = KmsSigner(kms_key) if kms_key else FileSigner()
         return _signer
 
 

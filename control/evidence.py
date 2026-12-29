@@ -18,6 +18,7 @@ from agent import llm, rules
 from agent.schemas import AuthorityStatus
 from backend.store import DocumentStore
 from control import ledger, policy
+from kavach import attest
 
 
 def _h(obj) -> str:
@@ -48,10 +49,39 @@ def record(store: DocumentStore, case: dict, proposals: list[dict], rule_input: 
                                     "tier": p["tier"], "params": p["params"],
                                     "idempotency_key": _h([case["case_id"], p["action"], p["params"]])},
             "outcome": {"status": p["status"]},
+            "kavach": {"shield_version": _shield_version(), "agent_keys": _agent_keys(store, p["agent_id"]),
+                       "trust_level": _trust_level(store, p["agent_id"])},
         }
+        packet["integrity"] = {"packet_sha256": _h(packet), "attestation": attest.attest(packet)}
         entry = ledger.append(store, "evidence", packet)
         ids.append(entry["_id"])
     return ids
+
+
+def _shield_version() -> str:
+    from kavach import shield
+
+    return shield.load().version
+
+
+def _agent_keys(store: DocumentStore, agent_id: str) -> list[str]:
+    from kavach.identity import Registry
+
+    return sorted(k for k, v in Registry(store).keys().items() if v["agent_id"] == agent_id and not v["revoked"])
+
+
+def _trust_level(store: DocumentStore, agent_id: str) -> str:
+    from kavach.trust import Trust
+
+    return Trust(store).level(agent_id)
+
+
+def packet_signed(packet: dict) -> bool:
+    """True if the packet's integrity block was signed by a pinned gateway key and nothing changed since."""
+    integrity = packet.get("integrity") or {}
+    body = {k: v for k, v in packet.items() if k != "integrity"}
+    return integrity.get("packet_sha256") == _h(body) and attest.verify_attestation(
+        {**body, "attestation": integrity.get("attestation")})
 
 
 def packets(store: DocumentStore, case_id: str | None = None) -> list[dict]:
@@ -96,12 +126,21 @@ def who_authorised(store: DocumentStore, proposal_id: str) -> dict:
         "decisions": approvals,
         "ledger_entries": [e["_id"] for e in trail],
         "chain_intact": ledger.verify(store)[0],
+        "packet_signed": packet_signed(packet) if packet else False,
+        "checkpoints_verified": attest.verify(store)["ok"],
     }
 
 
 def export_worm(store: DocumentStore, target: str | None = None) -> str:
-    """Export the ledger to write-once storage. S3 Object Lock on AWS, a read-only file locally."""
-    body = json.dumps(ledger.entries(store), default=str).encode()
+    """Export the ledger to write-once storage. S3 Object Lock on AWS, a read-only file locally.
+
+    The export carries the signed checkpoints and the gateway's public key, so an auditor can
+    verify it offline, without access to the store or the platform.
+    """
+    attest.checkpoint(store)
+    body = json.dumps({"entries": ledger.entries(store), "checkpoints": attest.checkpoints(store),
+                       "gateway_public_key": attest.public_key_b64(), "gateway_kid": attest.signer().kid},
+                      default=str).encode()
     bucket = target or os.getenv("PROSTASIA_LEDGER_BUCKET")
     head = ledger.entries(store)[-1]["hash"] if ledger.entries(store) else "empty"
     if bucket:  # pragma: no cover - needs AWS

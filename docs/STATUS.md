@@ -6,16 +6,16 @@ The finished product.
 
 **Week 1:** the pilot and its harness: store, agents, rules engine, retrieval, retries, the workbench.
 
-**Week 2:** the control plane (Cedar, tokens, gateway, maker-checker, ledger), the LangGraph workflow with checkpoints, quarantine, safeguarding (S-01, S-02), the needs steward, guardian, canaries, the kill switch, evals and the red team.
+**Week 2:** the control plane (Cedar, tokens, gateway, maker-checker, ledger), the LangGraph workflow with checkpoints, quarantine, safeguarding (S-01, S-02), the needs steward, guardian, canaries, the kill switch, evals and the red team; and `kavach/`, the Zero Trust layer from KavachAI: Ed25519-signed agent calls, Shield behavioural models and temporal and data-flow rules (`context/kavach/prostasia.shield`), content threats (injection, covert channels, letter PII, register poisoning), attack chains, dynamic trust with graduated enforcement, signed attestations and ledger checkpoints, an MCP face, and UK identifier masking before a real model.
 
 **Week 3:**
 - `backend/stores.py`: SQLite, Amazon DocumentDB (PyMongo, IAM, TLS, change streams) and Couchbase (SQL++) behind one interface, with conformance tests. `PROSTASIA_STORE` chooses.
 - `control/fle.py`: envelope encryption of needs records (AWS KMS or a local key), least decryption.
-- `control/evidence.py`: evidence packets, replay, who authorised, write-once export.
+- `control/evidence.py`: evidence packets (with the Kavach context and a gateway-signed integrity block), replay, who authorised (with packet and checkpoint verification), write-once export carrying the signed checkpoints.
 - `outcomes/`: the DuckDB mart, the parity test with bootstrap intervals, A8 commentary.
-- `runtime/main.py` and `agentcore/`: the AgentCore deployment. `monitor.py`: tagged spend.
-- `control/autonomy.py`: staged autonomy S0 to S2.
-- `docs/reports/RELEASE_GATES.md`: all gates passed on the stub.
+- `runtime/main.py` and `agentcore/`: the AgentCore deployment, with the Kavach gateway key in KMS (`ECC_NIST_EDWARDS25519`). `monitor.py`: tagged spend.
+- `control/autonomy.py`: staged autonomy S0 to S2, demoted by a Kavach quarantine or a ledger that does not verify.
+- `docs/reports/RELEASE_GATES.md`: all gates passed on the stub: queue 41, held out 26 and adversarial 14 with no Kavach false blocks and a signed ledger; 26 of 26 red-team attacks stopped; Kavach probes passed (0 false positives on 33 benign, 19 of 21 attacks caught, misses named).
 
 ## How to run
 
@@ -27,6 +27,9 @@ uv run -m cli outcomes
 uv run -m cli replay <proposal_id>
 uv run -m cli export-ledger
 uv run -m cli gates
+uv run -m cli redteam
+uv run -m cli kavach probe
+uv run -m cli kavach verify          # the ledger, with the pinned gateway key only
 uv run -m cli check
 PROSTASIA_STORE=mongomock uv run -m agent --cap 3    # the DocumentDB adapter, in memory
 ```
