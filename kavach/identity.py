@@ -19,6 +19,7 @@ import json
 import secrets
 import threading
 import time
+from collections import deque
 from dataclasses import dataclass
 from datetime import UTC, datetime
 
@@ -148,6 +149,7 @@ class Verifier:
     def __init__(self, registry: Registry) -> None:
         self.registry = registry
         self._nonces: dict[str, float] = {}
+        self._order: deque[tuple[float, str]] = deque()   # expiry in arrival order: O(1) per call
         self._lock = threading.Lock()
 
     def verify(self, proof: str | None, *, agent_id: str, case_id: str, tool: str, args: dict,
@@ -184,8 +186,9 @@ class Verifier:
 
     def _spend(self, key: str, now: float) -> None:
         with self._lock:
-            for k in [k for k, t in self._nonces.items() if now - t > NONCE_TTL_SECONDS]:
-                del self._nonces[k]
+            while self._order and now - self._order[0][0] > NONCE_TTL_SECONDS:
+                self._nonces.pop(self._order.popleft()[1], None)
             if key in self._nonces:
                 raise IdentityError("replayed request")
             self._nonces[key] = now
+            self._order.append((now, key))
