@@ -3,6 +3,7 @@
 The graph, not a model, decides what runs next. Each node:
   - checks the kill switch and whether its agent is quarantined,
   - mints a short-lived capability token for its agent and this case only,
+  - signs every call with its agent's own key (Kavach), so the token alone is useless,
   - reaches data only through the gateway.
 State is checkpointed to SQLite after every node, so a crashed run resumes where it stopped.
 """
@@ -21,7 +22,7 @@ from agent import comms, entitlement, extractor, intake, needs, quarantine, safe
 from agent.schemas import AuthorityResult, Decision, Extraction
 from agent.tools import CaseTools, log_step, read_documents
 from control import evidence, killswitch, tokens
-from control.gateway import Gateway
+from control.gateway import Gateway, PolicyDenied
 
 ENVELOPES: dict[str, list[str]] = {
     "A1": ["read_case", "propose_action"],
@@ -63,7 +64,8 @@ class Agents:
 
     def tools(self, agent_id: str, case_id: str) -> CaseTools:
         token = tokens.mint(agent_id, case_id, ENVELOPES[agent_id])
-        return CaseTools(self.store, case_id, agent_id, gateway=self.gw, token=token)
+        return CaseTools(self.store, case_id, agent_id, gateway=self.gw, token=token,
+                         signer=self.gw.kavach.signer(agent_id))
 
     def guard(self, state: CaseState, agent_id: str) -> str | None:
         if killswitch.level(self.store) >= 4:
@@ -143,7 +145,12 @@ class Nodes(Agents):
         if self.gw.guardian is not None:
             self.gw.guardian.observe_proposal(p.model_dump(mode="json"))
         if p.tier == "T2":
-            self.gw.auto_execute(p)
+            try:
+                self.gw.auto_execute(p)
+            except PolicyDenied as denied:  # graduated enforcement: a person decides instead
+                log_step(self.store, case["case_id"], "ORCH", f"T2 {p.action.value} waits for a person: "
+                         f"{denied.reason} {denied.detail.get('trust_level', '')}".strip())
+                return p.proposal_id
             p.status = "AUTO_EXECUTED"
             self.store.put("proposals", {**p.model_dump(mode="json"), "_id": p.proposal_id})
         return p.proposal_id

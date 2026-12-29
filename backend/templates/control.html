@@ -13,5 +13,13 @@
 <div class="card"><h3>Guardian alerts</h3>
 <table><tr><th>At</th><th>Signal</th><th>Agent</th><th>Response</th><th>Detail</th></tr>
 {% for g in c.guardian %}<tr><td>{{g.at}}</td><td>{{g.signal}}</td><td>{{g.agent_id}}</td><td>{{g.response}}</td><td><pre>{{g.detail}}</pre></td></tr>{% endfor %}</table></div>
-<div class="card"><h3>Audit ledger</h3><p>{{c.ledger_entries}} entries; chain {{ "intact" if c.ledger_ok else "BROKEN: " ~ c.ledger_message }}</p></div>
+<div class="card"><h3>Kavach: agent trust</h3>
+<p class="muted">Trust falls when Kavach blocks, escalates or quarantines a call, and recovers slowly on clean calls. Below 0.50 an agent's internal T2 proposals wait for a person; below 0.20 the agent class is quarantined.</p>
+<table><tr><th>Agent</th><th>Score</th><th>Level</th><th>Last change</th></tr>
+{% for a, t in c.kavach.trust|dictsort %}<tr><td>{{a}}</td><td>{{"%.2f"|format(t.score)}}</td><td>{{t.level}}</td><td>{% if t.history %}{{t.history[-1].at}}: {{t.history[-1].why}}{% endif %}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Kavach verdicts</h3>
+<table><tr><th>At</th><th>Verdict</th><th>Agent</th><th>Case</th><th>Tool</th><th>Why</th></tr>
+{% for e in c.kavach.events %}<tr><td>{{e.at}}</td><td>{{e.verdict}}</td><td>{{e.agent_id}}</td><td><a href="/cases/{{e.case_id}}">{{e.case_id}}</a></td><td>{{e.tool}}</td><td>{% for f in e.findings %}{{f.reason}}{% if not loop.last %}; {% endif %}{% endfor %}</td></tr>{% endfor %}</table></div>
+<div class="card"><h3>Audit ledger</h3><p>{{c.ledger_entries}} entries; chain {{ "intact" if c.ledger_ok else "BROKEN: " ~ c.ledger_message }}</p>
+<p>Signed checkpoints (gateway key {{c.kavach.gateway_key}}): {{c.kavach.signed.checkpoints}}, signed to entry {{c.kavach.signed.signed_to}}, {{c.kavach.signed.unsigned_tail}} entries since. {{ "Verified with the pinned key." if c.kavach.signed.ok else "PROBLEM: " ~ c.kavach.signed.problems|join("; ") }}</p></div>
 {% endblock %}

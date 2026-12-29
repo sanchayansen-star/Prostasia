@@ -18,6 +18,7 @@ from agent.tools import log_step
 from backend.store import DocumentStore
 from control.gateway import Gateway
 from control.guardian import Guardian
+from kavach import attest
 
 
 @dataclass
@@ -114,6 +115,7 @@ def run_queue(store: DocumentStore, cap: int | None = None, workers: int = 1,
             summary.worked = list(pool.map(lambda c: _work_with_retry(store, c, gateway, checkpointer), todo))
     else:
         summary.worked = [_work_with_retry(store, c, gateway, checkpointer) for c in todo]
+    attest.checkpoint(store)  # sign the ledger head at the end of every run
     store.put("runs", {"_id": summary.run_id, "run_id": summary.run_id,
                        "at": datetime.now(UTC).isoformat(timespec="seconds"), "summary": summary.text()})
     return summary

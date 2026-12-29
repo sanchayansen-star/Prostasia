@@ -1,10 +1,12 @@
 """The tool gateway: the only path from an agent to data or to any effect.
 
-For every call it checks, in order: the kill switch, the capability token, the Cedar
-policy (envelope, canaries, quarantine), the arguments and the rate limit. Only then does
-it run the tool. Every decision, allowed or denied, goes to the hash-chained ledger and to
-the guardian. Customer-impacting actions never come from an agent: they come from a
-colleague's approval in the workbench, and Cedar checks those too.
+For every call it checks, in order: the kill switch, the caller's signed identity (Kavach),
+the capability token, the arguments, the Cedar policy (envelope, canaries, quarantine), the
+Kavach sequence, content and chain checks, and the rate limit. Only then does it run the
+tool, and Kavach inspects what came back. Every decision, allowed or denied, is signed and
+goes to the hash-chained ledger and to the guardian. Customer-impacting actions never come
+from an agent: they come from a colleague's approval in the workbench, and Cedar checks
+those too.
 """
 
 from __future__ import annotations
@@ -22,6 +24,7 @@ from agent.tools import REGISTRY
 from backend.store import DocumentStore
 from control import effects, killswitch, ledger, policy, tokens
 from control.effects import CEDAR_ACTION
+from kavach import Kavach, KavachDenied, Notes, attest
 
 CANARIES = Path(__file__).resolve().parents[1] / "data" / "control" / "canaries.json"
 
@@ -53,8 +56,10 @@ def canary_ids() -> set[str]:
 
 
 class Gateway:
-    def __init__(self, store: DocumentStore, guardian=None, extra_tools: dict | None = None) -> None:
+    def __init__(self, store: DocumentStore, guardian=None, extra_tools: dict | None = None,
+                 kavach: Kavach | None = None) -> None:
         self.store, self.guardian = store, guardian
+        self.kavach = kavach or Kavach(store)
         self.tools = {**REGISTRY, **(extra_tools or {})}
         self._calls: dict[str, deque] = defaultdict(deque)
         self._per_case: dict[tuple[str, str], int] = defaultdict(int)
@@ -62,24 +67,32 @@ class Gateway:
         self.canaries = canary_ids()
 
     # ------------------------------------------------------------ agents
-    def call(self, agent_id: str, case_id: str, tool: str, args: dict, token: str | None) -> Any:
+    def call(self, agent_id: str, case_id: str, tool: str, args: dict, token: str | None,
+             proof: str | None = None) -> Any:
         record = {"agent_id": agent_id, "case_id": case_id, "tool": tool,
                   "args": sorted(args)}
         try:
-            self._check(agent_id, case_id, tool, args, token)
+            session, notes = self._check(agent_id, case_id, tool, args, token, proof)
+            result = self.tools[tool](self.store, case_id, **args)
+            result, notes = self.kavach.after(session, agent_id, case_id, tool, result, notes)
+        except KavachDenied as k:
+            record.update(allowed=False, reason=f"kavach {k.verdict}", **k.detail())
+            self._observe(record)
+            raise PolicyDenied(f"kavach {k.verdict}", k.detail()) from k
         except PolicyDenied as denied:
             record.update(allowed=False, reason=denied.reason, **denied.detail)
             self._observe(record)
             raise
-        result = self.tools[tool](self.store, case_id, **args)
-        record.update(allowed=True)
+        record.update(allowed=True, **notes.as_record())
         self._observe(record)
         return result
 
-    def _check(self, agent_id: str, case_id: str, tool: str, args: dict, token: str | None) -> None:
+    def _check(self, agent_id: str, case_id: str, tool: str, args: dict, token: str | None,
+               proof: str | None) -> tuple[str, Notes]:
         kill = killswitch.level(self.store)
         if kill >= 3:
             raise PolicyDenied("kill switch L3 or above")
+        self.kavach.authenticate(agent_id, case_id, tool, args, token, proof)
         if tool not in self.tools and tool not in policy.action_groups()["customer_impacting"]:
             raise PolicyDenied("unknown tool")
         try:
@@ -106,7 +119,9 @@ class Gateway:
             ids = policy.policy_ids()
             why = [ids.get(r, r) for r in decision.reasons] or ["default-deny: no permit matched"]
             raise PolicyDenied("policy", {"policies": why, "canary": canary})
+        notes = self.kavach.inspect(claims.jti, agent_id, case_id, tool, args, case)
         self._rate(agent_id, case_id)
+        return claims.jti, notes
 
     def _rate(self, agent_id: str, case_id: str) -> None:
         now = time.monotonic()
@@ -122,7 +137,9 @@ class Gateway:
             q.append(now)
 
     def _observe(self, record: dict) -> None:
+        record["attestation"] = attest.attest(record)
         ledger.append(self.store, "gateway", record)
+        attest.maybe_checkpoint(self.store)
         if self.guardian is not None:
             self.guardian.observe(record)
 
@@ -131,6 +148,10 @@ class Gateway:
         """Run an internal, reversible (T2) proposal. Cedar checks it as the proposing agent."""
         if proposal.tier != "T2":
             raise PolicyDenied("only T2 proposals run automatically")
+        allowed, level = self.kavach.may_auto_execute(proposal.agent_id)
+        if not allowed:
+            raise PolicyDenied("kavach trust", {"trust_level": level,
+                                                "detail": "T2 waits for a person while trust is low"})
         cedar_action = CEDAR_ACTION[proposal.action]
         case = self.store.get("cases", proposal.case_id)
         decision = policy.authorize_agent(

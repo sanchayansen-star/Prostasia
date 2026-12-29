@@ -24,6 +24,10 @@
 <button name="decision" value="approve">Approve</button> <button class="reject" name="decision" value="reject">Reject</button>
 </form>{% elif p.approved_by %}<span class="muted">by {{p.approved_by}}{% if p.second_approver %} + {{p.second_approver}}{% endif %}</span>{% endif %}</td></tr>
 {% endfor %}</table></div>
+{% if kavach %}<div class="card warn"><h3>Kavach</h3>
+<p class="muted">Flags mark something for the checker to look at; blocks, escalations and quarantines stopped an agent call.</p>
+<table><tr><th>At</th><th>Verdict</th><th>Agent</th><th>Tool</th><th>Why</th></tr>
+{% for k in kavach %}<tr><td class="muted">{{k.at}}</td><td>{{k.verdict}}</td><td>{{k.agent_id}}</td><td>{{k.tool}}</td><td>{{k.reason}}</td></tr>{% endfor %}</table></div>{% endif %}
 <div class="card"><h3>Draft letters</h3>
 {% for l in letters %}<p class="muted">{{l.channel}}, reading ease {{l.reading_ease}}, adjustments {{l.adjustments_applied}}</p><pre>{{l.body}}</pre>{% endfor %}</div>
 <div class="card"><h3>Steps</h3>
