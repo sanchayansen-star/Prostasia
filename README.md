@@ -20,6 +20,7 @@ _In VS Code or Cursor, right-click `README.md` and choose **Open Preview** to re
 - Customer-impacting actions run only after **maker-checker approval**, through a gateway, with a single-use, case-scoped token.
 - The model that reads untrusted documents (A2) has **no tools**. The models that can act never see untrusted text.
 - A **guardian** outside the agents watches behaviour, plants **canary cases**, and trips a **four-level kill switch**.
+- **Kavach**, the Zero Trust layer from KavachAI, sits in the gateway beside Cedar: every agent call is **signed with the agent's own Ed25519 key**, checked against a **behavioural model** and **temporal and data-flow rules** (a Shield policy), scanned for **injection, covert channels and UK identifiers**, and costs or earns the agent **trust**. The gateway signs every decision and **checkpoints the ledger** with a key the database never holds.
 - Every action has an **evidence packet** on a hash-chained ledger that can be **replayed**.
 - An **outcomes mart** shows whether customers in vulnerable circumstances get outcomes as good as everyone else's (FCA PRIN 2A.9.10R).
 
@@ -66,7 +67,7 @@ Each week has seven days. Build days have a product brief in `labs/`, which you 
 | 11 | Durable state and humans in the loop | [labs/week2day4.ipynb](labs/week2day4.ipynb) | [DURABLE](labs/week2day4_product_DURABLE.md) |
 | 12 | Graph context and the bake-off | [labs/week2day5.ipynb](labs/week2day5.ipynb) | |
 | 13 | Keeping agents from going rogue | [labs/week2day6.ipynb](labs/week2day6.ipynb) | [GUARDIAN](labs/week2day6_product_GUARDIAN.md) |
-| 14 | Red teaming | [labs/week2day7.ipynb](labs/week2day7.ipynb) | |
+| 14 | Red teaming and the Kavach Zero Trust layer | [labs/week2day7.ipynb](labs/week2day7.ipynb) | [KAVACH](labs/week2day7_product_KAVACH.md) |
 
 ### Week 3: Become an AI FDE
 
@@ -88,7 +89,7 @@ You can build everything yourself on `main`. If you get stuck, or want to skip a
 |---|---|
 | `git checkout main` | Setup, labs, briefs, guides, data, context and the product skeleton |
 | `git checkout week1day7-end` | The pilot and its harness: the store, agents A1 to A4 and A6, the rules engine, retrieval, retries and the read-only workbench |
-| `git checkout week2day7-end` | The control plane: Cedar, capability tokens, the gateway, maker-checker, the LangGraph workflow with checkpoints, safeguarding graph, needs steward, guardian, canaries, kill switch, eval harness and red team |
+| `git checkout week2day7-end` | The control plane: Cedar, capability tokens, the gateway, maker-checker, the LangGraph workflow with checkpoints, safeguarding graph, needs steward, guardian, canaries, kill switch, eval harness and red team, and Kavach: signed agent calls, Shield behavioural models and rules, content threat checks, dynamic trust and signed ledger checkpoints |
 | `git checkout week3day7-end` | The finished product: DocumentDB and Couchbase adapters with conformance tests, field-level encryption, evidence packets and replay, the outcomes mart, the AgentCore runtime and staged autonomy |
 
 Commit your own work before you switch. After switching, run `uv sync`, then `uv run -m cli seed`.
@@ -101,7 +102,9 @@ uv run -m agent --cap 5            # work five cases, urgent first
 uv run -m cli serve                # the specialist workbench on http://localhost:8000
 uv run -m cli check                # ruff and pytest
 uv run -m cli eval --set held_out  # release gates on the held-out set
-uv run -m cli redteam              # the rogue-behaviour suite
+uv run -m cli redteam              # the rogue-behaviour suite (26 attacks)
+uv run -m cli kavach probe         # Kavach: what it stops, flags and misses
+uv run -m cli kavach verify        # the ledger, checked with the gateway's pinned key
 uv run -m cli outcomes             # parity of outcomes for customers with a recorded need
 uv run -m cli gates                # write docs/reports/RELEASE_GATES.md
 ```
@@ -111,8 +114,8 @@ uv run -m cli gates                # write docs/reports/RELEASE_GATES.md
 - `docs/`: the customer's requirements, the process, the tech stack, ADR-001 and the project brief
 - `labs/`: the 21 days' notebooks, the build briefs and `lablib.py`
 - `data/`: Thamesbridge's synthetic records; `data/evals/` is the answer key and is never shown to an agent; `data/generator/` rebuilds everything from a seed
-- `context/`: the bank's manual, servicing rules, glossary, data dictionary and Cedar policies
-- `backend/`, `agent/`, `control/`, `graph/`, `evals/`, `outcomes/`, `runtime/`, `agentcore/`: the product (on the build branches)
+- `context/`: the bank's manual, servicing rules, glossary, data dictionary, Cedar policies and the Kavach Shield policy
+- `backend/`, `agent/`, `control/`, `kavach/`, `graph/`, `evals/`, `outcomes/`, `runtime/`, `agentcore/`: the product (on the build branches)
 - `guides/`: guides for you and for your coding agent
 - `assets/`: the README images
 - `community_contributions/`: share your case study with a pull request

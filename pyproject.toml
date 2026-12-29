@@ -15,6 +15,7 @@ dependencies = [
     "jinja2>=3.1.4",
     "langgraph>=0.6.0",
     "langgraph-checkpoint-sqlite>=2.0.0",
+    "lark>=1.2.2",
     "mongomock>=4.3.0",
     "nbformat>=5.10.0",
     "neo4j>=5.28.0",
@@ -52,7 +53,7 @@ package = false
 
 [tool.ruff]
 line-length = 120
-include = ["backend/**/*.py", "agent/**/*.py", "control/**/*.py", "graph/**/*.py", "outcomes/**/*.py", "evals/**/*.py", "cli.py", "data/generator/*.py"]
+include = ["backend/**/*.py", "agent/**/*.py", "control/**/*.py", "kavach/**/*.py", "graph/**/*.py", "outcomes/**/*.py", "evals/**/*.py", "cli.py", "data/generator/*.py"]
 extend-exclude = ["community_contributions", "labs"]
 
 [tool.ruff.lint]
