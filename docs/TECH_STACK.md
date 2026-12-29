@@ -7,5 +7,6 @@
 - **Rules**: `agent/rules.py` reads `context/servicing_rules.yaml` and decides. Models explain.
 - **Retrieval**: hybrid BM25 and vector search over `context/bank_procedures.md`, fused with Reciprocal Rank Fusion.
 - **From Week 2**: LangGraph for the workflow with a SQLite checkpointer; Cedar (`cedarpy`) for policy; HMAC capability tokens; a graph projection with Neo4j-ready Cypher templates.
+- **Kavach (Week 2 Day 7)**: the Zero Trust layer from KavachAI, in `kavach/`. Ed25519 (`cryptography`) for sender-constrained agent calls, signed attestations and ledger checkpoints; Lark for the Shield policy language (`context/kavach/*.shield`); regex and Luhn checks for content threats and UK identifiers. No new service: it runs inside the gateway. ADR-002 records why it sits beside Cedar rather than replacing it.
 - **From Week 3**: Amazon Bedrock AgentCore Runtime, Gateway and Policy; Claude on Bedrock; AWS KMS for needs records; S3 Object Lock for the ledger; DuckDB locally and Athena on AWS for the outcomes mart.
 - **Tests**: pytest, never calling a model. **Lint**: ruff.
