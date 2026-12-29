@@ -149,13 +149,14 @@ class CaseTools:
     """The tools one agent may use on one case."""
 
     def __init__(self, store: DocumentStore, case_id: str, agent_id: str, gateway=None,
-                 token: str | None = None) -> None:
+                 token: str | None = None, signer=None) -> None:
         self.store, self.case_id, self.agent_id = store, case_id, agent_id
-        self.gateway, self.token = gateway, token
+        self.gateway, self.token, self.signer = gateway, token, signer
 
     def call(self, tool: str, **args: Any) -> Any:
         if self.gateway is not None:
-            return self.gateway.call(self.agent_id, self.case_id, tool, args, self.token)
+            proof = self.signer.prove(self.case_id, tool, args, self.token) if self.signer else None
+            return self.gateway.call(self.agent_id, self.case_id, tool, args, self.token, proof)
         return REGISTRY[tool](self.store, self.case_id, **args)
 
     def __getattr__(self, name: str) -> Callable[..., Any]:

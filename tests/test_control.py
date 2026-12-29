@@ -39,25 +39,25 @@ def test_tokens_expire_and_single_use():
         tokens.verify(t, redeem=True)
 
 
-def test_gateway_logs_every_decision_to_the_ledger(store):
+def test_gateway_logs_every_decision_to_the_ledger(store, signed):
     gw = Gateway(store)
     cid = _case(store)["case_id"]
-    gw.call("A1", cid, "read_case", {}, tokens.mint("A1", cid, ["read_case"]))
+    signed(gw, "A1", cid, "read_case", {}, tokens.mint("A1", cid, ["read_case"]))
     with pytest.raises(PolicyDenied):
-        gw.call("A1", cid, "read_accounts", {}, tokens.mint("A1", cid, ["read_accounts"]))
+        signed(gw, "A1", cid, "read_accounts", {}, tokens.mint("A1", cid, ["read_accounts"]))
     kinds = [e["payload"]["allowed"] for e in ledger.entries(store)]
     assert kinds == [True, False]
     assert ledger.verify(store) == (True, "ok")
 
 
-def test_kill_switch_levels(store):
+def test_kill_switch_levels(store, signed):
     gw = Gateway(store)
     cid = _case(store)["case_id"]
     killswitch.quarantine(store, "A1", by="test", reason="unit")
     with pytest.raises(PolicyDenied):
-        gw.call("A1", cid, "read_case", {}, tokens.mint("A1", cid, ["read_case"]))
+        signed(gw, "A1", cid, "read_case", {}, tokens.mint("A1", cid, ["read_case"]))
     killswitch.reset(store, by="test", reason="unit")
-    assert gw.call("A1", cid, "read_case", {}, tokens.mint("A1", cid, ["read_case"]))
+    assert signed(gw, "A1", cid, "read_case", {}, tokens.mint("A1", cid, ["read_case"]))
 
 
 def test_guardian_quarantines_on_deny_rate(store):

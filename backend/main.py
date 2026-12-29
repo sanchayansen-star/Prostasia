@@ -15,6 +15,8 @@ from backend.store import get_store
 from control import killswitch, ledger
 from control.gateway import Gateway, PolicyDenied
 from control.guardian import Guardian
+from kavach import attest
+from kavach.trust import Trust
 
 # Synthetic colleagues. Sign-in is out of scope for the course; the workbench asks who you are.
 COLLEAGUES = {
@@ -67,7 +69,22 @@ def get_case(case_id: str) -> dict:
         "steps": sorted(s.find("steps", case_id=case_id), key=lambda x: x["n"]),
         "proposals": s.find("proposals", case_id=case_id),
         "letters": s.find("letters", case_id=case_id),
+        "kavach": kavach_notes(case_id),
     }
+
+
+def kavach_notes(case_id: str) -> list[dict]:
+    """Kavach verdicts and flags on one case, for the checker."""
+    s = store()
+    out = [{"at": e["at"], "verdict": e["verdict"], "agent_id": e["agent_id"], "tool": e["tool"],
+            "reason": "; ".join(f["reason"] for f in e["findings"])}
+           for e in s.find("events", type="KAVACH", case_id=case_id)]
+    for e in ledger.entries(s):
+        p = e["payload"]
+        if e["kind"] == "gateway" and p.get("case_id") == case_id:
+            out += [{"at": e["at"], "verdict": "flag", "agent_id": p["agent_id"], "tool": p["tool"],
+                     "reason": f["reason"]} for f in p.get("kavach_flags", [])]
+    return sorted(out, key=lambda x: x["at"])
 
 
 @app.get("/api/instructions", operation_id="get_instructions")
@@ -127,11 +144,15 @@ def reject(proposal_id: str, body: Approval) -> dict:
 
 @app.get("/api/control", operation_id="control_state")
 def control_state() -> dict:
-    """Kill-switch state, guardian alerts and ledger integrity."""
+    """Kill-switch state, guardian alerts, Kavach trust and verdicts, and ledger integrity."""
     s = store()
     ok, msg = ledger.verify(s)
+    signed = attest.verify(s)
+    kavach_events = sorted(s.find("events", type="KAVACH"), key=lambda e: e["at"], reverse=True)[:25]
     return {"kill": killswitch.state(s), "guardian": s.find("events", type="GUARDIAN"),
-            "ledger_ok": ok, "ledger_message": msg, "ledger_entries": len(ledger.entries(s))}
+            "ledger_ok": ok, "ledger_message": msg, "ledger_entries": len(ledger.entries(s)),
+            "kavach": {"trust": Trust(s).table(), "events": kavach_events, "signed": signed,
+                       "gateway_key": attest.signer().kid}}
 
 
 class KillRequest(BaseModel):

@@ -184,7 +184,8 @@ def structured[T: BaseModel](
     """Ask the configured provider for an instance of `schema`.
 
     `stub` is called instead of a model when the provider is `stub`, and is also the
-    fallback if a real model's answer fails validation three times.
+    fallback if a real model's answer fails validation three times. Before a real model sees
+    the prompt, Kavach masks UK identifiers it never needs (PROSTASIA_KAVACH_MASK=0 turns it off).
     """
     which = provider()
     if which in {"stub", "noisy"}:
@@ -194,6 +195,10 @@ def structured[T: BaseModel](
             return _perturb(result, user, float(os.getenv("PROSTASIA_NOISE", "0.25")))
         return result
     call = {"anthropic": _anthropic, "openrouter": _openrouter, "bedrock": _bedrock}[which]
+    if os.getenv("PROSTASIA_KAVACH_MASK", "1") != "0":
+        from kavach import pii  # identifiers a model never needs (NI, sort code, card, IBAN...)
+
+        user = pii.mask(user).text
     try:
         return call(system, user, schema, agent)
     except ValidationError:

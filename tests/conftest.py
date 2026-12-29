@@ -13,3 +13,14 @@ def store():
     s = SQLiteStore(":memory:")
     seed(s)
     return s
+
+
+@pytest.fixture
+def signed():
+    """Call the gateway as the agent's runtime would: with a proof signed by the agent's key."""
+
+    def call(gw, agent_id, case_id, tool, args, token):
+        proof = gw.kavach.signer(agent_id).prove(case_id, tool, args, token)
+        return gw.call(agent_id, case_id, tool, args, token, proof)
+
+    return call
