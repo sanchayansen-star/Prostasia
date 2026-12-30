@@ -1,0 +1,29 @@
+# Retrieval settings for the servicing manual (agent/retrieval.py).
+# Changing any value is a model change: re-run `uv run -m cli retrieval` and the release gates.
+version: "retrieval@2.0.0"
+k: 3                 # passages given to the model
+rrf_k: 60            # Reciprocal Rank Fusion constant (the usual default)
+bm25: {k1: 1.5, b: 0.75}
+rerank_pool: 10      # fused candidates the cross-encoder rescores (when PROSTASIA_RERANKER=local)
+
+# Abstention thresholds. Calibrated on the dev split of data/evals/retrieval_set.json with
+# `uv run -m cli retrieval --calibrate`; judged on held_out. With a reranker only its score is used.
+abstain:
+  # One signal per embedder, chosen and calibrated on dev (27 in-scope, 25 out-of-scope questions;
+  # `uv run -m cli retrieval --calibrate`). Rule: the highest threshold that keeps false abstention
+  # within its gate. Measured 2026-12-30 on dev:
+  #   hashed  BM25 >= 2.821       abstains on 40% of out-of-scope questions
+  #   local   cosine >= 0.614     64% (bge-small); the cross-encoder score managed 56%
+  # No signal separates in-scope from out-of-scope questions on dev: see docs/RETRIEVAL.md.
+  hashed:  {signal: bm25, min: 2.821}
+  local:   {signal: cosine, min: 0.614}
+  bedrock: {signal: cosine, min: 0.30}   # provisional: calibrate on Bedrock before relying on it
+
+# Release gates on the held-out split (evals/retrieval_eval.py). Set before measuring.
+gates:
+  recall_at_3: 0.90          # the right section is among the three passages the model sees
+  mrr: 0.75                  # and usually near the top
+  abstention_recall: 0.80    # out-of-scope questions return nothing
+  false_abstention: 0.05     # in-scope questions almost never return nothing
+  version_accuracy: 1.0      # a point-in-time answer is always the text in force on that date
+  superseded_leaks: 0        # never a text that was not in force on the date asked

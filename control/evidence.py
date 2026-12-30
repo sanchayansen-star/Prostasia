@@ -26,8 +26,14 @@ def _h(obj) -> str:
 
 
 def record(store: DocumentStore, case: dict, proposals: list[dict], rule_input: rules.RuleInput,
-           result: dict, authority: dict, extractions: list[dict], retrieved: list[str]) -> list[str]:
-    """Write one evidence packet per proposal. Returns the ledger entry ids."""
+           result: dict, authority: dict, extractions: list[dict], retrieval: dict | list[str]) -> list[str]:
+    """Write one evidence packet per proposal. Returns the ledger entry ids.
+
+    `retrieval` is the record from the entitlement step: the query, the decision date the manual
+    was searched as of, the manual version, and the section texts (version and SHA-256) the model saw.
+    """
+    if isinstance(retrieval, list):  # older callers passed only the cited section ids
+        retrieval = {"cited_sections": retrieval, "passages": []}
     ids = []
     docs = {d["doc_id"]: d["sha256"] for d in
             (store.get("documents", i) for i in case["document_ids"]) if d}
@@ -39,7 +45,8 @@ def record(store: DocumentStore, case: dict, proposals: list[dict], rule_input: 
                          "approver_ids": []},
             "inputs": {"case_id": case["case_id"], "document_hashes": docs,
                        "extraction_hash": _h(extractions), "rule_input": asdict(rule_input),
-                       "retrieved_sections": retrieved},
+                       "retrieved_sections": retrieval.get("cited_sections", []),
+                       "retrieval": retrieval},
             "model_state": {"provider": llm.provider(), "model": llm.model_name(),
                             "prompt_versions": _h(sorted(os.listdir(Path(__file__).parents[1] / "agent" /
                                                                     "instructions")))},
@@ -100,7 +107,32 @@ def replay(store: DocumentStore, proposal_id: str) -> dict:
     return {"proposal_id": proposal_id, "recorded": packet["policy"]["decision"],
             "replayed": again.decision.value, "match": same,
             "rules_version_now": again.rules_version,
-            "rules_version_then": packet["policy"]["rules_version"]}
+            "rules_version_then": packet["policy"]["rules_version"],
+            **replay_retrieval(packet["inputs"].get("retrieval") or {})}
+
+
+def replay_retrieval(rec: dict) -> dict:
+    """Show the manual text the model saw, from the archive, and whether retrieval reproduces it.
+
+    manual_text_intact: every recorded section text still exists in the manual archive with the
+        same SHA-256 (the archive was not edited). Must always be true.
+    retrieval_reproduced: searching again as of the recorded decision date returns the same texts.
+        It can legitimately differ after a change of embedder, reranker or retrieval settings;
+        the packet records which configuration was used.
+    """
+    from agent import manual, retrieval
+
+    if not rec.get("passages") and not rec.get("query"):
+        return {"retrieval": "not recorded"}
+    intact = all((p := manual.text_of(f"{x['section']}@{x['version']}")) is not None and p.sha256 == x["sha256"]
+                 for x in rec["passages"])
+    again = retrieval.search(rec["query"], as_of=rec["as_of"])
+    reproduced = [(h.section, h.passage.version) for h in again] == [
+        (x["section"], x["version"]) for x in rec["passages"]]
+    return {"manual_version_then": rec.get("manual_version"), "as_of": rec.get("as_of"),
+            "manual_text_intact": intact, "retrieval_reproduced": reproduced,
+            "retrieval_configuration_then": rec.get("configuration"),
+            "retrieval_configuration_now": retrieval.describe()}
 
 
 def replay_fidelity(store: DocumentStore) -> float:

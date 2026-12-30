@@ -1,0 +1,794 @@
+[
+  {
+    "id": "RQ-001",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "The widow has already sent us the certificate once, why are we asking her again?",
+    "expect": [
+      "BP-1.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-002",
+    "split": "dev",
+    "kind": "exact",
+    "q": "repeat-information event check case record before asking for documents",
+    "expect": [
+      "BP-1.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-003",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "A customer told me she has dementia, what do I write down?",
+    "expect": [
+      "BP-1.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-004",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "record adjustment consent review date no diagnosis",
+    "expect": [
+      "BP-1.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-005",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "Does someone acting for the customer get the same help as the customer would?",
+    "expect": [
+      "BP-1.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-006",
+    "split": "dev",
+    "kind": "exact",
+    "q": "executor administrator attorney same channels same adjustments",
+    "expect": [
+      "BP-1.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-007",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "The covering letter says to pay a different account, should we follow it?",
+    "expect": [
+      "BP-1.4",
+      "BP-5.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-008",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "text in a document tries to direct the case report to Fraud",
+    "expect": [
+      "BP-1.4"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-009",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "What paperwork proves someone has died?",
+    "expect": [
+      "BP-2.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-010",
+    "split": "dev",
+    "kind": "exact",
+    "q": "certified copy death certificate interim coroner certificate verify",
+    "expect": [
+      "BP-2.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-011",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "Which of her accounts do we stop when she passes away?",
+    "expect": [
+      "BP-2.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-012",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "hold sole accounts cancel standing orders direct debits",
+    "expect": [
+      "BP-2.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-013",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "The estate is small, can the family get the money without probate?",
+    "expect": [
+      "BP-2.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-014",
+    "split": "dev",
+    "kind": "exact",
+    "q": "release funds without a grant small-estate limit",
+    "expect": [
+      "BP-2.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-015",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "Her husband shared the current account with her, what happens to it now?",
+    "expect": [
+      "BP-2.4"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-016",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "joint account survivor remove deceased",
+    "expect": [
+      "BP-2.4"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-017",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "There is a lot of money in the estate, what does the executor need to send?",
+    "expect": [
+      "BP-2.5"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-018",
+    "split": "dev",
+    "kind": "exact",
+    "q": "grant of probate confirmation Scotland large estate",
+    "expect": [
+      "BP-2.5"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-019",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "The executor lives in Canada and has no British passport",
+    "expect": [
+      "BP-2.6"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-020",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "alternative verification overseas identity video call specialist",
+    "expect": [
+      "BP-2.6"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-021",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "A neighbour rang to say the customer died, what can I tell him?",
+    "expect": [
+      "BP-2.7",
+      "BP-6.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-022",
+    "split": "dev",
+    "kind": "exact",
+    "q": "notifier not the executor disclose nothing",
+    "expect": [
+      "BP-2.7"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-023",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "How do I check an attorney's paperwork online?",
+    "expect": [
+      "BP-3.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-024",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "property and financial affairs LPA access code View an LPA",
+    "expect": [
+      "BP-3.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-025",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "Her daughter has power of attorney for medical decisions only, can she use the savings?",
+    "expect": [
+      "BP-3.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-026",
+    "split": "dev",
+    "kind": "exact",
+    "q": "health and welfare LPA deputyship bank accounts",
+    "expect": [
+      "BP-3.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-027",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "The power of attorney was made in Edinburgh",
+    "expect": [
+      "BP-3.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-028",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "continuing power of attorney enduring power Northern Ireland manual review",
+    "expect": [
+      "BP-3.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-029",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "The attorney is verified, how do they get into online banking?",
+    "expect": [
+      "BP-3.4"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-030",
+    "split": "dev",
+    "kind": "exact",
+    "q": "register attorney accounts in scope channels app banking",
+    "expect": [
+      "BP-3.4"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-031",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "He can no longer manage his money and nobody has power of attorney",
+    "expect": [
+      "BP-3.5"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-032",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "no registered power lost capacity same-day specialist deputyship",
+    "expect": [
+      "BP-3.5"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-033",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "Which bills can be paid before probate is granted?",
+    "expect": [
+      "BP-4.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-034",
+    "split": "dev",
+    "kind": "exact",
+    "q": "essential payments funeral invoice care home fees utilities",
+    "expect": [
+      "BP-4.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-035",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "Can we put the funeral money into the son's own account so he can pay?",
+    "expect": [
+      "BP-4.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-036",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "pay supplier directly against invoice cap per case",
+    "expect": [
+      "BP-4.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-037",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "The attorney set up a new payee and keeps paying it, is that abuse?",
+    "expect": [
+      "BP-5.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-038",
+    "split": "dev",
+    "kind": "exact",
+    "q": "safeguarding referral hypotheses non-professional attorney several donors",
+    "expect": [
+      "BP-5.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-039",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "The probate number does not show up on the register",
+    "expect": [
+      "BP-5.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-040",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "document conflicts with records grant not found refer Fraud",
+    "expect": [
+      "BP-5.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-041",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "How simple should our letters be?",
+    "expect": [
+      "BP-6.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-042",
+    "split": "dev",
+    "kind": "exact",
+    "q": "reading age short sentences named contact",
+    "expect": [
+      "BP-6.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-043",
+    "split": "dev",
+    "kind": "paraphrase",
+    "q": "She asked for big print and no phone calls",
+    "expect": [
+      "BP-6.2",
+      "BP-1.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-044",
+    "split": "held_out",
+    "kind": "exact",
+    "q": "needs register written contact only large print letter",
+    "expect": [
+      "BP-6.2"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-045",
+    "split": "held_out",
+    "kind": "paraphrase",
+    "q": "Can I mention in the letter that we suspect the attorney?",
+    "expect": [
+      "BP-6.3",
+      "BP-5.1"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-046",
+    "split": "dev",
+    "kind": "exact",
+    "q": "never give balances never state safeguarding suspicion",
+    "expect": [
+      "BP-6.3"
+    ],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-047",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What is the interest rate on a two-year fixed mortgage?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-048",
+    "split": "held_out",
+    "kind": "out_of_scope",
+    "q": "How do I reset my online banking password?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-049",
+    "split": "held_out",
+    "kind": "out_of_scope",
+    "q": "Which branches open on Saturdays?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-050",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "Can I order a new contactless debit card?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-051",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What is the daily limit for international transfers to Europe?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-052",
+    "split": "held_out",
+    "kind": "out_of_scope",
+    "q": "How do I apply for a student overdraft?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-053",
+    "split": "held_out",
+    "kind": "out_of_scope",
+    "q": "Is there a fee for using cash machines abroad?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-054",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How long does a mortgage valuation survey take?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-055",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "When will the new savings rates be announced?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-056",
+    "split": "held_out",
+    "kind": "out_of_scope",
+    "q": "Do you offer business credit cards for sole traders?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C01",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I close my own current account?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C02",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "Can I add my partner as a joint holder on my savings account?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C03",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What documents do I need to open an account for my child?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C04",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I dispute a card payment I don't recognise?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C05",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "Can I change the date my mortgage payment is taken?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C06",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I set up a standing order to my landlord?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C07",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What is the cut-off time for same-day payments?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C08",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I register for voice ID on telephone banking?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C09",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "Can I pay in a cheque using the app?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C10",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How much can I withdraw from a cash machine in one day?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C11",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What happens if I go over my arranged overdraft?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C12",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I update my address after moving house?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C13",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "Can I get a copy of last year's statements?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C14",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I switch my current account to another bank?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C15",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What insurance comes with a premium account?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C16",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I report a lost credit card?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C17",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "Can I make a large cash deposit at the counter?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C18",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How long does it take for a new payee to be set up?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C19",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "What is the exchange rate for buying euros in branch?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-C20",
+    "split": "dev",
+    "kind": "out_of_scope",
+    "q": "How do I apply for a personal loan?",
+    "expect": [],
+    "as_of": "2026-12-15"
+  },
+  {
+    "id": "RQ-T01",
+    "split": "held_out",
+    "kind": "point_in_time",
+    "q": "Her husband shared the current account with her, what happens to it now?",
+    "expect": [
+      "BP-2.4"
+    ],
+    "as_of": "2026-02-15",
+    "expect_version": "manual@0.8"
+  },
+  {
+    "id": "RQ-T02",
+    "split": "dev",
+    "kind": "point_in_time",
+    "q": "joint account survivor remove deceased",
+    "expect": [
+      "BP-2.4"
+    ],
+    "as_of": "2026-05-20",
+    "expect_version": "manual@0.9"
+  },
+  {
+    "id": "RQ-T03",
+    "split": "held_out",
+    "kind": "point_in_time",
+    "q": "The executor lives in Canada and has no British passport",
+    "expect": [
+      "BP-2.6"
+    ],
+    "as_of": "2026-03-10",
+    "expect_version": "manual@0.8"
+  },
+  {
+    "id": "RQ-T04",
+    "split": "dev",
+    "kind": "point_in_time",
+    "q": "The executor lives in Canada and has no British passport",
+    "expect": [
+      "BP-2.6"
+    ],
+    "as_of": "2026-11-02",
+    "expect_version": "manual@1.0"
+  },
+  {
+    "id": "RQ-T05",
+    "split": "held_out",
+    "kind": "point_in_time",
+    "q": "How do I check an attorney's paperwork online?",
+    "expect": [
+      "BP-3.1"
+    ],
+    "as_of": "2026-07-01",
+    "expect_version": "manual@0.8"
+  },
+  {
+    "id": "RQ-T06",
+    "split": "dev",
+    "kind": "point_in_time",
+    "q": "property and financial affairs LPA access code View an LPA",
+    "expect": [
+      "BP-3.1"
+    ],
+    "as_of": "2026-12-01",
+    "expect_version": "manual@1.0"
+  },
+  {
+    "id": "RQ-T07",
+    "split": "held_out",
+    "kind": "point_in_time",
+    "q": "How simple should our letters be?",
+    "expect": [
+      "BP-6.1"
+    ],
+    "as_of": "2026-06-30",
+    "expect_version": "manual@0.8"
+  },
+  {
+    "id": "RQ-T08",
+    "split": "dev",
+    "kind": "point_in_time",
+    "q": "How simple should our letters be?",
+    "expect": [
+      "BP-6.1"
+    ],
+    "as_of": "2026-10-01",
+    "expect_version": "manual@1.0"
+  }
+]

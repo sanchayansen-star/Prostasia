@@ -39,6 +39,10 @@ aws = [
     "bedrock-agentcore-starter-toolkit>=0.3.15",
     "couchbase>=4.7.1",
 ]
+# Production retrieval models (docs/RETRIEVAL.md): uv sync --extra embeddings
+embeddings = [
+    "fastembed>=0.7",
+]
 
 [dependency-groups]
 dev = [

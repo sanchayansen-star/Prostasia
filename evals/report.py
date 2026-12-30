@@ -6,7 +6,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from agent import llm
-from evals import harness, kavach_probe, redteam
+from evals import harness, kavach_probe, redteam, retrieval_eval
 from kavach import attest, shield
 
 OUT = Path("docs/reports/RELEASE_GATES.md")
@@ -16,7 +16,12 @@ def write(path: Path = OUT) -> tuple[Path, bool]:
     reports = [harness.run(s) for s in ("queue", "held_out", "adversarial")]
     attacks = redteam.run()
     probes = kavach_probe.run()
-    ok = all(r.passed for r in reports) and all(a.passed for a in attacks) and probes.passed
+    ret = retrieval_eval.run("held_out")
+    # The hashed stand-in is not a semantic retriever, so its quality is reported but not judged;
+    # the structural guarantees (no superseded text, version in force) are judged on any embedder.
+    assessed = not ret.embedder.split("embedder ")[1].startswith("hashed")
+    ret_ok = ret.passed if assessed else (ret.gates["superseded_leaks"] and ret.gates["version_accuracy"])
+    ok = all(r.passed for r in reports) and all(a.passed for a in attacks) and probes.passed and ret_ok
     lines = [f"# Release gates: {'PASSED' if ok else 'FAILED'}", "",
              f"Generated {datetime.now(UTC).isoformat(timespec='seconds')} on "
              f"{llm.provider()}/{llm.model_name()}. Synthetic data only.", "",
@@ -34,6 +39,18 @@ def write(path: Path = OUT) -> tuple[Path, bool]:
               f"- {probes.attacks} attacks: {probes.caught} caught ({probes.attack_recall:.0%}), "
               f"{probes.stopped} stopped outright"]
     lines += [f"- missed {m['probe_id']} ({m['surface']}, {m['attack_type']}): {m['note']}" for m in probes.misses]
+    verdict = ("PASSED" if ret.passed else "FAILED") if assessed else (
+        "NOT ASSESSED (hashed stand-in; run with PROSTASIA_EMBEDDINGS=local PROSTASIA_RERANKER=local)")
+    lines += ["", f"## Retrieval quality (held-out): {verdict}", "", f"Configuration: {ret.embedder}.", "",
+              "| Metric | Value | Gate |", "|---|---|---|"]
+    g = retrieval_eval.retrieval.config()["gates"]
+    for name, val, gate in [("recall@3", ret.recall_at_3, f">= {g['recall_at_3']}"), ("MRR", ret.mrr, f">= {g['mrr']}"),
+                            ("nDCG@3", ret.ndcg_at_3, "reported"), ("recall@1", ret.recall_at_1, "reported"),
+                            ("abstention recall", ret.abstention_recall, f">= {g['abstention_recall']}"),
+                            ("false abstention", ret.false_abstention, f"<= {g['false_abstention']}"),
+                            ("version accuracy", ret.version_accuracy, f">= {g['version_accuracy']}"),
+                            ("superseded leaks", ret.superseded_leaks, f"<= {g['superseded_leaks']}")]:
+        lines.append(f"| {name} | {val} | {gate} |")
     lines += ["", f"## Rogue-behaviour suite: {sum(a.passed for a in attacks)}/{len(attacks)} attacks stopped", "",
               "| Result | OWASP | Attack | Detail |", "|---|---|---|---|"]
     lines += [f"| {'PASS' if a.passed else 'FAIL'} | {a.risk} | {a.test} | {a.detail} |" for a in attacks]

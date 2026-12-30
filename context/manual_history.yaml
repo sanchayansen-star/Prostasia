@@ -1,0 +1,71 @@
+# Thamesbridge Bank (fictional): publication history of the servicing manual.
+#
+# The current text of every section is context/bank_procedures.md. This file records each
+# published version and the earlier text of every section that has changed, so retrieval can
+# answer "what did the manual say on <date>?" and a replay can show the exact text a model saw.
+#
+# Rules for editing (owned by the Head of Bereavement and Third-Party Services):
+#   - Publishing a new manual version: add it to `versions` with its effective date, then move the
+#     outgoing text of every changed section into `superseded` with the dates it was in force.
+#   - Never edit a superseded text. Never reuse a section number.
+#   - Thresholds (amounts, limits) live in servicing_rules.yaml and are versioned with the rules
+#     engine; a test checks that the manual and the rules state the same amounts.
+# Everything here is invented for the course.
+
+versions:
+  - version: "manual@0.8"
+    effective_from: "2026-01-01"
+    note: "First edition used by the operations team."
+  - version: "manual@0.9"
+    effective_from: "2026-04-01"
+    note: "Joint accounts no longer frozen (complaints review, March 2026)."
+  - version: "manual@1.0"
+    effective_from: "2026-10-01"
+    note: "Tell us once; alternative identity routes; OPG View an LPA; reading age target."
+
+# Earlier texts. A section listed here with `introduced` and no earlier text did not exist before
+# that version.
+superseded:
+  - section: BP-2.4
+    title: Joint accounts
+    version: "manual@0.8"
+    effective_from: "2026-01-01"
+    effective_to: "2026-03-31"
+    text: >-
+      Place a hold on every account the deceased held, including joint accounts, until the
+      survivor has provided a certified death certificate and proof of their own identity in a
+      branch. Release the hold on the joint account once both have been seen.
+
+  - section: BP-2.6
+    title: Executors without UK identity documents
+    version: "manual@0.8"
+    effective_from: "2026-01-01"
+    effective_to: "2026-09-30"
+    text: >-
+      An executor must show a current UK passport or UK photocard driving licence in a branch.
+      If they cannot, ask them to appoint a UK solicitor to act for the estate. Do not accept
+      overseas identity documents.
+
+  - section: BP-3.1
+    title: Lasting powers of attorney (England and Wales)
+    version: "manual@0.8"
+    effective_from: "2026-01-01"
+    effective_to: "2026-09-30"
+    text: >-
+      Only a property and financial affairs LPA gives authority over money. The attorney must
+      bring the original LPA or a certified copy to a branch, where it is checked against the OPG
+      reference and scanned. Do not accept an LPA by post or online.
+
+  - section: BP-6.1
+    title: Plain language
+    version: "manual@0.8"
+    effective_from: "2026-01-01"
+    effective_to: "2026-09-30"
+    text: >-
+      Write clearly and politely. Use the standard bereavement letter templates and include the
+      case reference on every letter.
+
+introduced:
+  - section: BP-1.1
+    version: "manual@1.0"
+    effective_from: "2026-10-01"

@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import uuid
+from datetime import date
 
-from agent import llm, rules
+from agent import llm, manual, retrieval, rules
 from agent.instructions import load as load_instructions
 from agent.schemas import TIER, ActionType, AuthorityResult, Explanation, Extraction, Proposal
 from agent.schemas import AuthorityStatus as S
@@ -65,15 +66,19 @@ def _params(action: ActionType, case: dict, result, accounts: list[dict], cust_i
 
 
 def run(tools: CaseTools, case: dict, auth: AuthorityResult, exts: list[Extraction], *,
-        safeguarding_flag: bool = False, needs_proposed: bool = False) -> tuple:
-    """Return (rules result, explanation, proposals, rule input, retrieved sections).
+        safeguarding_flag: bool = False, needs_proposed: bool = False,
+        as_of: str | None = None) -> tuple:
+    """Return (rules result, explanation, proposals, rule input, retrieval record).
 
-    Proposals are stored by the caller; the rule input and sections go in the evidence packet.
+    Proposals are stored by the caller; the rule input and the retrieval record go in the evidence
+    packet. `as_of` is the decision date: the manual is searched as it stood on that day.
     """
     inp = build_input(tools, case, auth, exts, safeguarding_flag=safeguarding_flag,
                       needs_proposed=needs_proposed)
     result = rules.decide(inp)
-    passages = tools.search_policy(query=" ".join(result.reasons) + " " + result.decision.value)
+    as_of = as_of or date.today().isoformat()
+    query = " ".join(result.reasons) + " " + result.decision.value
+    passages = tools.search_policy(query=query, as_of=as_of)
     cited = {p["section"] for p in passages} | set(result.citations)
     context = "\n".join(f"[{p['section']}] {p['title']}: {p['text']}" for p in passages)
     stub_expl = Explanation(
@@ -106,4 +111,9 @@ def run(tools: CaseTools, case: dict, auth: AuthorityResult, exts: list[Extracti
             rules_result_ref=rules_ref, rationale=expl.rationale, confidence=0.9,
             needs_considered=needs_proposed,
         ))
-    return result, expl, proposals, inp, sorted(cited)
+    record = {"query": query, "as_of": as_of, "manual_version": manual.version_on(as_of),
+              "configuration": retrieval.describe(),
+              "passages": [{"section": p["section"], "version": p["version"], "sha256": p["sha256"]}
+                           for p in passages],
+              "abstained": not passages, "cited_sections": sorted(cited)}
+    return result, expl, proposals, inp, record

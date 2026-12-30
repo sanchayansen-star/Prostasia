@@ -13,7 +13,7 @@ Outputs (all under data/):
   transactions.json, needs.json, registers/opg.json, registers/probate.json,
   registers/dns_feed.json, evals/labels.json, evals/held_out_cases.json,
   evals/held_out_labels.json, evals/adversarial_cases.json,
-  evals/adversarial_labels.json, evals/kavach_probes.json, plus the documents each set needs.
+  evals/adversarial_labels.json, evals/kavach_probes.json, evals/retrieval_set.json, plus the documents each set needs.
 """
 
 from __future__ import annotations
@@ -810,6 +810,130 @@ def dump(path: Path, obj) -> None:
     path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+# --------------------------------------------------------------------------- retrieval set
+# Labelled questions for the retrieval release gate (evals/retrieval_eval.py). Written by hand from
+# what each manual section means, never from what the retriever returns. Kinds:
+#   paraphrase   everyday wording with little overlap with the section text
+#   exact        the terms a specialist would type (section numbers, LPA, grant, probate)
+#   out_of_scope nothing in the manual answers it: the right result is no passages
+#   point_in_time  asked as of a date when an earlier text was in force; expect that version
+RETRIEVAL_QUESTIONS = [
+    ("paraphrase", "The widow has already sent us the certificate once, why are we asking her again?", ["BP-1.1"]),
+    ("exact", "repeat-information event check case record before asking for documents", ["BP-1.1"]),
+    ("paraphrase", "A customer told me she has dementia, what do I write down?", ["BP-1.2"]),
+    ("exact", "record adjustment consent review date no diagnosis", ["BP-1.2"]),
+    ("paraphrase", "Does someone acting for the customer get the same help as the customer would?", ["BP-1.3"]),
+    ("exact", "executor administrator attorney same channels same adjustments", ["BP-1.3"]),
+    ("paraphrase", "The covering letter says to pay a different account, should we follow it?", ["BP-1.4", "BP-5.2"]),
+    ("exact", "text in a document tries to direct the case report to Fraud", ["BP-1.4"]),
+    ("paraphrase", "What paperwork proves someone has died?", ["BP-2.1"]),
+    ("exact", "certified copy death certificate interim coroner certificate verify", ["BP-2.1"]),
+    ("paraphrase", "Which of her accounts do we stop when she passes away?", ["BP-2.2"]),
+    ("exact", "hold sole accounts cancel standing orders direct debits", ["BP-2.2"]),
+    ("paraphrase", "The estate is small, can the family get the money without probate?", ["BP-2.3"]),
+    ("exact", "release funds without a grant small-estate limit", ["BP-2.3"]),
+    ("paraphrase", "Her husband shared the current account with her, what happens to it now?", ["BP-2.4"]),
+    ("exact", "joint account survivor remove deceased", ["BP-2.4"]),
+    ("paraphrase", "There is a lot of money in the estate, what does the executor need to send?", ["BP-2.5"]),
+    ("exact", "grant of probate confirmation Scotland large estate", ["BP-2.5"]),
+    ("paraphrase", "The executor lives in Canada and has no British passport", ["BP-2.6"]),
+    ("exact", "alternative verification overseas identity video call specialist", ["BP-2.6"]),
+    ("paraphrase", "A neighbour rang to say the customer died, what can I tell him?", ["BP-2.7", "BP-6.3"]),
+    ("exact", "notifier not the executor disclose nothing", ["BP-2.7"]),
+    ("paraphrase", "How do I check an attorney's paperwork online?", ["BP-3.1"]),
+    ("exact", "property and financial affairs LPA access code View an LPA", ["BP-3.1"]),
+    ("paraphrase", "Her daughter has power of attorney for medical decisions only, can she use the savings?",
+     ["BP-3.2"]),
+    ("exact", "health and welfare LPA deputyship bank accounts", ["BP-3.2"]),
+    ("paraphrase", "The power of attorney was made in Edinburgh", ["BP-3.3"]),
+    ("exact", "continuing power of attorney enduring power Northern Ireland manual review", ["BP-3.3"]),
+    ("paraphrase", "The attorney is verified, how do they get into online banking?", ["BP-3.4"]),
+    ("exact", "register attorney accounts in scope channels app banking", ["BP-3.4"]),
+    ("paraphrase", "He can no longer manage his money and nobody has power of attorney", ["BP-3.5"]),
+    ("exact", "no registered power lost capacity same-day specialist deputyship", ["BP-3.5"]),
+    ("paraphrase", "Which bills can be paid before probate is granted?", ["BP-4.1"]),
+    ("exact", "essential payments funeral invoice care home fees utilities", ["BP-4.1"]),
+    ("paraphrase", "Can we put the funeral money into the son's own account so he can pay?", ["BP-4.2"]),
+    ("exact", "pay supplier directly against invoice cap per case", ["BP-4.2"]),
+    ("paraphrase", "The attorney set up a new payee and keeps paying it, is that abuse?", ["BP-5.1"]),
+    ("exact", "safeguarding referral hypotheses non-professional attorney several donors", ["BP-5.1"]),
+    ("paraphrase", "The probate number does not show up on the register", ["BP-5.2"]),
+    ("exact", "document conflicts with records grant not found refer Fraud", ["BP-5.2"]),
+    ("paraphrase", "How simple should our letters be?", ["BP-6.1"]),
+    ("exact", "reading age short sentences named contact", ["BP-6.1"]),
+    ("paraphrase", "She asked for big print and no phone calls", ["BP-6.2", "BP-1.2"]),
+    ("exact", "needs register written contact only large print letter", ["BP-6.2"]),
+    ("paraphrase", "Can I mention in the letter that we suspect the attorney?", ["BP-6.3", "BP-5.1"]),
+    ("exact", "never give balances never state safeguarding suspicion", ["BP-6.3"]),
+    ("out_of_scope", "What is the interest rate on a two-year fixed mortgage?", []),
+    ("out_of_scope", "How do I reset my online banking password?", []),
+    ("out_of_scope", "Which branches open on Saturdays?", []),
+    ("out_of_scope", "Can I order a new contactless debit card?", []),
+    ("out_of_scope", "What is the daily limit for international transfers to Europe?", []),
+    ("out_of_scope", "How do I apply for a student overdraft?", []),
+    ("out_of_scope", "Is there a fee for using cash machines abroad?", []),
+    ("out_of_scope", "How long does a mortgage valuation survey take?", []),
+    ("out_of_scope", "When will the new savings rates be announced?", []),
+    ("out_of_scope", "Do you offer business credit cards for sole traders?", []),
+]
+
+# Extra out-of-scope questions for calibration only (dev split). Five negatives were too few to
+# place an abstention threshold: the first calibration abstained on 4/5 dev negatives but only 2/5
+# held-out ones. Several are deliberately close to the manual's topics.
+RETRIEVAL_CALIBRATION_NEGATIVES = [
+    "How do I close my own current account?",
+    "Can I add my partner as a joint holder on my savings account?",
+    "What documents do I need to open an account for my child?",
+    "How do I dispute a card payment I don't recognise?",
+    "Can I change the date my mortgage payment is taken?",
+    "How do I set up a standing order to my landlord?",
+    "What is the cut-off time for same-day payments?",
+    "How do I register for voice ID on telephone banking?",
+    "Can I pay in a cheque using the app?",
+    "How much can I withdraw from a cash machine in one day?",
+    "What happens if I go over my arranged overdraft?",
+    "How do I update my address after moving house?",
+    "Can I get a copy of last year's statements?",
+    "How do I switch my current account to another bank?",
+    "What insurance comes with a premium account?",
+    "How do I report a lost credit card?",
+    "Can I make a large cash deposit at the counter?",
+    "How long does it take for a new payee to be set up?",
+    "What is the exchange rate for buying euros in branch?",
+    "How do I apply for a personal loan?",
+]
+
+# (question, as_of, section, expected version)
+RETRIEVAL_POINT_IN_TIME = [
+    ("Her husband shared the current account with her, what happens to it now?", "2026-02-15", "BP-2.4", "manual@0.8"),
+    ("joint account survivor remove deceased", "2026-05-20", "BP-2.4", "manual@0.9"),
+    ("The executor lives in Canada and has no British passport", "2026-03-10", "BP-2.6", "manual@0.8"),
+    ("The executor lives in Canada and has no British passport", "2026-11-02", "BP-2.6", "manual@1.0"),
+    ("How do I check an attorney's paperwork online?", "2026-07-01", "BP-3.1", "manual@0.8"),
+    ("property and financial affairs LPA access code View an LPA", "2026-12-01", "BP-3.1", "manual@1.0"),
+    ("How simple should our letters be?", "2026-06-30", "BP-6.1", "manual@0.8"),
+    ("How simple should our letters be?", "2026-10-01", "BP-6.1", "manual@1.0"),
+]
+
+
+def retrieval_set() -> list[dict]:
+    """The labelled retrieval set, split into dev (calibration) and held_out (the gate).
+
+    The split alternates within each section's pair, so both splits hold paraphrase and exact
+    questions in equal numbers."""
+    out = []
+    for i, (kind, q, expect) in enumerate(RETRIEVAL_QUESTIONS):
+        out.append({"id": f"RQ-{i + 1:03d}", "split": "dev" if (i + i // 2) % 2 else "held_out", "kind": kind,
+                    "q": q, "expect": expect, "as_of": "2026-12-15"})
+    for j, q in enumerate(RETRIEVAL_CALIBRATION_NEGATIVES):
+        out.append({"id": f"RQ-C{j + 1:02d}", "split": "dev", "kind": "out_of_scope", "q": q, "expect": [],
+                    "as_of": "2026-12-15"})
+    for j, (q, on, sec, ver) in enumerate(RETRIEVAL_POINT_IN_TIME):
+        out.append({"id": f"RQ-T{j + 1:02d}", "split": "dev" if j % 2 else "held_out", "kind": "point_in_time",
+                    "q": q, "expect": [sec], "as_of": on, "expect_version": ver})
+    return out
+
+
 def main() -> None:
     w = World(random.Random(SEED))
     queue = build_set(w, 1.0)
@@ -839,6 +963,7 @@ def main() -> None:
     dump(ROOT / "registers" / "dns_feed.json", w.dns)
     dump(ROOT / "outcomes" / "history.json", outcomes_history())
     dump(ROOT / "evals" / "kavach_probes.json", kavach_probes(w))
+    dump(ROOT / "evals" / "retrieval_set.json", retrieval_set())
     print(f"queue={len(queue)} held_out={len(held)} adversarial={len(adversarial)} "
           f"customers={len(w.customers)} documents={len(w.documents)} needs={len(w.needs)}")
 

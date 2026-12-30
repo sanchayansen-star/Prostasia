@@ -6,6 +6,7 @@
   uv run -m cli generate        regenerate the synthetic data (seeded, reproducible)
   uv run -m cli eval --set held_out     run the agents on a labelled set and check the release gates
   uv run -m cli redteam         run the rogue-behaviour suite against the control plane
+  uv run -m cli retrieval       retrieval quality on the labelled set (--split, --calibrate, --build-index)
   uv run -m cli kill 3 --by you --reason drill    set the kill-switch level
   uv run -m cli outcomes        parity of outcomes for customers with a recorded need
   uv run -m cli replay PRP-x    replay one decision from its evidence packet
@@ -23,6 +24,28 @@ import sys
 def _run(cmd: list[str]) -> int:
     print("$", " ".join(cmd))
     return subprocess.call(cmd)  # noqa: S603
+
+
+def _retrieval(args) -> int:
+    """Retrieval quality, abstention calibration, and building the DocumentDB vector index."""
+    import json
+
+    from evals import retrieval_eval
+
+    if args.build_index:
+        from agent import embeddings
+        from agent.vector_index import DocumentDBIndex
+        from backend.store import get_store
+
+        n = DocumentDBIndex(embeddings.get(), get_store().db).build()
+        print(f"embedded {n} manual section texts with {embeddings.get().name}")
+        return 0
+    if args.calibrate:
+        print(json.dumps(retrieval_eval.calibrate("dev"), indent=2))
+        return 0
+    rep = retrieval_eval.run(args.split)
+    print(retrieval_eval.to_json(rep) if args.json else rep.text())
+    return 0 if rep.passed else 2
 
 
 def _kavach(args) -> int:
@@ -78,6 +101,11 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--set", default="queue", choices=["queue", "held_out", "adversarial"])
     ev.add_argument("--json", action="store_true")
     sub.add_parser("redteam")
+    ret = sub.add_parser("retrieval")
+    ret.add_argument("--split", default="held_out", choices=["held_out", "dev", "all"])
+    ret.add_argument("--calibrate", action="store_true", help="suggest abstention thresholds from dev")
+    ret.add_argument("--build-index", action="store_true", help="embed the manual into DocumentDB")
+    ret.add_argument("--json", action="store_true")
     kav = sub.add_parser("kavach")
     kav.add_argument("action", choices=["status", "verify", "checkpoint", "trust-reset", "policy", "probe"])
     kav.add_argument("--agent")
@@ -123,6 +151,8 @@ def main(argv: list[str] | None = None) -> int:
         results = redteam.run()
         print(redteam.text(results))
         return 0 if all(r.passed for r in results) else 2
+    if args.cmd == "retrieval":
+        return _retrieval(args)
     if args.cmd == "kavach":
         return _kavach(args)
     if args.cmd == "kill":

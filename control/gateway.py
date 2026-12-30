@@ -34,7 +34,7 @@ ALLOWED_ARGS: dict[str, set[str]] = {
     "read_transactions": set(), "read_documents": set(), "dns_lookup": set(),
     "opg_view_lpa": {"access_code", "lpa_ref"}, "probate_check": {"grant_ref"},
     "read_needs_adjustments": {"person_id"}, "read_needs_full": {"person_id"},
-    "search_policy": {"query", "k"}, "propose_action": {"proposal"},
+    "search_policy": {"query", "k", "as_of"}, "propose_action": {"proposal"},
     "draft_letter": {"letter"}, "graph_query": {"template_id", "params"},
     "evaluate_rules": set(), "raise_flag": {"finding"}, "read_payee": {"payee_id"},
 }

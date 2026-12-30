@@ -21,6 +21,7 @@ _In VS Code or Cursor, right-click `README.md` and choose **Open Preview** to re
 - The model that reads untrusted documents (A2) has **no tools**. The models that can act never see untrusted text.
 - A **guardian** outside the agents watches behaviour, plants **canary cases**, and trips a **four-level kill switch**.
 - **Kavach**, the Zero Trust layer from KavachAI, sits in the gateway beside Cedar: every agent call is **signed with the agent's own Ed25519 key**, checked against a **behavioural model** and **temporal and data-flow rules** (a Shield policy), scanned for **injection, covert channels and UK identifiers**, and costs or earns the agent **trust**. The gateway signs every decision and **checkpoints the ledger** with a key the database never holds.
+- A4 explains each decision with **point-in-time, hybrid retrieval** over the versioned manual (BM25 plus embeddings, reranked, with calibrated abstention), measured against **retrieval release gates**. Retrieval explains; the rules engine decides. See [docs/RETRIEVAL.md](docs/RETRIEVAL.md).
 - Every action has an **evidence packet** on a hash-chained ledger that can be **replayed**.
 - An **outcomes mart** shows whether customers in vulnerable circumstances get outcomes as good as everyone else's (FCA PRIN 2A.9.10R).
 

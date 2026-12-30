@@ -163,12 +163,13 @@ class Nodes(Agents):
         exts = [Extraction.model_validate(e) for e in state["extractions"]]
         auth = AuthorityResult.model_validate(state["authority"])
         need = state.get("needs", {})
-        result, expl, proposals, rule_input, retrieved = entitlement.run(
+        result, expl, proposals, rule_input, retrieval_record = entitlement.run(
             t, case, auth, exts, safeguarding_flag=state.get("safeguarding", {}).get("flag", False),
             needs_proposed=bool(need.get("disclosed")))
         ids = [self._store_proposal(t, p, case, need) for p in proposals]
         evidence.record(self.store, case, [self.store.get("proposals", i) for i in ids], rule_input,
-                        result.model_dump(mode="json"), state["authority"], state["extractions"], retrieved)
+                        result.model_dump(mode="json"), state["authority"], state["extractions"],
+                        retrieval_record)
         log_step(self.store, state["case_id"], "A4", f"Decision {result.decision.value}",
                  {"rules": result.model_dump(mode="json")})
         return self._next(state, decision=result.decision.value, actions=[x.value for x in result.actions],

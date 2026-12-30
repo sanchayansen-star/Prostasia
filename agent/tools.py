@@ -90,9 +90,16 @@ def read_needs_full(store: DocumentStore, case_id: str, person_id: str) -> list[
     return [fle.reveal(n) for n in store.find("needs", person_id=person_id)]
 
 
-def search_policy(store: DocumentStore, case_id: str, query: str, k: int = 3) -> list[dict]:
-    return [{"section": p.section, "title": p.title, "text": p.text}
-            for p in retrieval.search(query, k)]
+def search_policy(store: DocumentStore, case_id: str, query: str, k: int = 3,
+                  as_of: str | None = None) -> list[dict]:
+    """Search the servicing manual as it stood on `as_of` (the decision date; today if omitted).
+
+    Returns at most k sections, or none when nothing in the manual is relevant. Each result carries
+    the manual version and a SHA-256 of the exact text, for the evidence packet.
+    """
+    return [{"section": h.section, "title": h.title, "text": h.text, "version": h.passage.version,
+             "sha256": h.passage.sha256, "effective_from": h.passage.effective_from}
+            for h in retrieval.search(query, k, as_of=as_of)]
 
 
 def propose_action(store: DocumentStore, case_id: str, proposal: dict) -> dict:
