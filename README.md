@@ -26,6 +26,19 @@ _In VS Code or Cursor, right-click `README.md` and choose **Open Preview** to re
 
 The full design is in [docs/PROJECT_BRIEF.docx](docs/PROJECT_BRIEF.docx) (v1.3). Section 8.10 covers Phylax (the Kavach layer), Section 9.7 retrieval, and [docs/ADR-002.md](docs/ADR-002.md) records why it sits beside Cedar. For a step-by-step walkthrough written for business analysts as well as AI engineers, with an illustration and a reading note at every step, see [docs/IMPLEMENTATION_GUIDE.docx](docs/IMPLEMENTATION_GUIDE.docx).
 
+## Follow one case from start to finish
+
+Once you have built the product (or checked out `week3day7-end`), [docs/END_TO_END.md](https://github.com/sanchayansen-star/Prostasia/blob/week3day7-end/docs/END_TO_END.md) walks one case through every step in order: load the data, let the agents work the case, review it, sign the approval, watch the gateway execute it exactly once with a signed receipt, audit it, stop it safely, prove it is safe and write the release-gate report. The approve-and-execute step is explained in [docs/ACTION_CONTRACTS.md](https://github.com/sanchayansen-star/Prostasia/blob/week3day7-end/docs/ACTION_CONTRACTS.md).
+
+| Step | Command (on `week3day7-end`) |
+|---|---|
+| Load the synthetic bank | `uv run -m cli seed` |
+| Agents work a case | `uv run -m agent CASE-0001` |
+| Review it | `uv run -m cli proposals CASE-0001`, `uv run -m cli serve` |
+| Sign the approvals (hold first, then the release) | `uv run -m cli approve <id> --as COL-01` |
+| Audit it | `uv run -m cli replay <id>`, `uv run -m cli actions verify` |
+| Prove it is safe | `uv run -m cli redteam`, `uv run -m cli gates` |
+
 ## Costs
 
 **Every lab and every test runs free and offline** on the `stub` provider. The `noisy` provider adds realistic, seeded mistakes so the evals have something to find. With a key, set `LAB_PROVIDER=anthropic` (Claude) or `openrouter` (`openrouter/free` is free) in `.env`. A full course run on Claude Haiku costs a few dollars. Week 3's AWS labs cost money while resources exist; each ends with a teardown, and `uv run monitor.py` shows tagged spend.
@@ -90,7 +103,7 @@ You can build everything yourself on `main`. If you get stuck, or want to skip a
 | `git checkout main` | Setup, labs, briefs, guides, data, context and the product skeleton |
 | `git checkout week1day7-end` | The pilot and its harness: the store, agents A1 to A4 and A6, the rules engine, retrieval, retries and the read-only workbench |
 | `git checkout week2day7-end` | The control plane: Cedar, capability tokens, the gateway, maker-checker, the LangGraph workflow with checkpoints, safeguarding graph, needs steward, guardian, canaries, kill switch, eval harness and red team, and Kavach: signed agent calls, Shield behavioural models and rules, content threat checks, dynamic trust and signed ledger checkpoints |
-| `git checkout week3day7-end` | The finished product: DocumentDB and Couchbase adapters with conformance tests, field-level encryption, evidence packets and replay, the outcomes mart, the AgentCore runtime and staged autonomy |
+| `git checkout week3day7-end` | The finished product: DocumentDB and Couchbase adapters with conformance tests, field-level encryption, evidence packets and replay, the outcomes mart, the AgentCore runtime and staged autonomy, point-in-time hybrid retrieval with its release gate, and action contracts (signed approvals, exactly-once execution, verified effects, signed receipts) |
 
 Commit your own work before you switch. After switching, run `uv sync`, then `uv run -m cli seed`.
 
