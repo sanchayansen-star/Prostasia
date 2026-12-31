@@ -43,6 +43,8 @@ We want the Zero Trust controls from KavachAI, our MCP gateway, built into Prost
 - Release gates still pass, with `kavach_false_blocks` at zero and the ledger verified with the pinned key.
 - The control page shows agent trust, Kavach verdicts and the signed checkpoints; the case page shows Kavach flags to the checker.
 
+> **Naming and what came next:** the project brief calls this layer Phylax (Greek, guardian) for international readers; the code keeps the name `kavach/`. Phylax checks agent requests; action contracts (docs/ACTION_CONTRACTS.md) apply the same ideas to the step where a person approves and the gateway changes a customer's money or accounts.
+
 ## Planning
 
 Write the plan to `docs/PLAN_KAVACH.md`. Reference build: `week2day7-end`.

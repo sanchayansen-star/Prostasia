@@ -22,7 +22,8 @@
 <select name="colleague_id">{% for cid, c in colleagues.items() %}<option value="{{cid}}">{{c.name}}</option>{% endfor %}</select>
 <select name="second_colleague_id"><option value="">No second approver</option>{% for cid, c in colleagues.items() %}<option value="{{cid}}">{{c.name}}</option>{% endfor %}</select>
 <button name="decision" value="approve">Approve</button> <button class="reject" name="decision" value="reject">Reject</button>
-</form>{% elif p.approved_by %}<span class="muted">by {{p.approved_by}}{% if p.second_approver %} + {{p.second_approver}}{% endif %}</span>{% endif %}</td></tr>
+<br><span class="muted">Approving signs this exact proposal (seal) with your key; it runs once, and only if nothing it relied on has changed.</span>
+</form>{% elif p.approved_by %}<span class="muted">by {{p.approved_by}}{% if p.second_approver %} + {{p.second_approver}}{% endif %}{% if p.receipt_id %}; <a href="/api/receipts/{{p.receipt_id}}">signed receipt</a>{% endif %}</span>{% elif p.status == "STALE" %}<span class="muted">Not executed: the facts it relied on changed after it was proposed. Re-run the case or handle it manually.</span>{% endif %}</td></tr>
 {% endfor %}</table></div>
 {% if kavach %}<div class="card warn"><h3>Kavach</h3>
 <p class="muted">Flags mark something for the checker to look at; blocks, escalations and quarantines stopped an agent call.</p>

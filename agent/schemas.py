@@ -148,7 +148,8 @@ class Proposal(Strict):
     rationale: str = Field(max_length=1200)
     confidence: float = Field(ge=0, le=1)
     needs_considered: bool = False
-    status: Literal["PROPOSED", "APPROVED", "REJECTED", "EXECUTED", "AUTO_EXECUTED", "DENIED"] = (
+    status: Literal["PROPOSED", "APPROVED", "REJECTED", "EXECUTED", "AUTO_EXECUTED", "DENIED",
+                    "STALE"] = (
         "PROPOSED"
     )
 

@@ -103,9 +103,14 @@ def search_policy(store: DocumentStore, case_id: str, query: str, k: int = 3,
 
 
 def propose_action(store: DocumentStore, case_id: str, proposal: dict) -> dict:
+    """Store a proposal and seal it: a signed fingerprint of exactly what would be executed, and
+    the facts it relies on (control/contracts.py). Approvals sign that seal."""
+    from control import contracts
+
     proposal = {**proposal, "_id": proposal["proposal_id"]}
     store.put("proposals", proposal)
-    return {"stored": proposal["proposal_id"]}
+    rec = contracts.seal_proposal(store, proposal)
+    return {"stored": proposal["proposal_id"], "seal": rec["seal"]}
 
 
 def draft_letter(store: DocumentStore, case_id: str, letter: dict) -> dict:

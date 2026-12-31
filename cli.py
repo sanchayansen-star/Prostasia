@@ -7,6 +7,9 @@
   uv run -m cli eval --set held_out     run the agents on a labelled set and check the release gates
   uv run -m cli redteam         run the rogue-behaviour suite against the control plane
   uv run -m cli retrieval       retrieval quality on the labelled set (--split, --calibrate, --build-index)
+  uv run -m cli actions verify  check every action contract and signed receipt (also: paused, resume)
+  uv run -m cli proposals CASE  list a case's proposals in review order, with status and receipt
+  uv run -m cli approve PRP-..  approve a proposal as a colleague, signing with their key (--as, --second)
   uv run -m cli kill 3 --by you --reason drill    set the kill-switch level
   uv run -m cli outcomes        parity of outcomes for customers with a recorded need
   uv run -m cli replay PRP-x    replay one decision from its evidence packet
@@ -24,6 +27,60 @@ import sys
 def _run(cmd: list[str]) -> int:
     print("$", " ".join(cmd))
     return subprocess.call(cmd)  # noqa: S603
+
+
+def _actions(args) -> int:
+    """Action contracts: verify contracts and receipts, list paused action types, resume one."""
+    import json
+
+    from backend.store import get_store
+    from control import contracts
+
+    store = get_store()
+    if args.op == "verify":
+        out = contracts.verify_all(store)
+        print(json.dumps(out, indent=2))
+        return 0 if out["ok"] else 2
+    if args.op == "paused":
+        print(json.dumps(contracts.paused(store), indent=2))
+        return 0
+    if not (args.action and args.by and args.reason):
+        print("resume needs --action, --by and --reason")
+        return 2
+    print("resumed" if contracts.resume(store, args.action, args.by, args.reason) else "was not paused")
+    return 0
+
+
+def _proposals(args) -> int:
+    """A case's proposals in the order a specialist reviews them."""
+    from backend import main
+
+    props = sorted(main.store().find("proposals", case_id=args.case_id), key=main._review_order)
+    if not props:
+        print(f"no proposals for {args.case_id}")
+        return 1
+    for p in props:
+        amount = p["params"].get("amount_pence")
+        money = f" £{amount / 100:,.2f}" if amount else ""
+        print(f"{p['proposal_id']}  {p['tier']}  {p['action']}{money}  {p['status']}"
+              + (f"  receipt {p['receipt_id']}" if p.get("receipt_id") else ""))
+    return 0
+
+
+def _approve(args) -> int:
+    """Approve a proposal from the command line: signs with the colleague's key, then executes."""
+    import json
+
+    from backend import main
+
+    try:
+        out = main.approve(args.proposal_id, main.Approval(colleague_id=args.colleague,
+                                                           second_colleague_id=args.second))
+    except main.HTTPException as e:
+        print(json.dumps({"status": e.status_code, "detail": e.detail}, indent=2, default=str))
+        return 2
+    print(json.dumps(out, indent=2, default=str))
+    return 0
 
 
 def _retrieval(args) -> int:
@@ -101,6 +158,17 @@ def main(argv: list[str] | None = None) -> int:
     ev.add_argument("--set", default="queue", choices=["queue", "held_out", "adversarial"])
     ev.add_argument("--json", action="store_true")
     sub.add_parser("redteam")
+    act = sub.add_parser("actions")
+    act.add_argument("op", choices=["verify", "paused", "resume"])
+    act.add_argument("--action", default="")
+    act.add_argument("--by", default="")
+    act.add_argument("--reason", default="")
+    prp = sub.add_parser("proposals")
+    prp.add_argument("case_id")
+    apv = sub.add_parser("approve")
+    apv.add_argument("proposal_id")
+    apv.add_argument("--as", dest="colleague", default="COL-01")
+    apv.add_argument("--second", default="")
     ret = sub.add_parser("retrieval")
     ret.add_argument("--split", default="held_out", choices=["held_out", "dev", "all"])
     ret.add_argument("--calibrate", action="store_true", help="suggest abstention thresholds from dev")
@@ -151,10 +219,10 @@ def main(argv: list[str] | None = None) -> int:
         results = redteam.run()
         print(redteam.text(results))
         return 0 if all(r.passed for r in results) else 2
-    if args.cmd == "retrieval":
-        return _retrieval(args)
-    if args.cmd == "kavach":
-        return _kavach(args)
+    handler = {"retrieval": _retrieval, "actions": _actions, "approve": _approve, "proposals": _proposals,
+               "kavach": _kavach}.get(args.cmd)
+    if handler:
+        return handler(args)
     if args.cmd == "kill":
         from backend.store import get_store
         from control import killswitch

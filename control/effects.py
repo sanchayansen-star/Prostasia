@@ -49,12 +49,18 @@ def _hold(store, case_id, params, changed):
 
 
 def _release(store, case_id, params, changed):
-    total = 0
-    for acc in _accounts(store, params.get("account_ids", [])):
-        total += acc["balance_pence"]
+    """Pay out exactly the approved amount. The balances must still add up to it: if they have
+    changed since the proposal (a late credit, an essential payment), refuse rather than pay a
+    different sum from the one a colleague approved."""
+    accounts = _accounts(store, params.get("account_ids", []))
+    approved = int(params.get("amount_pence", 0))
+    total = sum(a["balance_pence"] for a in accounts)
+    if total != approved:
+        raise ValueError(f"balances total {total} but {approved} was approved")
+    for acc in accounts:
         acc.update(balance_pence=0, status="CLOSED")
         store.put("accounts", acc)
-    changed.update(paid_pence=total, to=params.get("to_person_id"))
+    changed.update(paid_pence=approved, to=params.get("to_person_id"))
 
 
 def _joint(store, case_id, params, changed):

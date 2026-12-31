@@ -1,7 +1,7 @@
 import pytest
 
 from agent.schemas import TIER, ActionType, Proposal
-from control import killswitch, ledger, policy, tokens
+from control import approvers, contracts, killswitch, ledger, policy, tokens
 from control.gateway import Gateway, PolicyDenied
 from control.guardian import Guardian
 
@@ -79,15 +79,27 @@ def test_maker_checker_limits(store):
     case = _case(store)
     case["agent_decision"] = {"authority_status": "VERIFIED"}
     store.put("cases", case)
+    cust = case["subject_customer_id"]
+    for aid, bal in (("ACC-T1", 500_000), ("ACC-T2", 2_000_000)):
+        store.put("accounts", {"_id": aid, "account_id": aid, "holders": [cust], "balance_pence": bal,
+                               "status": "HELD"})
     gw = Gateway(store)
-    p = Proposal(proposal_id="P1", case_id=case["case_id"], agent_id="A4", agent_version="t",
-                 action=ActionType.RELEASE_FUNDS_TO_EXECUTOR, tier=TIER[ActionType.RELEASE_FUNDS_TO_EXECUTOR],
-                 params={"account_ids": [], "amount_pence": 500_000}, evidence_refs=["x"], rationale="x",
-                 confidence=0.9)
+
+    def release(pid, aid, amount):
+        p = Proposal(proposal_id=pid, case_id=case["case_id"], agent_id="A4", agent_version="t",
+                     action=ActionType.RELEASE_FUNDS_TO_EXECUTOR, tier=TIER[ActionType.RELEASE_FUNDS_TO_EXECUTOR],
+                     params={"account_ids": [aid], "amount_pence": amount, "to_person_id": "PER-1"},
+                     evidence_refs=["x"], rationale="x", confidence=0.9)
+        return p, contracts.seal_proposal(store, p.model_dump(mode="json"))["seal"]
+
     spec = {"colleague_id": "COL-01", "role": "specialist"}
     lead = {"colleague_id": "COL-10", "role": "team_leader"}
-    assert gw.execute_approved(p, spec)  # under £10,000: one approver
-    big = p.model_copy(update={"params": {"account_ids": [], "amount_pence": 2_000_000}})
-    with pytest.raises(PolicyDenied):
-        gw.execute_approved(big, spec)
-    assert gw.execute_approved(big, spec, second=lead)
+    small, seal = release("P1", "ACC-T1", 500_000)
+    assert gw.execute_approved(small, spec, signature=approvers.sign_locally(store, "COL-01", "P1", seal))
+    big, seal2 = release("P2", "ACC-T2", 2_000_000)
+    with pytest.raises(PolicyDenied) as one:  # over £10,000: Cedar wants a team leader as well
+        gw.execute_approved(big, spec, signature=approvers.sign_locally(store, "COL-01", "P2", seal2))
+    assert one.value.reason == "policy"
+    assert gw.execute_approved(big, spec, second=lead,
+                               signature=approvers.sign_locally(store, "COL-01", "P2", seal2),
+                               second_signature=approvers.sign_locally(store, "COL-10", "P2", seal2))

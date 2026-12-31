@@ -17,6 +17,8 @@ Months after a decision, a complaint may reach the Financial Ombudsman. We must 
 
 - Tests: every proposal has a packet; replay fidelity is 100% on the stub; who-authorised names the proposing agent; a changed packet fails its signature; the export is read-only and carries the checkpoints.
 
+> **Built on top:** each executed action now also has a gateway-signed receipt (docs/ACTION_CONTRACTS.md, AC-06), shown on the evidence page and returned by who-authorised.
+
 ## Planning
 
 Write the plan to `docs/PLAN_EVIDENCE.md`. Reference build: `week3day7-end`.

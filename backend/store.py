@@ -21,7 +21,7 @@ DEFAULT_PATH = Path(os.getenv("PROSTASIA_DB", ".prostasia/prostasia.db"))
 COLLECTIONS = (
     "cases", "customers", "persons", "accounts", "documents", "transactions", "needs",
     "payees", "opg", "probate", "dns_feed", "proposals", "letters", "steps", "runs",
-    "events", "approvals", "tasks", "control",
+    "events", "approvals", "tasks", "control", "contracts", "executions", "receipts",
 )
 
 
@@ -34,6 +34,10 @@ class DocumentStore(Protocol):
     def all(self, collection: str) -> list[dict]: ...
     def delete(self, collection: str, doc_id: str) -> None: ...
     def clear(self) -> None: ...
+    def insert_new(self, collection: str, doc: dict) -> bool:
+        """Insert only if no document has this _id; True if inserted. Atomic: two callers racing
+        for the same _id cannot both succeed (used for exactly-once execution)."""
+        ...
 
 
 def _match(doc: dict, equals: dict[str, Any]) -> bool:
@@ -85,6 +89,15 @@ class SQLiteStore:
             )
             self._conn.commit()
         return doc
+
+    def insert_new(self, collection: str, doc: dict) -> bool:
+        with self._lock:
+            cur = self._conn.execute(
+                f"INSERT OR IGNORE INTO {self._table(collection)} (id, doc) VALUES (?, ?)",  # noqa: S608
+                (doc["_id"], json.dumps(doc, default=str)),
+            )
+            self._conn.commit()
+            return cur.rowcount == 1
 
     def put_many(self, collection: str, docs: Iterable[dict]) -> None:
         with self._lock:

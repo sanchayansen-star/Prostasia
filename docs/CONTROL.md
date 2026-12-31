@@ -21,6 +21,8 @@ From next month specialists will approve agents' proposals in the workbench, and
 - `uv run -m cli check` is green, with tests for: an envelope allowing and denying; forbid beating permit for a payment tool; expired and single-use tokens; a £20,000 release denied with one approver and allowed with a different team leader; the ledger detecting an edit.
 - In the workbench, approving a large release with one approver shows the Cedar denial; with two, the accounts close.
 
+> **Later in the course:** Week 3 hardens this path with action contracts (docs/ACTION_CONTRACTS.md): approvals become signatures over a sealed proposal, execution runs exactly once with its effect verified, and each action gets a signed receipt.
+
 ## Planning
 
 Write the plan to `docs/PLAN_CONTROL.md`. Reference build: `week2day7-end`.

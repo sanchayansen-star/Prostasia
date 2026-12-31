@@ -56,6 +56,15 @@ class MongoStore:
         for d in docs:
             self.put(collection, d)
 
+    def insert_new(self, collection: str, doc: dict) -> bool:
+        from pymongo.errors import DuplicateKeyError
+
+        try:
+            self._coll(collection).insert_one(json.loads(json.dumps(doc, default=str)))
+            return True
+        except DuplicateKeyError:
+            return False
+
     def find(self, collection: str, **equals: Any) -> list[dict]:
         return list(self._coll(collection).find(equals).sort("_id", 1))
 
@@ -109,6 +118,15 @@ class CouchbaseStore:  # pragma: no cover - needs a Couchbase cluster; see labs/
     def put(self, collection: str, doc: dict) -> dict:
         self._coll(collection).upsert(doc["_id"], json.loads(json.dumps(doc, default=str)))
         return doc
+
+    def insert_new(self, collection: str, doc: dict) -> bool:
+        from couchbase.exceptions import DocumentExistsException
+
+        try:
+            self._coll(collection).insert(doc["_id"], json.loads(json.dumps(doc, default=str)))
+            return True
+        except DocumentExistsException:
+            return False
 
     def put_many(self, collection: str, docs: list[dict]) -> None:
         for d in docs:

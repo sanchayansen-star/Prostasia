@@ -160,7 +160,20 @@ def who_authorised(store: DocumentStore, proposal_id: str) -> dict:
         "chain_intact": ledger.verify(store)[0],
         "packet_signed": packet_signed(packet) if packet else False,
         "checkpoints_verified": attest.verify(store)["ok"],
+        **_receipt(store, proposal_id),
     }
+
+
+def _receipt(store: DocumentStore, proposal_id: str) -> dict:
+    """The signed action receipt (control/contracts.py), if the action has executed."""
+    from control import contracts
+
+    found = store.find("receipts", proposal_id=proposal_id)
+    if not found:
+        return {"receipt": None}
+    r = found[0]
+    return {"receipt": {k: v for k, v in r.items() if k not in ("_id", "attestation")},
+            "receipt_verified": contracts.verify_receipt(r)}
 
 
 def export_worm(store: DocumentStore, target: str | None = None) -> str:

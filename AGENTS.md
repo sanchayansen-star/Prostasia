@@ -19,7 +19,7 @@ Before you plan, build or change anything in the product, or answer questions ab
 3. `docs/CODE_STANDARDS.md`: how to write the code
 4. `docs/PROCESS.md`: how to plan, build and check the work
 5. `docs/BRAND.md`: the workbench's look
-6. `docs/STATUS.md`: what is built and how to run it
+6. `docs/STATUS.md`: what is built and how to run it; `docs/END_TO_END.md` walks one case through every step
 7. Any `docs/<NAME>.md` brief the student has copied in for the current build day, and its plan `docs/PLAN_<NAME>.md`
 
 ### Your role
@@ -44,6 +44,7 @@ Each build day has a brief in `labs/`, which the student copies into `docs/` at 
 | Week 3 Day 4 | `week3day4_product_OUTCOMES.md` | `docs/OUTCOMES.md` | The outcomes mart, parity test and A8 commentary |
 | Week 3 Day 5 | `week3day5_product_RUNTIME.md` | `docs/RUNTIME.md` | The AgentCore runtime entry point and deployment files |
 | Week 3 Day 7 | `week3day7_product_CAPSTONE.md` | `docs/CAPSTONE.md` | Staged autonomy, the release-gate report, evidence and outcomes pages |
+| Week 3 (final build) | none | `docs/RETRIEVAL.md`, `docs/ACTION_CONTRACTS.md` | Retrieval v2 (ADR-003); action contracts on the approve-and-execute path (ADR-004) |
 
 Rules for every build:
 
@@ -53,6 +54,7 @@ Rules for every build:
 - Never read `data/evals/` or `data/control/` from product code that an agent can reach. Only `evals/` may read the answer key; only `control/` may read the canaries.
 - Never lower a threshold, disable a lint rule or skip a test to get a green run.
 - Kavach adds checks; never remove a Cedar policy, a token check or a guardian signal because Kavach also covers it. Loosen a Shield model or rule only with the student's agreement and a test that shows why.
+- Customer-impacting actions execute only through `Gateway.execute_approved` under their action contract. Never bypass the seal, the approval signatures, the freshness check, the exactly-once claim or the postconditions, and never call `control/effects.py` directly. A new effect needs its own postcondition.
 - Never put a private key in the store, the repo or a log. Verify the ledger with the pinned gateway key, never with a key read from the store.
 - Never create or delete AWS resources unless the student asks you to.
 - Never push. The student pushes.

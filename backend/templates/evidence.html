@@ -7,7 +7,8 @@
 <div class="card"><h3>Decisions</h3><pre>{{trail.decisions}}</pre>
 <p class="muted">Ledger entries: {{trail.ledger_entries | join(", ")}}; chain {{ "intact" if trail.chain_intact else "BROKEN" }};
 evidence packet {{ "signed by the gateway and unchanged" if trail.packet_signed else "NOT VERIFIED" }};
-signed checkpoints {{ "verified with the pinned key" if trail.checkpoints_verified else "DID NOT VERIFY" }}</p></div>
+signed checkpoints {{ "verified with the pinned key" if trail.checkpoints_verified else "DID NOT VERIFY" }}</p>
+{% if trail.receipt %}<p class="muted">Action receipt {{trail.receipt.receipt_id}}: approved by {% for a in trail.receipt.approvals %}{{a.colleague_id or a.agent_id}}{% if not loop.last %} + {% endif %}{% endfor %}; executed {{trail.receipt.executed_at}}, exactly once ({{trail.receipt.idempotency_key}}); postconditions {{trail.receipt.postconditions}}; receipt {{ "signed and unchanged" if trail.receipt_verified else "DID NOT VERIFY" }}.</p>{% endif %}</div>
 <div class="card"><h3>Replay</h3><p>Recorded {{replay.recorded}}, replayed {{replay.replayed}}:
 <b>{{ "match" if replay.match else "MISMATCH" }}</b> (rules {{replay.rules_version_then}} then, {{replay.rules_version_now}} now)</p></div>
 {% endblock %}

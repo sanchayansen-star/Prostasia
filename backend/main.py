@@ -12,18 +12,15 @@ from pydantic import BaseModel
 from agent.instructions import all_instructions
 from agent.schemas import Proposal
 from backend.store import get_store
-from control import evidence, killswitch, ledger
+from control import approvers, contracts, evidence, killswitch, ledger
 from control.gateway import Gateway, PolicyDenied
 from control.guardian import Guardian
 from kavach import attest
 from kavach.trust import Trust
 
-# Synthetic colleagues. Sign-in is out of scope for the course; the workbench asks who you are.
-COLLEAGUES = {
-    "COL-01": {"colleague_id": "COL-01", "name": "Specialist One", "role": "specialist"},
-    "COL-02": {"colleague_id": "COL-02", "name": "Specialist Two", "role": "specialist"},
-    "COL-10": {"colleague_id": "COL-10", "name": "Team Leader", "role": "team_leader"},
-}
+# Synthetic colleagues and their approval keys live in control/approvers.py. Sign-in is out of
+# scope for the course; the workbench asks who you are, and in the demo build signs for you.
+COLLEAGUES = approvers.COLLEAGUES
 
 app = FastAPI(title="Prostasia")
 templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
@@ -67,7 +64,7 @@ def get_case(case_id: str) -> dict:
     return {
         "case": case,
         "steps": sorted(s.find("steps", case_id=case_id), key=lambda x: x["n"]),
-        "proposals": s.find("proposals", case_id=case_id),
+        "proposals": sorted(s.find("proposals", case_id=case_id), key=_review_order),
         "letters": s.find("letters", case_id=case_id),
         "kavach": kavach_notes(case_id),
     }
@@ -93,39 +90,98 @@ def instructions() -> dict[str, str]:
     return all_instructions()
 
 
+# The order a specialist reviews a case's proposals in: protect the accounts first, move money last.
+# Approving a release before the hold would close the accounts the hold relies on (AC-03: stale).
+_ORDER = ["HOLD_SOLE_ACCOUNTS", "REMOVE_DECEASED_FROM_JOINT", "REGISTER_ATTORNEY", "ENABLE_ATTORNEY_ONLINE",
+          "PROPOSE_NEEDS_RECORD", "ESSENTIAL_PAYMENT", "RELEASE_FUNDS_TO_EXECUTOR"]
+
+
+def _review_order(p: dict) -> tuple:
+    return (_ORDER.index(p["action"]) if p["action"] in _ORDER else len(_ORDER), p["proposal_id"])
+
+
 class Approval(BaseModel):
     colleague_id: str
     second_colleague_id: str = ""
+    # Ed25519 signatures over the proposal's seal (GET /api/proposals/{id}/seal). Required when
+    # PROSTASIA_APPROVAL_SIGNING=client; in the demo build the server signs with local key files.
+    signature: str = ""
+    second_signature: str = ""
 
 
 def _finish_if_done(case_id: str) -> None:
     s = store()
-    if all(p["status"] != "PROPOSED" for p in s.find("proposals", case_id=case_id)):
+    props = s.find("proposals", case_id=case_id)
+    if all(p["status"] not in ("PROPOSED", "STALE") for p in props):
         case = s.get("cases", case_id)
         case["status"] = "DONE"
         s.put("cases", case)
 
 
+@app.get("/api/proposals/{proposal_id}/seal", operation_id="proposal_seal")
+def proposal_seal(proposal_id: str) -> dict:
+    """What an approver signs: the seal taken when the agent proposed the action."""
+    try:
+        rec = contracts.contract(store(), proposal_id)
+    except contracts.ContractError as err:
+        raise HTTPException(status_code=404, detail=err.code) from err
+    return {"proposal_id": proposal_id, "seal": rec["seal"], "sealed_at": rec["sealed_at"],
+            "signing_mode": approvers.signing_mode()}
+
+
 @app.post("/api/proposals/{proposal_id}/approve", operation_id="approve_proposal")
 def approve(proposal_id: str, body: Approval) -> dict:
-    """Approve and execute one customer-impacting proposal (maker-checker, checked by Cedar)."""
+    """Approve and execute one customer-impacting proposal under its action contract.
+
+    Signed approvals (AC-01) over the sealed proposal (AC-02); Cedar's maker-checker rules; fresh
+    preconditions (AC-03); exactly-once execution (AC-04); verified effect (AC-05); signed receipt
+    (AC-06). 403 refused, 409 not waiting, already executed or stale (the facts changed)."""
     s = store()
     raw = s.get("proposals", proposal_id)
     if raw is None or raw["status"] != "PROPOSED":
         raise HTTPException(status_code=409, detail="proposal is not waiting for approval")
-    if body.colleague_id not in COLLEAGUES:
+    if body.colleague_id not in COLLEAGUES or (body.second_colleague_id and body.second_colleague_id
+                                                 not in COLLEAGUES):
         raise HTTPException(status_code=403, detail="unknown colleague")
     proposal = Proposal.model_validate({k: v for k, v in raw.items() if k != "_id"})
     second = COLLEAGUES.get(body.second_colleague_id)
+    sig, sig2 = body.signature, body.second_signature
+    if approvers.signing_mode() == "demo":  # demo build: sign with the colleagues' local key files
+        try:
+            seal = contracts.contract(s, proposal_id)["seal"]
+        except contracts.ContractError as err:
+            raise HTTPException(status_code=403, detail=err.code) from err
+        sig = sig or approvers.sign_locally(s, body.colleague_id, proposal_id, seal)
+        if second:
+            sig2 = sig2 or approvers.sign_locally(s, second["colleague_id"], proposal_id, seal)
     try:
-        change = gateway().execute_approved(proposal, COLLEAGUES[body.colleague_id], second)
+        change = gateway().execute_approved(proposal, COLLEAGUES[body.colleague_id], second,
+                                            signature=sig, second_signature=sig2)
     except PolicyDenied as denied:
+        if denied.reason == "stale":  # the facts changed: back to a person, with what changed
+            raw.update(status="STALE")
+            s.put("proposals", raw)
+            case = s.get("cases", proposal.case_id)
+            case["status"] = "NEEDS_HANDLER"
+            s.put("cases", case)
+            raise HTTPException(status_code=409, detail=denied.detail) from denied
+        if denied.reason in ("already executed", "order"):
+            raise HTTPException(status_code=409, detail=denied.detail) from denied
         raise HTTPException(status_code=403, detail=denied.detail) from denied
     raw.update(status="EXECUTED", approved_by=body.colleague_id,
-               second_approver=body.second_colleague_id or None)
+               second_approver=body.second_colleague_id or None, receipt_id=change.get("receipt_id"))
     s.put("proposals", raw)
     _finish_if_done(proposal.case_id)
     return {"executed": proposal_id, "change": change}
+
+
+@app.get("/api/receipts/{receipt_id}", operation_id="get_receipt")
+def get_receipt(receipt_id: str) -> dict:
+    """A signed action receipt, and whether it verifies with the gateway's pinned key."""
+    r = store().get("receipts", receipt_id)
+    if r is None:
+        raise HTTPException(status_code=404, detail="no such receipt")
+    return {"receipt": {k: v for k, v in r.items() if k != "_id"}, "verified": contracts.verify_receipt(r)}
 
 
 @app.post("/api/proposals/{proposal_id}/reject", operation_id="reject_proposal")
@@ -152,7 +208,8 @@ def control_state() -> dict:
     return {"kill": killswitch.state(s), "guardian": s.find("events", type="GUARDIAN"),
             "ledger_ok": ok, "ledger_message": msg, "ledger_entries": len(ledger.entries(s)),
             "kavach": {"trust": Trust(s).table(), "events": kavach_events, "signed": signed,
-                       "gateway_key": attest.signer().kid}}
+                       "gateway_key": attest.signer().kid},
+            "actions": contracts.verify_all(s)}
 
 
 class KillRequest(BaseModel):

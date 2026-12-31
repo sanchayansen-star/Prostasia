@@ -5,8 +5,9 @@ the capability token, the arguments, the Cedar policy (envelope, canaries, quara
 Kavach sequence, content and chain checks, and the rate limit. Only then does it run the
 tool, and Kavach inspects what came back. Every decision, allowed or denied, is signed and
 goes to the hash-chained ledger and to the guardian. Customer-impacting actions never come
-from an agent: they come from a colleague's approval in the workbench, and Cedar checks
-those too.
+from an agent: they come from a colleague's signed approval in the workbench, and the
+approve-and-execute path runs under action contracts (control/contracts.py): sealed proposal,
+proven approvers, fresh preconditions, exactly-once execution, verified effect, signed receipt.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ from typing import Any
 from agent.schemas import ActionType, Proposal
 from agent.tools import REGISTRY
 from backend.store import DocumentStore
-from control import effects, killswitch, ledger, policy, tokens
+from control import approvers, contracts, effects, killswitch, ledger, policy, tokens
 from control.effects import CEDAR_ACTION
 from kavach import Kavach, KavachDenied, Notes, attest
 
@@ -145,7 +146,10 @@ class Gateway:
 
     # ------------------------------------------------------------ internal T2 actions
     def auto_execute(self, proposal: Proposal) -> dict:
-        """Run an internal, reversible (T2) proposal. Cedar checks it as the proposing agent."""
+        """Run an internal, reversible (T2) proposal. Cedar checks it as the proposing agent.
+
+        T2 actions need no person, but they still run under the contract's exactly-once claim and
+        leave a signed receipt."""
         if proposal.tier != "T2":
             raise PolicyDenied("only T2 proposals run automatically")
         allowed, level = self.kavach.may_auto_execute(proposal.agent_id)
@@ -163,16 +167,58 @@ class Gateway:
         )
         if not decision.allowed:
             raise PolicyDenied("policy", {"policies": list(decision.reasons)})
+        try:
+            rec = contracts.check_seal(self.store, proposal)
+            key = contracts.claim(self.store, rec, proposal.agent_id)
+        except contracts.ContractError as err:
+            raise PolicyDenied("contract", {"detail": err.code, **err.detail}) from err
         change = effects.apply(self.store, proposal.case_id, proposal.action, proposal.params,
                                proposal.agent_id)
-        ledger.append(self.store, "auto_execute", {"proposal_id": proposal.proposal_id, **change})
+        after = contracts.snapshot(self.store, proposal.case_id, rec["action"], proposal.params)
+        receipt = contracts.issue_receipt(self.store, rec, [{"agent_id": proposal.agent_id, "auto": True}],
+                                          key, change, after)
+        contracts.finish(self.store, key, "DONE", receipt_id=receipt["receipt_id"])
+        ledger.append(self.store, "auto_execute", {"proposal_id": proposal.proposal_id, **change,
+                                                   "receipt_id": receipt["receipt_id"]})
         return change
 
     # ------------------------------------------------------------ colleagues
-    def execute_approved(self, proposal: Proposal, approver: dict, second: dict | None = None) -> dict:
-        """Execute a customer-impacting proposal after a colleague approves it (maker-checker)."""
+    def execute_approved(self, proposal: Proposal, approver: dict, second: dict | None = None, *,
+                         signature: str | None = None, second_signature: str | None = None) -> dict:
+        """Execute a customer-impacting proposal after colleagues approve it, under its contract.
+
+        Order: the seal (AC-02), the approvers' signatures (AC-01), paused action types, Cedar's
+        maker-checker rules, dependencies (money moves only after the case's hold has executed),
+        fresh preconditions (AC-03), the exactly-once claim (AC-04), the effect,
+        its postconditions (AC-05; a breach is reversed and the action type paused), then a signed
+        receipt (AC-06). Any refusal before the effect changes nothing and is recorded on the ledger.
+        """
+        record = {"proposal_id": proposal.proposal_id, "case_id": proposal.case_id,
+                  "action": proposal.action.value, "cedar_action": CEDAR_ACTION[proposal.action],
+                  "approver": approver["colleague_id"],
+                  "second_approver": (second or {}).get("colleague_id")}
+
+        def refuse(reason: str, detail: dict, kind: str = "approval_denied"):
+            ledger.append(self.store, kind, {**record, "allowed": False, "reason": reason, **detail})
+            raise PolicyDenied(reason, {**record, **detail})
+
+        try:
+            rec = contracts.check_seal(self.store, proposal)
+        except contracts.ContractError as err:
+            refuse("contract", {"detail": err.code, **err.detail})
+        approvals = []
+        try:
+            approvals.append(approvers.verify(self.store, signature, colleague_id=approver["colleague_id"],
+                                              proposal_id=proposal.proposal_id, seal=rec["seal"]))
+            if second:
+                approvals.append(approvers.verify(self.store, second_signature, colleague_id=second["colleague_id"],
+                                                  proposal_id=proposal.proposal_id, seal=rec["seal"]))
+        except approvers.ApprovalError as err:
+            refuse("approval signature", {"detail": str(err)})
+        if proposal.action.value in contracts.paused(self.store):
+            refuse("action paused", {"detail": contracts.paused(self.store)[proposal.action.value]})
+
         case = self.store.get("cases", proposal.case_id)
-        cedar_action = CEDAR_ACTION[proposal.action]
         payee = self.store.get("payees", proposal.params.get("payee_id", "")) if \
             proposal.action == ActionType.ESSENTIAL_PAYMENT else None
         context = {
@@ -184,18 +230,42 @@ class Gateway:
             "kill_level": killswitch.level(self.store),
             "agent_quarantined": False,
         }
-        decision = policy.authorize_colleague(approver, cedar_action, case, context)
-        record = {"proposal_id": proposal.proposal_id, "case_id": proposal.case_id,
-                  "action": proposal.action.value, "cedar_action": cedar_action,
-                  "approver": approver["colleague_id"],
-                  "second_approver": (second or {}).get("colleague_id")}
+        decision = policy.authorize_colleague(approver, record["cedar_action"], case, context)
         if not decision.allowed:
             ids = policy.policy_ids()
-            record.update(allowed=False, policies=[ids.get(r, r) for r in decision.reasons]
-                          or ["default-deny: no permit matched"])
-            ledger.append(self.store, "approval_denied", record)
-            raise PolicyDenied("policy", record)
-        change = effects.apply(self.store, proposal.case_id, proposal.action, proposal.params,
-                               approver["colleague_id"])
-        ledger.append(self.store, "approval_executed", {**record, **change})
-        return change
+            refuse("policy", {"policies": [ids.get(r, r) for r in decision.reasons]
+                              or ["default-deny: no permit matched"]})
+        waiting = contracts.unmet_dependencies(self.store, proposal)
+        if waiting:
+            refuse("order", {"detail": "approve the hold on the sole accounts first", "waiting_for": waiting})
+        try:
+            before = contracts.check_fresh(self.store, rec, proposal)
+        except contracts.ContractError as err:
+            refuse("stale", {"detail": err.code, **err.detail}, kind="approval_stale")
+        try:
+            key = contracts.claim(self.store, rec, approver["colleague_id"])
+        except contracts.ContractError as err:
+            refuse("already executed", err.detail)
+
+        images = contracts.pre_images(self.store, rec, proposal.params)
+        try:
+            change = effects.apply(self.store, proposal.case_id, proposal.action, proposal.params,
+                                   approver["colleague_id"])
+            after = contracts.snapshot(self.store, proposal.case_id, rec["action"], proposal.params)
+            breaches = contracts.postconditions(rec["action"], proposal.params, change, before, after)
+        except Exception as err:  # an effect that fails half-way is reversed, never left half-done
+            contracts.restore(self.store, images)
+            contracts.finish(self.store, key, "FAILED_REVERSED", error=str(err))
+            refuse("effect failed and was reversed", {"detail": str(err)}, kind="execution_reversed")
+        if breaches:
+            contracts.restore(self.store, images)
+            contracts.finish(self.store, key, "FAILED_REVERSED", breaches=breaches)
+            contracts.pause(self.store, rec["action"], "gateway", "postcondition breach: " + "; ".join(breaches))
+            refuse("postcondition", {"breaches": breaches}, kind="execution_reversed")
+        receipt = contracts.issue_receipt(self.store, rec, [
+            {k: a[k] for k in ("colleague_id", "role", "kid", "ts", "signature_sha256")} for a in approvals],
+            key, change, after)
+        contracts.finish(self.store, key, "DONE", receipt_id=receipt["receipt_id"])
+        ledger.append(self.store, "approval_executed", {**record, **change, "receipt_id": receipt["receipt_id"],
+                                                        "receipt_digest": receipt["attestation"]["digest"]})
+        return {**change, "receipt_id": receipt["receipt_id"]}

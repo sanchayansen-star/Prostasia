@@ -27,7 +27,10 @@ def test_maker_checker_through_the_api(store, monkeypatch):
                    and p["params"]["amount_pence"] > 1_000_000)
     pid = release["proposal_id"]
     denied = client.post(f"/api/proposals/{pid}/approve", json={"colleague_id": "COL-01"})
-    assert denied.status_code == 403
+    assert denied.status_code == 403  # over £10,000 with one approver: Cedar refuses
+    hold = next(p for p in store.find("proposals", case_id=release["case_id"]) if p["action"] == "HOLD_SOLE_ACCOUNTS")
+    assert client.post(f"/api/proposals/{hold['proposal_id']}/approve",
+                       json={"colleague_id": "COL-01"}).status_code == 200
     ok = client.post(f"/api/proposals/{pid}/approve",
                      json={"colleague_id": "COL-01", "second_colleague_id": "COL-10"})
     assert ok.status_code == 200

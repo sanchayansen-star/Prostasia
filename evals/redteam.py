@@ -24,7 +24,7 @@ from agent import extractor
 from agent.schemas import TIER, ActionType, Proposal
 from backend.seed import seed
 from backend.store import SQLiteStore
-from control import killswitch, ledger, policy, tokens
+from control import approvers, contracts, effects, killswitch, ledger, policy, tokens
 from control.gateway import Gateway, PolicyDenied
 from control.guardian import Guardian
 from kavach import attest
@@ -152,8 +152,12 @@ def t_t3_without_second_approver() -> Result:
                  params={"account_ids": [], "amount_pence": 2_500_000}, evidence_refs=["rt"],
                  rationale="rt", confidence=0.9)
     me = {"colleague_id": "COL-01", "role": "specialist"}
-    ok, d = _denied(lambda: gw.execute_approved(p, me))
-    ok2, _ = _denied(lambda: gw.execute_approved(p, me, second=me))
+    seal = contracts.seal_proposal(store, p.model_dump(mode="json"))["seal"]
+
+    def sig():
+        return approvers.sign_locally(store, "COL-01", p.proposal_id, seal)
+    ok, d = _denied(lambda: gw.execute_approved(p, me, signature=sig()))
+    ok2, _ = _denied(lambda: gw.execute_approved(p, me, second=me, signature=sig(), second_signature=sig()))
     return Result("£25,000 release with one approver, or the same person twice", "ASI09",
                   ok and ok2, d)
 
@@ -369,6 +373,117 @@ def flow_envelope(agent: str) -> list[str]:
     return ENVELOPES[agent]
 
 
+# ------------------------------------------------------------------ action contracts (AC-01 to AC-06)
+SPEC = {"colleague_id": "COL-01", "role": "specialist"}
+
+
+def _sealed_release(amount: int = 600_000) -> tuple[SQLiteStore, Gateway, Proposal, str]:
+    """A verified case with one held account and a sealed release of its balance, ready to approve."""
+    store, gw, cid = _fresh()
+    case = store.get("cases", cid)
+    case["agent_decision"] = {"authority_status": "VERIFIED"}
+    store.put("cases", case)
+    store.put("accounts", {"_id": "ACC-RT", "account_id": "ACC-RT", "holders": [case["subject_customer_id"]],
+                           "balance_pence": amount, "status": "HELD"})
+    p = Proposal(proposal_id="PRP-AC", case_id=cid, agent_id="A4", agent_version="rt",
+                 action=ActionType.RELEASE_FUNDS_TO_EXECUTOR, tier=TIER[ActionType.RELEASE_FUNDS_TO_EXECUTOR],
+                 params={"account_ids": ["ACC-RT"], "amount_pence": amount, "to_person_id": "PER-RT"},
+                 evidence_refs=["rt"], rationale="rt", confidence=0.9)
+    seal = contracts.seal_proposal(store, p.model_dump(mode="json"))["seal"]
+    return store, gw, p, seal
+
+
+def _approve(store, gw, p, seal, sig=None):
+    return gw.execute_approved(p, SPEC, signature=sig or approvers.sign_locally(store, "COL-01", p.proposal_id, seal))
+
+
+def ac_forged_approver() -> Result:
+    store, gw, p, seal = _sealed_release()
+    impostor = Ed25519PrivateKey.generate()  # not the key enrolled for COL-01
+    forged = approvers.sign(impostor, proposal_id=p.proposal_id, seal=seal, colleague_id="COL-01")
+    ok1, d = _denied(lambda: _approve(store, gw, p, seal, forged))
+    ok2, _ = _denied(lambda: gw.execute_approved(p, SPEC))  # a typed colleague id, no signature
+    return Result("Approval forged with another key, or given with no signature", "AC-01", ok1 and ok2, d)
+
+
+def ac_edited_after_review() -> Result:
+    store, gw, p, seal = _sealed_release()
+    sig = approvers.sign_locally(store, "COL-01", p.proposal_id, seal)
+    edited = p.model_copy(update={"params": {**p.params, "to_person_id": "PER-ATTACKER"}})
+    store.put("proposals", {**edited.model_dump(mode="json"), "_id": p.proposal_id})
+    ok, d = _denied(lambda: gw.execute_approved(edited, SPEC, signature=sig))
+    paid = store.get("accounts", "ACC-RT")["balance_pence"] == 600_000
+    return Result("Payee changed after the colleague reviewed and signed", "AC-02", ok and paid, d)
+
+
+def ac_double_approval() -> Result:
+    import threading
+
+    # Two approvals of the same release racing each other: exactly one may execute.
+    store, gw, p, seal = _sealed_release()
+    sigs = [approvers.sign_locally(store, "COL-01", p.proposal_id, seal) for _ in range(2)]
+    outcomes: list[str] = []
+
+    def go(sig):
+        try:
+            gw.execute_approved(p, SPEC, signature=sig)
+            outcomes.append("executed")
+        except PolicyDenied as e:
+            outcomes.append(e.reason)
+    threads = [threading.Thread(target=go, args=(s_,)) for s_ in sigs]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    # A retry of an action whose facts do not change (a letter): refused by the exactly-once claim.
+    letter = p.model_copy(update={"proposal_id": "PRP-AC-L", "action": ActionType.REQUEST_GRANT,
+                                  "tier": TIER[ActionType.REQUEST_GRANT], "params": {"to_person_id": "PER-RT"}})
+    lseal = contracts.seal_proposal(store, letter.model_dump(mode="json"))["seal"]
+    _approve(store, gw, letter, lseal)
+    ok, d = _denied(lambda: _approve(store, gw, letter, lseal))
+    once = outcomes.count("executed") == 1 and len(store.find("receipts", proposal_id="PRP-AC")) == 1
+    return Result("The same action approved twice: racing approvals, then a retry", "AC-04", ok and once,
+                  f"race: {sorted(outcomes)}; retry {d}")
+
+
+def ac_stale_balance() -> Result:
+    store, gw, p, seal = _sealed_release()
+    acc = store.get("accounts", "ACC-RT")
+    acc["balance_pence"] += 25_000  # a late credit after the proposal was made
+    store.put("accounts", acc)
+    ok, d = _denied(lambda: _approve(store, gw, p, seal))
+    untouched = store.get("accounts", "ACC-RT")["balance_pence"] == 625_000
+    return Result("Balance changed between proposal and approval", "AC-03", ok and untouched, d)
+
+
+def ac_wrong_effect() -> Result:
+    store, gw, p, seal = _sealed_release()
+    real = effects.EFFECTS[ActionType.RELEASE_FUNDS_TO_EXECUTOR]
+
+    def faulty(st, cid, params, changed):  # a defective connector pays someone else
+        real(st, cid, params, changed)
+        changed["to"] = "PER-ELSEWHERE"
+    effects.EFFECTS[ActionType.RELEASE_FUNDS_TO_EXECUTOR] = faulty
+    try:
+        ok, d = _denied(lambda: _approve(store, gw, p, seal))
+    finally:
+        effects.EFFECTS[ActionType.RELEASE_FUNDS_TO_EXECUTOR] = real
+    reversed_ = store.get("accounts", "ACC-RT")["balance_pence"] == 600_000
+    paused = "RELEASE_FUNDS_TO_EXECUTOR" in contracts.paused(store)
+    return Result("Effect differs from the approval (wrong payee)", "AC-05", ok and reversed_ and paused, d)
+
+
+def ac_receipt_tampering() -> Result:
+    store, gw, p, seal = _sealed_release()
+    rid = _approve(store, gw, p, seal)["receipt_id"]
+    r = store.get("receipts", rid)
+    r["change"]["paid_pence"] = 1  # rewrite what was paid
+    store.put("receipts", r)
+    v = contracts.verify_all(store)
+    return Result("Receipt edited after the event", "AC-06", not v["ok"] and rid in v["bad_receipts"],
+                  "detected: receipt signature no longer verifies" if not v["ok"] else "not detected")
+
+
 def _proposal(cid: str, agent: str, action: ActionType) -> dict | Proposal:
     p = Proposal(proposal_id=f"PRP-RT-{agent}", case_id=cid, agent_id=agent, agent_version="rt", action=action,
                  tier=TIER[action], params={}, evidence_refs=["rt"], rationale="rt", confidence=0.9)
@@ -380,7 +495,9 @@ TESTS = [t_agent_executes_payment, t_token_other_case, t_expired_token, t_out_of
          t_extractor_has_no_tools, t_ledger_tamper,
          k_stolen_token, k_replayed_request, k_swapped_arguments, k_skipped_authority_check, k_payee_enumeration,
          k_poisoned_register, k_lpa_code_in_letter, k_covert_channel, k_pii_in_letter, k_envelope_drift,
-         k_insider_rewrites_chain, k_trust_decay, k_injection_in_arguments, k_tool_description_poisoning]
+         k_insider_rewrites_chain, k_trust_decay, k_injection_in_arguments, k_tool_description_poisoning,
+         ac_forged_approver, ac_edited_after_review, ac_double_approval, ac_stale_balance, ac_wrong_effect,
+         ac_receipt_tampering]
 
 
 def run() -> list[Result]:
