@@ -25,7 +25,7 @@ _In VS Code or Cursor, right-click `README.md` and choose **Open Preview** to re
 - Every action has an **evidence packet** on a hash-chained ledger that can be **replayed**.
 - An **outcomes mart** shows whether customers in vulnerable circumstances get outcomes as good as everyone else's (FCA PRIN 2A.9.10R).
 
-The full design is in [docs/PROJECT_BRIEF.docx](docs/PROJECT_BRIEF.docx) (v1.3). Section 8.10 covers Phylax (the Kavach layer), Section 9.7 retrieval, and [docs/ADR-002.md](docs/ADR-002.md) records why it sits beside Cedar. For a step-by-step walkthrough written for business analysts as well as AI engineers, with an illustration and a reading note at every step, see [docs/IMPLEMENTATION_GUIDE.docx](docs/IMPLEMENTATION_GUIDE.docx).
+The full design is in [docs/PROJECT_BRIEF.docx](docs/PROJECT_BRIEF.docx) (v1.4). Section 8.10 covers Phylax (the Kavach layer), Section 8.11 action contracts, Section 9.7 retrieval, and [docs/ADR-002.md](docs/ADR-002.md) records why it sits beside Cedar. For a step-by-step walkthrough written for business analysts as well as AI engineers, with an illustration and a reading note at every step, see [docs/IMPLEMENTATION_GUIDE.docx](docs/IMPLEMENTATION_GUIDE.docx).
 
 ## Follow one case from start to finish
 
